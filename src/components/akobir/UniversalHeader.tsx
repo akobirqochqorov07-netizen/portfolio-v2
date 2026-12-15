@@ -67,7 +67,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
     : 'hover:bg-white/10';
   const activePillClass = onLightHero
     ? 'bg-[#111111] text-white font-semibold'
-    : 'border border-white/25 text-white bg-white/10 font-semibold';
+    : 'bg-white text-[#0A0A0A] font-semibold';
 
   return (
     <>
@@ -93,7 +93,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
                 href={item.href}
                 style={
                   idx === 0
-                    ? { color: '#FFFFFF' }
+                    ? { color: onLightHero ? '#FFFFFF' : '#0A0A0A' }
                     : { color: onLightHero ? 'rgba(17,17,17,0.78)' : 'rgba(255,255,255,0.88)' }
                 }
                 className={`px-4 py-1.5 rounded-full text-xs tracking-widest uppercase transition-colors ${
