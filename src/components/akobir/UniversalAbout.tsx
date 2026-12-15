@@ -1,0 +1,136 @@
+'use client';
+
+import React from 'react';
+import { MapPin } from 'lucide-react';
+import { FadeIn } from '@/components/jack/FadeIn';
+import { AnimatedText } from '@/components/jack/AnimatedText';
+import { ContactButton } from '@/components/jack/Buttons';
+import { OWNER } from '@/data/akobirPortfolio';
+
+export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void }) {
+  return (
+    <section
+      id="about-details"
+      className="min-h-screen relative flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 py-24 bg-[#0C0C0C]"
+    >
+      {/* 4 Corner 3D Icons */}
+      <FadeIn
+        delay={0.1}
+        x={-80}
+        y={0}
+        duration={0.9}
+        className="absolute top-[4%] left-[1%] sm:left-[2%] md:left-[4%] pointer-events-none z-10"
+      >
+        <img
+          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png"
+          alt="3D Moon Icon"
+          className="w-[100px] sm:w-[150px] md:w-[200px] h-auto object-contain opacity-90"
+        />
+      </FadeIn>
+
+      <FadeIn
+        delay={0.25}
+        x={-80}
+        y={0}
+        duration={0.9}
+        className="absolute bottom-[6%] left-[3%] sm:left-[6%] md:left-[8%] pointer-events-none z-10"
+      >
+        <img
+          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
+          alt="3D Smiley Object"
+          className="w-[90px] sm:w-[130px] md:w-[170px] h-auto object-contain opacity-90"
+        />
+      </FadeIn>
+
+      <FadeIn
+        delay={0.15}
+        x={80}
+        y={0}
+        duration={0.9}
+        className="absolute top-[4%] right-[1%] sm:right-[2%] md:right-[4%] pointer-events-none z-10"
+      >
+        <img
+          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png"
+          alt="3D Lego Icon"
+          className="w-[100px] sm:w-[150px] md:w-[200px] h-auto object-contain opacity-90"
+        />
+      </FadeIn>
+
+      <FadeIn
+        delay={0.3}
+        x={80}
+        y={0}
+        duration={0.9}
+        className="absolute bottom-[6%] right-[3%] sm:right-[6%] md:right-[8%] pointer-events-none z-10"
+      >
+        <img
+          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
+          alt="3D Cursor Group"
+          className="w-[110px] sm:w-[160px] md:w-[210px] h-auto object-contain opacity-90"
+        />
+      </FadeIn>
+
+      {/* Center Content */}
+      <div className="relative z-20 flex flex-col items-center max-w-3xl mx-auto">
+        <FadeIn delay={0} y={20}>
+          <a
+            href={OWNER.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="liquid-glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white/90 mb-6 hover:scale-105 transition-transform"
+          >
+            <MapPin className="w-3.5 h-3.5 text-fuchsia-400" />
+            <span>
+              {OWNER.location} · {OWNER.coordinates}
+            </span>
+          </a>
+        </FadeIn>
+
+        <FadeIn delay={0.05} y={40}>
+          <h2
+            className="hero-heading font-black uppercase leading-none tracking-tight text-center mb-10 sm:mb-12"
+            style={{ fontSize: 'clamp(3rem, 11vw, 145px)' }}
+          >
+            About me
+          </h2>
+        </FadeIn>
+
+        <AnimatedText
+          text={OWNER.aboutParagraph}
+          className="text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[600px]"
+          style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }}
+        />
+
+        {/* Philosophy Pillars */}
+        <FadeIn delay={0.2} y={20} className="w-full mt-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="liquid-glass rounded-3xl p-6">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-fuchsia-300/90 mb-2">
+                01 · BUSINESS ANALYSIS
+              </p>
+              <h3 className="text-lg font-bold uppercase text-white">Clarity &amp; Product Logic</h3>
+              <p className="text-sm text-[#D7E2EA]/75 font-light mt-2 leading-relaxed">
+                BPMN, UML, PRD, and sharp user-flow thinking — questioning why every feature exists
+                before writing a single line of code.
+              </p>
+            </div>
+            <div className="liquid-glass rounded-3xl p-6">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-cyan-300/90 mb-2">
+                02 · VIBE CODING SYNERGY
+              </p>
+              <h3 className="text-lg font-bold uppercase text-white">AI-Accelerated Shipping</h3>
+              <p className="text-sm text-[#D7E2EA]/75 font-light mt-2 leading-relaxed">
+                Combining business analysis with rapid AI-driven vibe coding in Next.js &amp;
+                TypeScript to launch high-impact products fast.
+              </p>
+            </div>
+          </div>
+        </FadeIn>
+
+        <div className="mt-12 sm:mt-16">
+          <ContactButton onClick={onOpenContact} />
+        </div>
+      </div>
+    </section>
+  );
+}
