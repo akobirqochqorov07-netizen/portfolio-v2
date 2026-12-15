@@ -22,7 +22,10 @@ export function FadeIn({
   as = 'div',
   className = '',
 }: FadeInProps) {
-  const MotionComponent = useMemo(() => motion.create(as as string), [as]);
+  const MotionComponent = useMemo(
+    () => motion.create(as as keyof React.JSX.IntrinsicElements) as React.ElementType,
+    [as],
+  );
 
   return (
     <MotionComponent
