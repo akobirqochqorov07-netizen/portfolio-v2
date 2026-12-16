@@ -50,10 +50,21 @@ const NAV_ITEMS = [
 export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [onLightHero, setOnLightHero] = useState(true);
+  const [activeNav, setActiveNav] = useState('#home');
 
   useEffect(() => {
     const checkSurface = () => {
       setOnLightHero(window.scrollY < window.innerHeight * 0.85);
+
+      const ids = ['#projects', '#services', '#experience', '#about', '#home'];
+      const probe = window.scrollY + window.innerHeight * 0.35;
+      for (const id of ids) {
+        const el = document.querySelector(id) as HTMLElement | null;
+        if (el && probe >= el.offsetTop) {
+          setActiveNav(id);
+          break;
+        }
+      }
     };
     checkSurface();
     window.addEventListener('scroll', checkSurface, { passive: true });
@@ -87,22 +98,25 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
           <nav
             className={`${glassClass} pointer-events-auto hidden md:flex items-center gap-1 rounded-full p-1.5 transition-all`}
           >
-            {NAV_ITEMS.map((item, idx) => (
-              <a
-                key={item.label}
-                href={item.href}
-                style={
-                  idx === 0
-                    ? { color: onLightHero ? '#FFFFFF' : '#0A0A0A' }
-                    : { color: onLightHero ? 'rgba(17,17,17,0.78)' : 'rgba(255,255,255,0.88)' }
-                }
-                className={`px-4 py-1.5 rounded-full text-xs tracking-widest uppercase transition-colors ${
-                  idx === 0 ? activePillClass : mutedTextClass
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeNav === item.href;
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  style={
+                    isActive
+                      ? { color: onLightHero ? '#FFFFFF' : '#0A0A0A' }
+                      : { color: onLightHero ? 'rgba(17,17,17,0.78)' : 'rgba(255,255,255,0.88)' }
+                  }
+                  className={`px-4 py-1.5 rounded-full text-xs tracking-widest uppercase transition-colors ${
+                    isActive ? activePillClass : mutedTextClass
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Social Pill + Mobile Menu Button */}
