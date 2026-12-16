@@ -30,7 +30,8 @@ export function ProjectsMarquee() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#0C0C0C] py-16 sm:py-24 overflow-hidden relative z-20"
+      className="py-16 sm:py-24 overflow-hidden relative z-20"
+      style={{ backgroundColor: 'var(--bg-page)' }}
     >
       <div className="flex flex-col gap-3">
         {/* Row 1: moves RIGHT on scroll */}

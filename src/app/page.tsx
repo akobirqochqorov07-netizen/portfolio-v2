@@ -2,7 +2,15 @@ import { UniversalPortfolioClient } from '@/components/akobir/UniversalPortfolio
 
 export default function HomePage() {
   return (
-    <div className="bg-[#0C0C0C] min-h-screen text-[#D7E2EA]" style={{ overflowX: 'clip' }}>
+    <div
+      suppressHydrationWarning
+      className="min-h-screen"
+      style={{
+        overflowX: 'clip',
+        backgroundColor: 'var(--bg-page)',
+        color: 'var(--text-primary)',
+      }}
+    >
       <UniversalPortfolioClient />
     </div>
   );

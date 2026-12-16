@@ -79,9 +79,11 @@ function LiquidSkillCell({
         ctx.lineTo(w, h);
         ctx.closePath();
 
+        const isDark = document.body.classList.contains('dark');
+
         const gradBack = ctx.createLinearGradient(0, fillY - 10, 0, h);
-        gradBack.addColorStop(0, 'rgba(185, 131, 255, 0.35)');
-        gradBack.addColorStop(1, 'rgba(88, 28, 135, 0.55)');
+        gradBack.addColorStop(0, isDark ? 'rgba(200, 255, 0, 0.28)' : 'rgba(163, 230, 53, 0.45)');
+        gradBack.addColorStop(1, isDark ? 'rgba(132, 204, 22, 0.45)' : 'rgba(101, 163, 13, 0.55)');
         ctx.fillStyle = gradBack;
         ctx.fill();
 
@@ -99,9 +101,9 @@ function LiquidSkillCell({
         ctx.closePath();
 
         const gradFront = ctx.createLinearGradient(0, fillY, 0, h);
-        gradFront.addColorStop(0, 'rgba(233, 213, 255, 0.42)');
-        gradFront.addColorStop(0.5, 'rgba(168, 85, 247, 0.32)');
-        gradFront.addColorStop(1, 'rgba(59, 7, 100, 0.65)');
+        gradFront.addColorStop(0, isDark ? 'rgba(220, 255, 80, 0.45)' : 'rgba(200, 255, 0, 0.65)');
+        gradFront.addColorStop(0.5, isDark ? 'rgba(200, 255, 0, 0.28)' : 'rgba(163, 230, 53, 0.5)');
+        gradFront.addColorStop(1, isDark ? 'rgba(63, 98, 18, 0.65)' : 'rgba(77, 124, 15, 0.55)');
         ctx.fillStyle = gradFront;
         ctx.fill();
 
@@ -134,11 +136,12 @@ function LiquidSkillCell({
     <button
       type="button"
       onClick={onSelect}
-      className={`group relative h-[96px] sm:h-[104px] rounded-2xl overflow-hidden border text-left transition-all cursor-pointer ${
-        isSelected
-          ? 'border-[#B983FF]/80 shadow-[0_0_24px_rgba(185,131,255,0.22)]'
-          : 'border-white/15 hover:border-white/35'
-      } bg-[#09090D]`}
+      className="group relative h-[96px] sm:h-[104px] rounded-2xl overflow-hidden border text-left transition-all cursor-pointer"
+      style={{
+        backgroundColor: 'var(--bg-surface)',
+        borderColor: isSelected ? 'var(--accent)' : 'var(--border-subtle)',
+        boxShadow: isSelected ? '0 0 22px var(--accent-glow)' : undefined,
+      }}
     >
       {/* Real-time simulated liquid canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
@@ -156,12 +159,23 @@ function LiquidSkillCell({
       {/* Crisp foreground label */}
       <div className="relative z-10 h-full p-3.5 flex flex-col justify-between">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[9px] uppercase tracking-[0.18em] text-white/60 font-semibold">
+          <span
+            className="text-[9px] uppercase tracking-[0.18em] font-semibold"
+            style={{ color: 'var(--text-muted)' }}
+          >
             {category}
           </span>
-          <span className="text-xs font-mono font-bold text-white">{level}%</span>
+          <span
+            className="text-xs font-mono font-bold"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            {level}%
+          </span>
         </div>
-        <span className="text-xs sm:text-[13px] font-extrabold uppercase tracking-tight text-white leading-tight">
+        <span
+          className="text-xs sm:text-[13px] font-extrabold uppercase tracking-tight leading-tight"
+          style={{ color: 'var(--text-primary)' }}
+        >
           {name}
         </span>
       </div>
@@ -269,8 +283,14 @@ export function LiquidSkillsChamber() {
       {/* Top Status & Motion Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#B983FF] animate-pulse" />
-          <p className="text-[11px] uppercase tracking-[0.22em] text-white/60 font-semibold">
+          <span
+            className="w-2 h-2 rounded-full animate-pulse"
+            style={{ backgroundColor: 'var(--accent)' }}
+          />
+          <p
+            className="text-[11px] uppercase tracking-[0.22em] font-semibold"
+            style={{ color: 'var(--text-muted)' }}
+          >
             INTERACTIVE LIQUID SKILLS · {gyroEnabled ? 'GYRO ACTIVE' : 'MOVE CURSOR OR TILT PHONE'}
           </p>
         </div>
@@ -279,7 +299,12 @@ export function LiquidSkillsChamber() {
           <button
             type="button"
             onClick={requestGyro}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#B983FF]/50 bg-[#B983FF]/15 px-3 py-1 text-[10px] uppercase tracking-widest text-white hover:bg-[#B983FF]/25 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
+            style={{
+              borderColor: 'var(--accent)',
+              backgroundColor: 'var(--bg-card)',
+              color: 'var(--text-primary)',
+            }}
           >
             <Smartphone className="w-3 h-3" />
             <span>Enable Tilt</span>
@@ -306,12 +331,21 @@ export function LiquidSkillsChamber() {
       </div>
 
       {/* Selected Skill Inspector */}
-      <div className="rounded-2xl border border-white/10 bg-black/40 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div
+        className="rounded-2xl border px-4 py-3 flex flex-wrap items-center justify-between gap-2"
+        style={{
+          borderColor: 'var(--border-subtle)',
+          backgroundColor: 'var(--bg-card)',
+        }}
+      >
         <div>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-[#B983FF] font-semibold">
+          <span
+            className="text-[10px] uppercase tracking-[0.2em] font-semibold"
+            style={{ color: 'var(--accent-text)' }}
+          >
             {activeSkill.name} · {activeSkill.level}%
           </span>
-          <p className="text-xs sm:text-sm text-white/80 mt-0.5">
+          <p className="text-xs sm:text-sm mt-0.5" style={{ color: 'var(--text-primary)' }}>
             {SKILL_DETAILS[activeSkill.name]}
           </p>
         </div>

@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Send, Menu, X } from 'lucide-react';
 import { OWNER } from '@/data/akobirPortfolio';
+import { ThemeToggle } from './ThemeToggle';
 
 function GithubIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
@@ -51,10 +53,16 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [onLightHero, setOnLightHero] = useState(true);
   const [activeNav, setActiveNav] = useState('#home');
+  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
+    const onReveal = () => setRevealed(true);
+    window.addEventListener('akobir:intro-reveal', onReveal);
+    const fallback = window.setTimeout(() => setRevealed(true), 4200);
+
     const checkSurface = () => {
-      setOnLightHero(window.scrollY < window.innerHeight * 0.85);
+      const bodyIsDark = document.body.classList.contains('dark');
+      setOnLightHero(!bodyIsDark);
 
       const ids = ['#projects', '#services', '#experience', '#about', '#home'];
       const probe = window.scrollY + window.innerHeight * 0.35;
@@ -68,7 +76,11 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
     };
     checkSurface();
     window.addEventListener('scroll', checkSurface, { passive: true });
-    return () => window.removeEventListener('scroll', checkSurface);
+    return () => {
+      window.removeEventListener('akobir:intro-reveal', onReveal);
+      window.clearTimeout(fallback);
+      window.removeEventListener('scroll', checkSurface);
+    };
   }, []);
 
   const glassClass = onLightHero ? 'liquid-glass-light' : 'liquid-glass-dark';
@@ -83,20 +95,28 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-10 pt-4 sm:pt-6 pointer-events-none">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          {/* Left Wordmark */}
+        <motion.div
+          initial={{ y: -18, opacity: 0 }}
+          animate={revealed ? { y: 0, opacity: 1 } : { y: -18, opacity: 0 }}
+          transition={{ duration: 1.0, ease: [0.53, 0.25, 0.3, 0.99], delay: 0.12 }}
+          className="max-w-7xl mx-auto flex items-center justify-between gap-3"
+        >
+          {/* Left Wordmark — always single-line, matching nav pill height */}
           <a
             href="#home"
             style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
-            className={`${glassClass} pointer-events-auto inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all`}
+            className={`${glassClass} pointer-events-auto inline-flex items-center gap-2 rounded-full px-3.5 sm:px-4 h-10 text-[10px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all`}
           >
             <span>AKOBIR QO&apos;CHQOROV</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-500" />
+            <span
+              className="w-1.5 h-1.5 rounded-full shrink-0"
+              style={{ backgroundColor: 'var(--accent)' }}
+            />
           </a>
 
           {/* Center Floating Pill Nav (Desktop) */}
           <nav
-            className={`${glassClass} pointer-events-auto hidden md:flex items-center gap-1 rounded-full p-1.5 transition-all`}
+            className={`${glassClass} pointer-events-auto hidden md:flex items-center gap-0.5 lg:gap-1 rounded-full h-10 px-1.5 transition-all shrink-0`}
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeNav === item.href;
@@ -109,7 +129,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
                       ? { color: onLightHero ? '#FFFFFF' : '#0A0A0A' }
                       : { color: onLightHero ? 'rgba(17,17,17,0.78)' : 'rgba(255,255,255,0.88)' }
                   }
-                  className={`px-4 py-1.5 rounded-full text-xs tracking-widest uppercase transition-colors ${
+                  className={`px-2.5 lg:px-4 py-1.5 rounded-full text-[10px] lg:text-xs tracking-widest uppercase whitespace-nowrap transition-colors ${
                     isActive ? activePillClass : mutedTextClass
                   }`}
                 >
@@ -119,11 +139,14 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
             })}
           </nav>
 
-          {/* Right Social Pill + Mobile Menu Button */}
-          <div
-            style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
-            className={`${glassClass} pointer-events-auto flex items-center gap-2 rounded-full px-3 py-1.5 transition-all`}
-          >
+          {/* Right Controls: Theme Toggle + Social Pill */}
+          <div className="flex items-center gap-2 shrink-0">
+            <ThemeToggle onLightSurface={onLightHero} />
+
+            <div
+              style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
+              className={`${glassClass} pointer-events-auto flex items-center gap-1 sm:gap-1.5 rounded-full h-10 px-2.5 sm:px-3 transition-all`}
+            >
             <a
               href={OWNER.github}
               target="_blank"
@@ -161,16 +184,17 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
               <InstagramIcon className="w-4 h-4" />
             </a>
 
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open menu"
-              className={`md:hidden p-1.5 ${textClass}`}
-            >
-              <Menu className="w-4 h-4" />
-            </button>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                aria-label="Open menu"
+                className={`md:hidden p-1.5 ${textClass}`}
+              >
+                <Menu className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-        </div>
+        </motion.div>
       </header>
 
       {/* Mobile Slide-Over Drawer */}

@@ -12,6 +12,7 @@ import { UniversalProjects } from './UniversalProjects';
 import { UniversalFooter } from './UniversalFooter';
 import { ContactModal } from './ContactModal';
 import { LiquidGlassFilter } from './LiquidGlassFilter';
+import { IntroLoader } from './IntroLoader';
 
 export function UniversalPortfolioClient() {
   const [contactOpen, setContactOpen] = useState(false);
@@ -24,6 +25,7 @@ export function UniversalPortfolioClient() {
 
   return (
     <>
+      <IntroLoader />
       <LiquidGlassFilter />
       <UniversalHeader onOpenContact={() => handleOpenContact()} />
       <main>

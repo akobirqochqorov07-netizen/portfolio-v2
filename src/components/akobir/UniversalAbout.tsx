@@ -11,7 +11,8 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
   return (
     <section
       id="about-details"
-      className="min-h-screen relative flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 py-24 bg-[#0C0C0C]"
+      className="min-h-screen relative flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 py-24"
+      style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}
     >
       {/* 4 Corner 3D Icons */}
       <FadeIn
@@ -19,7 +20,7 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         x={-80}
         y={0}
         duration={0.9}
-        className="absolute top-[4%] left-[1%] sm:left-[2%] md:left-[4%] pointer-events-none z-10"
+        className="absolute top-[6%] sm:top-[7%] left-[2%] sm:left-[6%] md:left-[8%] lg:left-[10%] pointer-events-none z-10"
       >
         <img
           src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png"
@@ -33,7 +34,7 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         x={-80}
         y={0}
         duration={0.9}
-        className="absolute bottom-[6%] left-[3%] sm:left-[6%] md:left-[8%] pointer-events-none z-10"
+        className="absolute bottom-[7%] sm:bottom-[8%] left-[3%] sm:left-[7%] md:left-[9%] lg:left-[11%] pointer-events-none z-10"
       >
         <img
           src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
@@ -47,7 +48,7 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         x={80}
         y={0}
         duration={0.9}
-        className="absolute top-[4%] right-[1%] sm:right-[2%] md:right-[4%] pointer-events-none z-10"
+        className="absolute top-[6%] sm:top-[7%] right-[2%] sm:right-[6%] md:right-[8%] lg:right-[10%] pointer-events-none z-10"
       >
         <img
           src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png"
@@ -61,7 +62,7 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         x={80}
         y={0}
         duration={0.9}
-        className="absolute bottom-[6%] right-[3%] sm:right-[6%] md:right-[8%] pointer-events-none z-10"
+        className="absolute bottom-[7%] sm:bottom-[8%] right-[3%] sm:right-[7%] md:right-[9%] lg:right-[11%] pointer-events-none z-10"
       >
         <img
           src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
@@ -77,9 +78,14 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
             href={OWNER.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="liquid-glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white/90 mb-6 hover:scale-105 transition-transform"
+            className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] mb-6 hover:scale-105 transition-transform"
+            style={{
+              borderColor: 'var(--border-subtle)',
+              backgroundColor: 'var(--bg-card)',
+              color: 'var(--text-primary)',
+            }}
           >
-            <MapPin className="w-3.5 h-3.5 text-fuchsia-400" />
+            <MapPin className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
             <span>
               {OWNER.location} · {OWNER.coordinates}
             </span>
@@ -88,7 +94,7 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
 
         <FadeIn delay={0.05} y={40}>
           <h2
-            className="hero-heading font-black uppercase leading-none tracking-tight text-center mb-10 sm:mb-12"
+            className="hero-heading-adaptive font-black uppercase leading-none tracking-tight text-center mb-10 sm:mb-12"
             style={{ fontSize: 'clamp(3rem, 11vw, 145px)' }}
           >
             About me
@@ -97,29 +103,63 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
 
         <AnimatedText
           text={OWNER.aboutParagraph}
-          className="text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[600px]"
-          style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }}
+          className="font-medium text-center leading-relaxed max-w-[600px]"
+          style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)', color: 'var(--text-primary)' }}
         />
 
         {/* Philosophy Pillars */}
         <FadeIn delay={0.2} y={20} className="w-full mt-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="liquid-glass rounded-3xl p-6">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-fuchsia-300/90 mb-2">
+            <div
+              className="rounded-3xl border p-6"
+              style={{
+                borderColor: 'var(--border-subtle)',
+                backgroundColor: 'var(--bg-card-strong)',
+              }}
+            >
+              <p
+                className="text-[11px] uppercase tracking-[0.2em] font-semibold mb-2"
+                style={{ color: 'var(--accent-text)' }}
+              >
                 01 · BUSINESS ANALYSIS
               </p>
-              <h3 className="text-lg font-bold uppercase text-white">Clarity &amp; Product Logic</h3>
-              <p className="text-sm text-[#D7E2EA]/75 font-light mt-2 leading-relaxed">
+              <h3
+                className="text-lg font-bold uppercase"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                Clarity &amp; Product Logic
+              </h3>
+              <p
+                className="text-sm font-light mt-2 leading-relaxed"
+                style={{ color: 'var(--text-muted)' }}
+              >
                 BPMN, UML, PRD, and sharp user-flow thinking — questioning why every feature exists
                 before writing a single line of code.
               </p>
             </div>
-            <div className="liquid-glass rounded-3xl p-6">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-cyan-300/90 mb-2">
+            <div
+              className="rounded-3xl border p-6"
+              style={{
+                borderColor: 'var(--border-subtle)',
+                backgroundColor: 'var(--bg-card-strong)',
+              }}
+            >
+              <p
+                className="text-[11px] uppercase tracking-[0.2em] font-semibold mb-2"
+                style={{ color: 'var(--accent)' }}
+              >
                 02 · VIBE CODING SYNERGY
               </p>
-              <h3 className="text-lg font-bold uppercase text-white">AI-Accelerated Shipping</h3>
-              <p className="text-sm text-[#D7E2EA]/75 font-light mt-2 leading-relaxed">
+              <h3
+                className="text-lg font-bold uppercase"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                AI-Accelerated Shipping
+              </h3>
+              <p
+                className="text-sm font-light mt-2 leading-relaxed"
+                style={{ color: 'var(--text-muted)' }}
+              >
                 Combining business analysis with rapid AI-driven vibe coding in Next.js &amp;
                 TypeScript to launch high-impact products fast.
               </p>

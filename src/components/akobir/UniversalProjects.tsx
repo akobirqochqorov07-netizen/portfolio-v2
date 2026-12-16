@@ -137,14 +137,18 @@ export function UniversalProjects() {
   return (
     <section
       id="projects"
-      className="bg-[#0C0C0C] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 relative z-10 px-5 sm:px-8 md:px-10 pt-20 sm:pt-24 md:pt-32 pb-24"
+      className="rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 relative z-10 px-5 sm:px-8 md:px-10 pt-20 sm:pt-24 md:pt-32 pb-24"
+      style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}
     >
       <FadeIn delay={0} y={40}>
-        <p className="text-center text-[11px] uppercase tracking-[0.28em] text-[#D7E2EA]/50 mb-3">
+        <p
+          className="text-center text-[11px] uppercase tracking-[0.28em] mb-3"
+          style={{ color: 'var(--text-muted)' }}
+        >
           FEATURED CASE STUDIES
         </p>
         <h2
-          className="hero-heading font-black uppercase text-center leading-none tracking-tight mb-14 sm:mb-20"
+          className="hero-heading-adaptive font-black uppercase text-center leading-none tracking-tight mb-14 sm:mb-20"
           style={{ fontSize: 'clamp(3rem, 11vw, 150px)' }}
         >
           PROJECTS
@@ -164,13 +168,22 @@ export function UniversalProjects() {
       </div>
 
       {/* Complete 15-Project Archive */}
-      <div className="max-w-6xl mx-auto mt-16 sm:mt-24 pt-16 border-t border-white/10">
+      <div
+        className="max-w-6xl mx-auto mt-16 sm:mt-24 pt-16 border-t"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.25em] text-white/50">
+            <p
+              className="text-[11px] uppercase tracking-[0.25em]"
+              style={{ color: 'var(--text-muted)' }}
+            >
               ALL SHIPPED WORK &amp; REPOSITORIES
             </p>
-            <h3 className="text-3xl sm:text-5xl font-black uppercase text-white mt-2">
+            <h3
+              className="text-3xl sm:text-5xl font-black uppercase mt-2"
+              style={{ color: 'var(--text-primary)' }}
+            >
               COMPLETE ARCHIVE ({ALL_PROJECTS.length})
             </h3>
           </div>
@@ -181,11 +194,12 @@ export function UniversalProjects() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider border transition-colors cursor-pointer ${
-                  selectedCategory === cat
-                    ? 'bg-white text-[#0C0C0C] border-white font-semibold'
-                    : 'bg-white/[0.03] text-[#D7E2EA]/75 border-white/15 hover:border-white/40'
-                }`}
+                className="px-4 py-2 rounded-full text-xs uppercase tracking-wider border transition-colors cursor-pointer font-semibold"
+                style={{
+                  backgroundColor: selectedCategory === cat ? 'var(--accent)' : 'var(--bg-card)',
+                  color: selectedCategory === cat ? 'var(--accent-ink)' : 'var(--text-muted)',
+                  borderColor: selectedCategory === cat ? 'var(--accent)' : 'var(--border-subtle)',
+                }}
               >
                 {cat}
               </button>
@@ -197,11 +211,21 @@ export function UniversalProjects() {
           {filtered.map((item) => (
             <div
               key={item.name}
-              className="group rounded-3xl border border-white/15 bg-white/[0.03] p-6 flex flex-col justify-between hover:border-white/35 transition-colors"
+              className="group rounded-3xl border p-6 flex flex-col justify-between transition-colors"
+              style={{
+                borderColor: 'var(--border-subtle)',
+                backgroundColor: 'var(--bg-card-strong)',
+              }}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[11px] uppercase tracking-widest px-3 py-1 rounded-full border border-white/15 text-[#D7E2EA]/70">
+                  <span
+                    className="text-[11px] uppercase tracking-widest px-3 py-1 rounded-full border"
+                    style={{
+                      borderColor: 'var(--border-subtle)',
+                      color: 'var(--text-muted)',
+                    }}
+                  >
                     {item.tag}
                   </span>
                   <div className="flex items-center gap-2">
@@ -211,7 +235,8 @@ export function UniversalProjects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${item.name} GitHub`}
-                        className="p-1.5 text-[#D7E2EA]/60 hover:text-white transition-colors"
+                        className="p-1.5 transition-colors"
+                        style={{ color: 'var(--text-muted)' }}
                       >
                         <GithubIcon className="w-4 h-4" />
                       </a>
@@ -221,14 +246,23 @@ export function UniversalProjects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${item.name} Live`}
-                      className="p-1.5 text-[#D7E2EA]/60 hover:text-white transition-colors"
+                      className="p-1.5 transition-colors"
+                      style={{ color: 'var(--text-muted)' }}
                     >
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
                   </div>
                 </div>
-                <h4 className="text-xl font-bold uppercase text-white">{item.name}</h4>
-                <p className="text-sm text-[#D7E2EA]/65 font-light mt-2 leading-relaxed">
+                <h4
+                  className="text-xl font-bold uppercase"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  {item.name}
+                </h4>
+                <p
+                  className="text-sm font-light mt-2 leading-relaxed"
+                  style={{ color: 'var(--text-muted)' }}
+                >
                   {item.description}
                 </p>
               </div>
@@ -237,7 +271,8 @@ export function UniversalProjects() {
                 href={item.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-white/75 group-hover:text-white transition-colors"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold transition-colors"
+                style={{ color: 'var(--accent-text)' }}
               >
                 <span>Open Project</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
