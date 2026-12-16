@@ -2,10 +2,70 @@
 
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { EXPERIENCES, SKILLS } from '@/data/akobirPortfolio';
+import { ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { EXPERIENCES } from '@/data/akobirPortfolio';
+import { LiquidSkillsChamber } from './LiquidSkillsChamber';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+const IMPACT_POINTS: Record<string, { label: string; detail: string }[]> = {
+  '01': [
+    {
+      label: 'Banking UI & Card Widgets',
+      detail: 'Built responsive card management flows, account summaries, and secure form patterns.',
+    },
+    {
+      label: 'Business Analysis → UI Logic',
+      detail: 'Translated PRD specs and BPMN transaction flows directly into clean frontend state.',
+    },
+    {
+      label: 'Production Stack',
+      detail: 'Next.js, TypeScript, Tailwind CSS, Figma & Product Requirements (PRD).',
+    },
+  ],
+  '02': [
+    {
+      label: 'Energy Data Dashboards',
+      detail: 'Developed real-time client dashboards for visualizing and monitoring energy metrics.',
+    },
+    {
+      label: 'Modular Architecture',
+      detail: 'Engineered reusable React & Next.js component systems for rapid feature delivery.',
+    },
+    {
+      label: 'Web Performance',
+      detail: 'Optimized rendering speed, bundle size, and dark-mode responsiveness across devices.',
+    },
+  ],
+  '03': [
+    {
+      label: 'High-Volume Problem Solving',
+      detail: 'Resolved technical & account issues for hundreds of telecom and fintech users daily.',
+    },
+    {
+      label: 'User Pain-Point Discovery',
+      detail: 'Turned frontline customer feedback into practical UX & Business Analysis insights.',
+    },
+    {
+      label: 'Cross-Team Communication',
+      detail: 'Bridged non-technical users and engineering teams with fast, structured escalations.',
+    },
+  ],
+  '04': [
+    {
+      label: 'Gateway & Router Diagnostics',
+      detail: 'Troubleshot broadband, DNS, and hardware router setups for residential & B2B clients.',
+    },
+    {
+      label: 'Infrastructure Foundation',
+      detail: 'Built hands-on networking fundamentals (TCP/IP, routing, latency debugging).',
+    },
+    {
+      label: 'Client Reliability',
+      detail: 'Delivered clear step-by-step remote and on-site technical support.',
+    },
+  ],
+};
 
 type StepItem =
   | {
@@ -18,6 +78,7 @@ type StepItem =
       role: string;
       summary: string;
       highlights: string[];
+      points: { label: string; detail: string }[];
     }
   | {
       kind: 'education_skills';
@@ -38,12 +99,13 @@ const STEPS: StepItem[] = [
     role: exp.role,
     summary: exp.summary,
     highlights: exp.highlights,
+    points: IMPACT_POINTS[exp.id] ?? [],
   })),
   {
     kind: 'education_skills',
     id: '05',
     title: 'Education & Skills',
-    subtitle: 'PDP University · 9 Skills',
+    subtitle: 'PDP University · Liquid Lab',
     period: '2012 — PRESENT',
   },
 ];
@@ -52,7 +114,7 @@ const EDUCATION = [
   {
     period: '2023 — Present',
     name: 'PDP University',
-    detail: 'Software Engineering & Business Analytics',
+    detail: 'Software Engineering & Business Analytics (4th-year)',
   },
   {
     period: '2012 — 2023',
@@ -116,7 +178,7 @@ export function ExperienceSection() {
           </div>
         </div>
 
-        {/* Clean 2-Column Layout: Left Timeline Rail + Right Focused Detail Card */}
+        {/* Clean 2-Column Layout: Left Timeline Rail + Right Rich Detail Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Left Timeline List */}
           <div
@@ -165,7 +227,7 @@ export function ExperienceSection() {
 
           {/* Right Focused Detail Card */}
           <div className="lg:col-span-8">
-            <div className="h-full min-h-[380px] rounded-[32px] border border-white/15 bg-white/[0.03] p-7 sm:p-10 md:p-12 flex flex-col justify-between">
+            <div className="h-full min-h-[460px] rounded-[32px] border border-white/15 bg-white/[0.03] p-6 sm:p-9 md:p-10 flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 {current.kind === 'experience' ? (
                   <motion.div
@@ -174,7 +236,7 @@ export function ExperienceSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
                     transition={{ duration: 0.28, ease: EASE }}
-                    className="flex flex-col justify-between h-full"
+                    className="flex flex-col justify-between h-full gap-7"
                   >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -186,23 +248,43 @@ export function ExperienceSection() {
                         </span>
                       </div>
 
-                      <h3 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white mt-6">
+                      <h3 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white mt-5">
                         {current.title}
                       </h3>
                       <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-[#B983FF] font-semibold mt-2">
                         {current.role}
                       </p>
 
-                      <p className="text-base sm:text-lg text-[#D7E2EA]/80 font-light leading-relaxed mt-6 max-w-2xl">
+                      <p className="text-sm sm:text-base text-[#D7E2EA]/80 font-light leading-relaxed mt-4 max-w-2xl">
                         {current.summary}
                       </p>
+
+                      {/* Structured Impact Breakdown */}
+                      <div className="mt-6 grid grid-cols-1 gap-3">
+                        {current.points.map((pt) => (
+                          <div
+                            key={pt.label}
+                            className="rounded-2xl border border-white/10 bg-black/35 p-4 flex items-start gap-3"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-[#B983FF] shrink-0 mt-0.5" />
+                            <div>
+                              <p className="text-xs sm:text-sm font-bold uppercase tracking-wide text-white">
+                                {pt.label}
+                              </p>
+                              <p className="text-xs sm:text-sm text-white/65 font-light mt-1 leading-relaxed">
+                                {pt.detail}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2.5 mt-10 pt-6 border-t border-white/10">
+                    <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
                       {current.highlights.map((item) => (
                         <span
                           key={item}
-                          className="text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-white/15 bg-black/30 text-[#D7E2EA]"
+                          className="text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-white/15 bg-black/30 text-[#D7E2EA]"
                         >
                           {item}
                         </span>
@@ -216,18 +298,18 @@ export function ExperienceSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
                     transition={{ duration: 0.28, ease: EASE }}
-                    className="flex flex-col justify-between h-full gap-8"
+                    className="flex flex-col justify-between h-full gap-7"
                   >
                     {/* Education Row */}
                     <div>
-                      <p className="text-[11px] uppercase tracking-[0.24em] text-white/50 font-semibold mb-4">
+                      <p className="text-[11px] uppercase tracking-[0.24em] text-white/50 font-semibold mb-3">
                         EDUCATION
                       </p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {EDUCATION.map((edu) => (
                           <div
                             key={edu.name}
-                            className="rounded-2xl border border-white/10 bg-black/30 p-4"
+                            className="rounded-2xl border border-white/10 bg-black/35 p-4"
                           >
                             <span className="text-[10px] uppercase tracking-[0.2em] text-[#B983FF] font-semibold">
                               {edu.period}
@@ -241,31 +323,8 @@ export function ExperienceSection() {
                       </div>
                     </div>
 
-                    {/* Skills Matrix */}
-                    <div>
-                      <p className="text-[11px] uppercase tracking-[0.24em] text-white/50 font-semibold mb-4">
-                        CORE SKILLS ({SKILLS.length})
-                      </p>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        {SKILLS.map((skill) => (
-                          <div
-                            key={skill.name}
-                            className="rounded-xl border border-white/10 bg-black/30 p-3"
-                          >
-                            <div className="flex items-center justify-between text-[11px] uppercase tracking-wider mb-2 gap-2">
-                              <span className="font-semibold text-white">{skill.name}</span>
-                              <span className="text-white/55 shrink-0">{skill.level}%</span>
-                            </div>
-                            <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-                              <div
-                                className="h-full rounded-full bg-gradient-to-r from-[#B983FF] to-white"
-                                style={{ width: `${skill.level}%` }}
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                    {/* Real Physics-Driven Liquid Skills */}
+                    <LiquidSkillsChamber />
                   </motion.div>
                 )}
               </AnimatePresence>
