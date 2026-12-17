@@ -19,8 +19,6 @@ export interface AllProjectItem {
   previewImage: string;
 }
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-
 export const OWNER = {
   name: "Akobir Qo'chqorov",
   shortName: 'AKOBIR',
@@ -38,7 +36,7 @@ export const OWNER = {
   linkedin: 'https://www.linkedin.com/in/akobir-qochqorov-51b178345/',
   instagram: 'https://www.instagram.com/akbr.kv?igsh=NXl4cm1kZ2lhOWRt&utm_source=qr',
   avatarUrl: 'https://avatars.githubusercontent.com/u/228648815?v=4',
-  portrait3DUrl: `${BASE_PATH}/images/akobir-portrait.png`,
+  portrait3DUrl: '/images/akobir-portrait.png',
   aboutParagraph:
     "I'm Akobir Qo'chqorov, a 21-year-old Business Analyst & Vibe Coder at PDP University in Tashkent. I bridge deep business analysis with AI-accelerated vibe coding and modern frontend engineering to turn complex ideas into fast, high-impact digital products.",
 };
@@ -83,6 +81,16 @@ export const EXPERIENCES = [
     summary:
       'Diagnosed gateway and router configuration issues and supported users on broadband and network connection setups.',
     highlights: ['Gateway & Router Diagnostics', 'Broadband Setup', 'Client Support'],
+  },
+  {
+    id: '05',
+    period: '2022 — 2023',
+    company: 'Fly Media',
+    role: 'Mobilographer & Video Creator',
+    phase: 'CREATIVE AGENCY',
+    summary:
+      'Shot, directed, and edited high-retention vertical reels, commercial promos, and visual brand stories for agency clients.',
+    highlights: ['Commercial Reels & Shooting', 'Color Grading & Motion', 'Visual Brand Storytelling'],
   },
 ];
 
@@ -202,8 +210,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Fintech',
     liveUrl: 'https://payfintech.uz/',
     description: 'Modern banking interface with transaction flows & card widgets.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85',
+    previewImage: '/images/projects/payfintech.jpg',
   },
   {
     name: 'Pully',
@@ -211,8 +218,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Fintech',
     liveUrl: 'https://pully.uz/',
     description: 'P2P payment platform unifying bank accounts and e-wallets.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85',
+    previewImage: '/images/projects/pully.jpg',
   },
   {
     name: 'Garant',
@@ -220,8 +226,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Loyalty',
     liveUrl: 'https://garant-lemon.vercel.app/',
     description: 'Customer loyalty & rewards platform web application.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85',
+    previewImage: '/images/projects/garant.jpg',
   },
   {
     name: 'Arlo AI',
@@ -230,8 +235,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/ARLO-Ai/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/ARLO-Ai',
     description: 'AI conversational assistant with prompt & voice workflows.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
+    previewImage: '/images/projects/arlo-ai.jpg',
   },
   {
     name: 'SkillSwap',
@@ -240,8 +244,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/SkillSwap2/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/SkillSwap2',
     description: 'Peer-to-peer student skill exchange with AI verification.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
+    previewImage: '/images/projects/skillswap.jpg',
   },
   {
     name: 'VibeCoding',
@@ -250,8 +253,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/Vibecoding/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/Vibecoding',
     description: 'Interactive AI-driven vibe coding hub & rapid product studio.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+    previewImage: '/images/projects/vibecoding.jpg',
   },
   {
     name: 'Greenbyte',
@@ -260,8 +262,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/GreenByte/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/GreenByte',
     description: 'Real-time energy analytics platform & dark-mode dashboard.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85',
+    previewImage: '/images/projects/greenbyte.jpg',
   },
   {
     name: 'Intask',
@@ -269,8 +270,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Productivity',
     liveUrl: 'https://intask.uz/',
     description: 'Focus-first task & productivity workspace with boards.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85',
+    previewImage: '/images/projects/intask.jpg',
   },
   {
     name: 'Bahola',
@@ -279,8 +279,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/Bahola/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/Bahola',
     description: 'Next.js rating & evaluation web application.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85',
+    previewImage: '/images/projects/bahola.jpg',
   },
   {
     name: 'Elit Dekor',
@@ -289,8 +288,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://elitdecor.vercel.app/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/Elit-decor',
     description: 'Next.js 15 architectural gypsum catalog & 3D showroom.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85',
+    previewImage: '/images/projects/elit-dekor.jpg',
   },
   {
     name: 'OstimGlobal',
@@ -298,8 +296,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Corporate',
     liveUrl: 'https://ostimglobal.com/uz/home',
     description: 'Multi-language corporate web platform.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85',
+    previewImage: '/images/projects/ostimglobal.jpg',
   },
   {
     name: 'Tozago',
@@ -308,8 +305,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/tozago/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/tozago',
     description: 'Vite + React + TypeScript service & booking platform.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85',
+    previewImage: '/images/projects/tozago.jpg',
   },
   {
     name: 'Oxen Travel',
@@ -317,8 +313,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Travel',
     liveUrl: 'https://www.oxentravel.com/',
     description: 'Travel & tour experience digital platform.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
+    previewImage: '/images/projects/oxen-travel.jpg',
   },
   {
     name: 'TravelZone',
@@ -327,8 +322,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/TravelZone/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/TravelZone',
     description: 'Destination discovery and tour booking website.',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
+    previewImage: '/images/projects/travelzone.jpg',
   },
   {
     name: '3BEY & Moxridin',
@@ -337,7 +331,6 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://moxridin-sayt.vercel.app/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/moxridin-sayt',
     description: 'Restaurant & hospitality websites (3BEY & Moxridin).',
-    previewImage:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+    previewImage: '/images/projects/moxridin.jpg',
   },
 ];

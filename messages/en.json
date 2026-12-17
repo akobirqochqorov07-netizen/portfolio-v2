@@ -1,0 +1,1060 @@
+{
+  "Header": {
+    "home": "Home",
+    "about": "About Us",
+    "catalog": "Catalog",
+    "catalog_interior": "Interior Catalog",
+    "catalog_facade": "Facade Catalog",
+    "catalog_3d": "3D Panels",
+    "catalog_special": "Custom Order",
+    "gallery": "Gallery",
+    "virtual_showroom": "Virtual Showroom",
+    "services": "Services",
+    "contacts": "Contact",
+    "location_label": "Location",
+    "email_label": "Email",
+    "search_placeholder": "Search catalog...",
+    "search_btn": "Search",
+    "search_aria": "Search",
+    "menu_aria": "Menu",
+    "callback_btn": "Request a Call",
+    "work_hours_1": "Mon-Fri: 9:00 - 18:00",
+    "work_hours_2": "Sat: 10:00 - 15:00",
+    "callback_title": "Request a Call",
+    "your_city": "Your city",
+    "form_name_label": "Name:",
+    "form_phone_label": "Phone:",
+    "form_name_placeholder": "e.g. John Smith",
+    "form_phone_placeholder": "+998 (__) ___-__-__",
+    "form_agree": "I agree to the processing of personal data in accordance with the",
+    "form_privacy_link": "privacy policy",
+    "form_submit": "Request a Call",
+    "form_success_title": "Thank you!",
+    "form_success_msg": "We will contact you shortly.",
+    "form_err_name": "Please enter your name",
+    "form_err_phone": "Please enter your phone",
+    "form_err_agree": "Consent is required",
+    "form_err_send": "Could not send. Please try again or call +998 97 920 07 09."
+  },
+  "Footer": {
+    "cta_title": "Let's start your project together",
+    "cta_desc": "We handle every step from measurements to installation. Leave a request and our specialist will contact you",
+    "btn": "Leave a Request",
+    "rights": "All rights reserved.",
+    "nav_about": "About Us",
+    "nav_catalog": "Catalog",
+    "nav_gallery": "Gallery",
+    "nav_services": "Services",
+    "nav_contacts": "Contact",
+    "nav_fibrobeton": "Glass Fiber Concrete",
+    "nav_3d": "3D Models",
+    "nav_fibrogips": "Glass Fiber Gypsum",
+    "nav_privacy": "Privacy Policy",
+    "nav_newsletter": "Newsletter Consent",
+    "nav_blog": "Blog",
+    "nav_video": "Video Tutorials",
+    "nav_tours": "Tours",
+    "nav_sitemap": "Sitemap",
+    "nav_director": "Write to Director"
+  },
+  "ContactForm": {
+    "err_send": "Could not send. Please try again or call +998 97 920 07 09.",
+    "name_label": "Your Name",
+    "phone_label": "Phone Number",
+    "email_label": "Email (optional)",
+    "name_placeholder": "e.g. John Smith",
+    "phone_placeholder": "+998 (__) ___-__-__",
+    "email_placeholder": "e.g. info@example.uz",
+    "submit_btn": "Submit Request",
+    "loading": "Sending...",
+    "agree_text": "I agree to the processing of personal data in accordance with the",
+    "agree_privacy_link": "privacy policy",
+    "newsletter_text": "I agree to receive",
+    "newsletter_link": "promotional and informational newsletters",
+    "success_msg": "We will contact you shortly.",
+    "err_name": "Please enter your name",
+    "err_phone": "Please enter your phone",
+    "err_agree": "Consent is required"
+  },
+  "HeroSlider": {
+    "slide1_title": "Ancient and Incomparable Beauty",
+    "slide1_subtitle": "Transform your building into a royal palace",
+    "slide1_btn": "Calculate Estimate",
+    "slide2_title": "Flawless Style in Interiors",
+    "slide2_subtitle": "Lightweight and durable gypsum materials for exclusive projects",
+    "slide2_btn": "View Gallery",
+    "slide3_title": "ELIT DEKOR GYPSUM",
+    "slide3_subtitle": "ART IN EVERY CORNER",
+    "slide3_btn": "View Catalog",
+    "slide4_title": "FACADE DECOR",
+    "slide4_subtitle": "FROM GLASS FIBER CONCRETE",
+    "slide4_tagline": "BRINGING IDEAS TO LIFE",
+    "slide4_btn": "Request a Quote",
+    "slide5_title1": "Gypsum decoration",
+    "slide5_title2": "installation services",
+    "slide5_subtitle": "from professionals",
+    "slide5_btn": "Request Installation",
+    "slide5_quality": "Quality installation guarantee",
+    "slide5_brigadir": "with a personal supervisor.",
+    "slide5_cycle": "Full production cycle.",
+    "prev_aria": "Previous slide",
+    "next_aria": "Next slide",
+    "dot_aria": "Slide"
+  },
+  "ProcessPath": {
+    "section_title": "From Order to Installation",
+    "section_desc": "Every step from measurement to installation is handled by one team.",
+    "step1_title": "Measurement",
+    "step1_desc": "Our specialist visits your site and takes precise measurements.",
+    "step2_title": "Contract & Estimate",
+    "step2_desc": "Based on measurements, an accurate cost estimate and work plan are prepared.",
+    "step3_title": "Production",
+    "step3_desc": "We manufacture from gypsum and fiber concrete at our own factory.",
+    "step4_title": "Delivery",
+    "step4_desc": "We carefully deliver the decoration to your site.",
+    "step5_title": "Installation",
+    "step5_desc": "An experienced team installs and hands over the finished work."
+  },
+  "ServiceTimeline": {
+    "section_title": "How the Process Works",
+    "step1_title": "Measurement",
+    "step1_desc": "Our specialist visits your site, takes precise measurements and gathers all project data.",
+    "step2_title": "Design Project",
+    "step2_desc": "Our designers create the perfect solution for your interior or facade.",
+    "step3_title": "Production",
+    "step3_desc": "We manufacture high-quality elements from gypsum and fiber concrete at our own factory.",
+    "step4_title": "Delivery",
+    "step4_desc": "We carefully deliver finished products to your site.",
+    "step5_title": "Installation",
+    "step5_desc": "Our experienced team installs everything to the highest standard and hands over the site clean."
+  },
+  "GalleryPage": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_gallery": "Gallery",
+    "title": "Gallery",
+    "desc": "Real projects and exquisite views of our gypsum decorations. The perfect source of inspiration for your interior.",
+    "all_filter": "All",
+    "categories": {
+      "int": "Interiors",
+      "panel": "Wall Panels",
+      "relyef": "Reliefs & Panels",
+      "kamin": "Fireplaces",
+      "ustun": "Columns & Consoles",
+      "karniz": "Cornices & Ceiling"
+    }
+  },
+  "ContactsPage": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_contacts": "Contact",
+    "title": "Contact",
+    "form_panel_title": "Leave a Request",
+    "form_panel_desc": "Have questions? Fill out the form and our managers will contact you shortly.",
+    "address_name": "Showroom & Production",
+    "address_street": "Samarkand city (Showroom)",
+    "address_hours": "Mon-Fri: 9:00 - 18:00\nSat: 10:00 - 15:00"
+  },
+  "Brand": {
+    "work_hours_1": "Mon-Fri: 9:00 - 18:00",
+    "work_hours_2": "Sat: 10:00 - 15:00"
+  },
+  "ServicesPage": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_services": "Services",
+    "title": "Our Services",
+    "desc": "From measurement to installation — every step carried out by our own factory and team.",
+    "cta": "Place an Order",
+    "items": {
+      "tyaga": {
+        "title": "Gypsum Cornice",
+        "subtitle": "Cornices and Profiles",
+        "desc": "Our factory produces cornices, raised profiles, rosettes and other profile elements using both traditional and modern methods. Every detail is given a perfect smooth finish.",
+        "tags": [
+          "Interior",
+          "Facade"
+        ]
+      },
+      "lepka": {
+        "title": "Stucco Work",
+        "subtitle": "Ornaments and Relief Decoration",
+        "desc": "Hand-crafted gypsum ornaments, relief panels and wall decorations. Classic motifs, Arabic arabesque and modern geometric compositions — your choice.",
+        "tags": [
+          "Interior"
+        ]
+      },
+      "fibrobeton": {
+        "title": "Fiber Concrete",
+        "subtitle": "Facade Decor",
+        "desc": "Facade coverings made from glass fiber concrete, resistant to rain and UV radiation. Lightweight, durable and adaptable to any facade shape.",
+        "tags": [
+          "Facade"
+        ]
+      },
+      "eksklyuziv": {
+        "title": "Custom Orders",
+        "subtitle": "Exactly to your specification",
+        "desc": "Exclusive custom fabrication service. We will make any element to your exact wishes and drawings. Produced exclusively for your project.",
+        "tags": [
+          "Custom Design"
+        ]
+      }
+    }
+  },
+  "VirtualShowroom": {
+    "hero_title": "Virtual Showroom",
+    "description": "Elit Dekor 3D Virtual Showroom — explore our products and interior solutions in an interactive 360° format.",
+    "loading": "Loading 3D Virtual Showroom...",
+    "coming_soon": "Coming Soon",
+    "coming_soon_desc": "The Elit Dekor 3D Virtual Showroom is currently in development. It will be launched soon in full interactive format.",
+    "back_to_home": "Back to Home"
+  },
+  "HomePage": {
+    "about": {
+      "title": "Stucco Manufacturing Factory — Elit Dekor",
+      "p1": "Elit Dekor is a trusted company based in Samarkand, producing and installing gypsum products since 2018. We create decorative and architectural gypsum elements — cornices, rosettes, columns and custom orders using modern technologies.",
+      "p2": "Every product undergoes strict quality control. Our projects are widely represented in Samarkand and neighboring regions. We supply only long-lasting gypsum products made from natural raw materials.",
+      "p3": "We provide a full range of services from the design stage to finished installation.",
+      "leader_title": "Company Director"
+    },
+    "why": {
+      "title": "Why Choose Elit Dekor?",
+      "item1_title": "Premium Quality",
+      "item1_desc": "Our materials retain their strength, beauty and color for many years.",
+      "item2_title": "Wide Range",
+      "item2_desc": "Hundreds of products to bring any design idea to life.",
+      "item3_title": "Comprehensive Approach",
+      "item3_desc": "Full process from taking measurements to handing over the finished object.",
+      "item4_title": "Rich Experience",
+      "item4_desc": "Successful projects in private homes and large business complexes since 2018."
+    },
+    "gallery": {
+      "title": "Interior Gallery",
+      "subtitle": "with Gypsum Stucco",
+      "desc": "In our gallery you will find real projects and visualizations of elegant gypsum decorations created with our partners — perfect for inspiration.",
+      "btn": "Go to Gallery",
+      "stat1": "Quality Guarantee",
+      "stat2": "Designer Network",
+      "stat3": "Completed Projects",
+      "image_overlay": "Unique interiors in various styles"
+    },
+    "catalogs": {
+      "interior": "Interior Decor Catalog",
+      "facade": "Facade Decor Catalog"
+    },
+    "services": {
+      "subtitle": "What we do",
+      "title": "Our Services",
+      "view_all": "All services",
+      "s1": "Custom Design",
+      "s2": "Professional Installation",
+      "s3": "Measurement Service",
+      "s4": "Delivery",
+      "d1": "We create unique interiors and facades based on your ideas",
+      "d2": "Precise and clean installation by experienced craftsmen",
+      "d3": "Professional on-site measurement and consultation",
+      "d4": "Fast and safe delivery across Samarkand and Uzbekistan"
+    },
+    "blog": {
+      "subtitle": "Social Media",
+      "title": "Follow us online",
+      "header_desc": "News, real works and inspiration — follow us",
+      "follow_us": "Follow us",
+      "tg_block_title": "Our Telegram Channel",
+      "tg_block_desc": "New works, products and company news — in our channel.",
+      "tg_btn": "Go to Telegram channel",
+      "ig_block_title": "Our Instagram Profile",
+      "ig_block_desc": "Decorative solutions, projects and inspiring content — in our profile.",
+      "ig_btn": "Go to Instagram profile"
+    },
+    "faq": {
+      "subtitle": "Frequently Asked Questions",
+      "title": "Still have questions?",
+      "desc": "Find answers to the most common questions here.",
+      "q1": "How far in advance should I place an order?",
+      "a1": "Small orders are usually ready in 3–5 business days. For large or custom projects, we recommend reaching out 2–3 weeks in advance.",
+      "q2": "Do you deliver outside of Samarkand?",
+      "a2": "Yes, we deliver across Uzbekistan. Contact us to find out delivery costs and timelines.",
+      "q3": "Do you provide a product warranty?",
+      "a3": "Yes. All our products are made from 100% natural gypsum and come with a quality guarantee. If a defect is found, we will replace or fix it.",
+      "q4": "Do you offer installation services?",
+      "a4": "Yes, our experienced craftsmen provide professional installation. The price depends on the volume and complexity of the project.",
+      "q5": "Is there a minimum order quantity?",
+      "a5": "Minimum order quantities vary by product type. Some items have no minimum, while others follow the conditions in our price list."
+    },
+    "comparison": {
+      "gypsum": "Gypsum",
+      "polyurethane": "Polyurethane",
+      "gyp_1": "Lasts over 100 years",
+      "gyp_2": "Natural material",
+      "gyp_3": "Non-toxic, breathable material",
+      "poly_1": "Toxic",
+      "poly_2": "Deteriorates within a few years",
+      "poly_3": "Fire hazard, banned in public spaces"
+    },
+    "contacts": {
+      "subtitle": "Get in touch",
+      "title": "Our Contacts",
+      "questions_title": "Still have questions?",
+      "questions_desc": "Fill out the form and we will contact you",
+      "address_name": "Showroom & Production",
+      "address_street": "Samarkand city (Showroom)",
+      "address_hours": "Mon-Fri: 9:00 - 18:00\nSat: 10:00 - 15:00",
+      "phone_label": "Phone",
+      "email_label": "Email",
+      "address_label": "Address",
+      "hours_label": "Working hours",
+      "social_label": "Follow us",
+      "map_click": "Click to activate map",
+      "map_close": "Close"
+    },
+    "cookies": {
+      "desc": "We use cookies to ensure our website works correctly and to analyze network traffic.",
+      "link": "Consent to data processing and policy",
+      "btn": "Got it"
+    }
+  },
+  "AboutPage": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_about": "About company",
+    "title": "Elit Dekor — Gypsum Stucco Factory",
+    "desc1": "Elit Dekor is a reliable company engaged in the production and installation of gypsum products in Samarkand since 2018.",
+    "desc2": "In our catalog there are more than 5000 types of products made of gypsum, glass fiber gypsum and glass fiber concrete, and they are constantly replenished. Our offices and showrooms are located in Samarkand, with a network of representatives.",
+    "desc3": "We are always ready to manufacture custom gypsum stucco according to your sketches and perform professional installation.",
+    "director_role": "General Director",
+    "stat_year": "Year founded",
+    "stat_items": "Catalog items",
+    "stat_projects": "Completed projects",
+    "stat_designers": "Designers database",
+    "why_title": "Why choose us",
+    "adv1_title": "Quality assurance",
+    "adv1_desc": "All products are manufactured in our own factory following all standards",
+    "adv2_title": "Wide assortment",
+    "adv2_desc": "Over 5000 product types for any interior and facade style",
+    "adv3_title": "Full cycle",
+    "adv3_desc": "Design, production, delivery, and installation under one roof",
+    "adv4_title": "8+ years experience",
+    "adv4_desc": "Over 20 years in stucco market. Thousands of completed projects"
+  },
+  "CatalogSection": {
+    "more_categories": "More categories",
+    "show_more": "Show more",
+    "karniz_title": "Cornices",
+    "karniz_desc": "{count} models · {groups} size groups",
+    "karniz_btn": "Open catalog",
+    "bortkarniz_title": "Bort_Karniz",
+    "bortkarniz_desc": "{count} models · {groups} size groups",
+    "bortkarniz_btn": "Open catalog"
+  },
+  "CatalogPage": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_interior": "Interior decor",
+    "title": "Interior decor",
+    "desc": "Gypsum stucco for interior from Elit Dekor factory. Over 5000 types of products."
+  },
+  "ProductCard": {
+    "from_price": "from",
+    "unit": "l.m.",
+    "currency": "UZS",
+    "detail_btn": "View",
+    "made_to_order": "Made to order",
+    "in_stock": "In stock",
+    "add_to_cart": "Add to cart",
+    "add_to_cart_aria": "Add {name} to cart",
+    "aria_view": "View {name}"
+  },
+  "CategoryPage": {
+    "breadcrumb_home": "Home",
+    "found": "Found",
+    "found_suffix": "products",
+    "empty_title": "Nothing found",
+    "empty_desc": "Try adjusting the filters",
+    "clear_filters": "Clear filters",
+    "filters_btn": "Filters",
+    "filters_title": "Filters",
+    "sort_label": "Sort",
+    "sort_default": "Default",
+    "sort_price_asc": "Price: low to high",
+    "sort_price_desc": "Price: high to low",
+    "filter_height": "Height (mm)",
+    "filter_price": "Price (UZS/l.m.)",
+    "filter_material": "Material",
+    "filter_availability": "Availability",
+    "filter_in_stock": "In stock",
+    "filter_made_to_order": "Made to order",
+    "active_filters": "Active filters",
+    "clear_all": "Clear all",
+    "min": "from",
+    "max": "to",
+    "apply": "Apply",
+    "karnizy": "Cornices",
+    "rozetki": "Rosettes",
+    "moldinghi": "Moldings",
+    "friezes": "Friezes",
+    "columns": "Columns",
+    "panels": "Panels",
+    "other": "Other"
+  },
+  "FasadPage": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_facade": "Glass fiber concrete",
+    "title": "Glass Fiber Reinforced Concrete (GFRC)",
+    "desc1": "Glass Fiber Reinforced Concrete (GFRC) is a composite material made of cement matrix reinforced with glass fibers. It has high strength, frost resistance, and durability.",
+    "desc2": "Ideal for facade decoration: cornices, columns, pilasters, and other architectural elements.",
+    "feature1": "High strength",
+    "feature2": "Frost resistance",
+    "feature3": "Moisture resistance",
+    "feature4": "Durability",
+    "feature5": "Ideal for facades",
+    "catalog_btn": "Facade decor catalog",
+    "order_title": "Order GFRC products"
+  },
+  "FibrogipsPage": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_fibro": "Glass fiber gypsum",
+    "title": "Glass Fiber Gypsum (GFG)",
+    "desc1": "Glass Fiber Gypsum (GFG) is a composite material made of gypsum and glass fiber. It offers high strength, lightness, and capability to form complex architectural shapes.",
+    "desc2": "GFG products are ideal for interior decoration with high ceilings, domes, arches, and facade works.",
+    "feature1": "High strength",
+    "feature2": "Lightweight",
+    "feature3": "Fire resistance",
+    "feature4": "Durability",
+    "feature5": "Complex shapes creation",
+    "order_title": "Order GFG products",
+    "usage_title": "GFG Applications",
+    "use1_title": "Main Temple Project",
+    "use1_desc": "Major project utilizing GFG",
+    "use2_title": "Interior decor",
+    "use2_desc": "Cornices, rosettes, moldings made of GFG",
+    "use3_title": "Facade decor",
+    "use3_desc": "Cornices, columns, pilasters made of GFG"
+  },
+  "CartPage": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_cart": "Cart",
+    "title": "Shopping Cart",
+    "empty_title": "Your cart is empty",
+    "empty_desc": "Add products from the catalog",
+    "go_catalog": "Go to catalog",
+    "items_in_cart": "Items in cart",
+    "clear_cart": "Clear cart",
+    "art_sku": "SKU:",
+    "currency": "UZS",
+    "total_heading": "Summary",
+    "total_items": "Items:",
+    "total_sum": "Total:",
+    "checkout_btn": "Checkout",
+    "continue_shopping": "Continue shopping",
+    "price_on_request": "Price on request",
+    "price_after_order": "Price confirmed after order"
+  },
+  "ProductPage": {
+    "tech_title": "Specifications",
+    "tech_height": "Height, mm",
+    "tech_depth": "Depth, mm",
+    "tech_material": "Material",
+    "tech_min_order": "Minimum order, lin.m",
+    "tech_drawing": "Profile cross-section",
+    "breadcrumb_home": "Home",
+    "breadcrumb_catalog": "Interior decor",
+    "material": "Material",
+    "dimensions": "Dimensions",
+    "weight": "Weight",
+    "min_order": "Min. order",
+    "weight_unit": "kg/l.m.",
+    "min_order_unit": "l.m.",
+    "availability_in_stock": "In stock",
+    "availability_made_to_order": "Made to order",
+    "view_3d": "View in 3D",
+    "calc_title": "How many metres do you need?",
+    "calc_length_label": "Required length (metres)",
+    "calc_pieces": "pcs.",
+    "calc_actual": "Actual length",
+    "calc_total": "Estimated total",
+    "calc_min_warning": "Minimum order: {min} l.m.",
+    "calc_note": "* Estimated price; exact amount confirmed by manager.",
+    "order_btn": "Request a quote",
+    "order_title": "Request a quote",
+    "order_name": "Your name",
+    "order_phone": "Phone (+998)",
+    "order_comment": "Comment (optional)",
+    "order_length_auto": "Required length: {length} l.m.",
+    "order_submit": "Send",
+    "order_sending": "Sending...",
+    "order_success": "Your request has been received! We will contact you shortly.",
+    "order_error": "An error occurred. Please try again.",
+    "order_err_name": "Please enter your name",
+    "order_err_phone": "Please enter your phone",
+    "order_err_phone_format": "Must start with +998",
+    "tab_description": "Description",
+    "tab_dimensions": "Dimensions",
+    "tab_install": "Installation",
+    "install_text": "Contact our experienced specialists for cornice installation. We provide full service — from measurements to complete installation.",
+    "downloads_title": "3D models & drawings",
+    "downloads_desc": "Download free to add to your project.",
+    "download_btn": "Download",
+    "download_pdf": "Download technical datasheet",
+    "download_aria": "Download {code} in {format} format",
+    "related_title": "Similar products",
+    "services_title": "You may also need",
+    "svc_design": "Custom design",
+    "svc_install": "Professional installation",
+    "svc_measure": "Measurement service",
+    "svc_delivery": "Delivery",
+    "viewer_rotate": "Drag to rotate, wheel or pinch to zoom",
+    "viewer_loading": "Loading...",
+    "viewer_error": "3D model failed to load",
+    "viewer_close": "Close",
+    "viewer_zoom_out": "Zoom out",
+    "viewer_zoom_in": "Zoom in",
+    "viewer_reset": "Reset view",
+    "viewer_autorotate": "Auto-rotate",
+    "viewer_fullscreen": "Fullscreen",
+    "telegram_cta": "Ask on Telegram",
+    "phone_cta": "Call us",
+    "add_to_cart": "Add to cart",
+    "badge_gypsum": "Gypsum",
+    "badge_eco": "Eco-friendly",
+    "badge_paintable": "Paintable",
+    "badge_fragile": "Handle with care",
+    "badge_24h": "Ready in 24h",
+    "specs_title": "Specifications",
+    "specs_min_order": "Min. order",
+    "specs_height": "Height",
+    "specs_depth": "Depth",
+    "specs_material": "Material",
+    "specs_weight": "Weight",
+    "specs_note": "Price excludes delivery"
+  },
+  "SearchPage": {
+    "title": "Search",
+    "placeholder": "Enter search query...",
+    "submit_btn": "Search",
+    "found_count": "Found",
+    "results_suffix": "results",
+    "empty_title": "Nothing found",
+    "empty_desc": "Try changing your search query",
+    "types": {
+      "category": "Category",
+      "service": "Service",
+      "page": "Page"
+    }
+  },
+  "ArticlesPage": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_blog": "Blog",
+    "title": "Elit Dekor Blog",
+    "read_more": "Read more →",
+    "questions_title": "Have questions?",
+    "questions_desc": "Fill out the form and we will contact you"
+  },
+  "CartDrawer": {
+    "order_done_title": "Your order has been received!",
+    "order_done_number": "Number",
+    "order_done_text": "We will contact you shortly.",
+    "order_done_close": "Close",
+    "order_done_catalog": "Back to catalog",
+    "title": "Your selection",
+    "close_aria": "Close cart",
+    "empty_title": "Your selection is empty",
+    "empty_desc": "Browse the catalog and add products you like",
+    "catalog_link": "Go to catalog",
+    "success_title": "Request sent!",
+    "success_msg": "We will contact you shortly to discuss your order.",
+    "close_btn": "Close",
+    "badge_aria": "{count} items in cart",
+    "list_heading": "Products",
+    "remove": "Remove",
+    "qty_minus": "Decrease",
+    "qty_plus": "Increase"
+  },
+  "OrderForm": {
+    "name_label": "Your name",
+    "name_placeholder": "e.g. John Smith",
+    "phone_label": "Phone number",
+    "phone_placeholder": "+998 (__) ___-__-__",
+    "comment_label": "Comment (optional)",
+    "comment_placeholder": "Any additional notes about your order",
+    "submit_btn": "Send request",
+    "loading": "Sending...",
+    "success_msg": "Your request has been sent!",
+    "err_name": "Please enter your name",
+    "err_phone": "Please enter your phone number",
+    "err_cart_empty": "Please add products to your selection first",
+    "err_send": "Failed to send. Please try again.",
+    "err_agree": "Consent is required"
+  },
+  "KarnizCatalog": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_catalog": "Catalog",
+    "interior_title": "Interior {name}s",
+    "category_title": "{cat} {name}s",
+    "all_chip": "All",
+    "sort_default": "Default order",
+    "sort_price_asc": "Price: low to high ↑",
+    "sort_price_desc": "Price: high to low ↓",
+    "sort_code_asc": "By code (K-001...)",
+    "sort_dim_asc": "By size (smallest to largest)",
+    "search_placeholder_karniz": "Search: K-001, 30×30...",
+    "search_placeholder_bort": "Search: BK-001, 120×80...",
+    "filter_has_price": "With price only",
+    "product_count": "{count} products",
+    "not_found": "Nothing found",
+    "show_all": "Show all",
+    "seo_title": "{name} — gypsum moldings",
+    "seo_p1": "Elit Dekor is a manufacturer of gypsum products for interior and facade in Uzbekistan. Our products are made of high-grade G-16 gypsum, bringing elegance to your interior.",
+    "seo_p2": "Each product has a 3D model and technical drawing. Installation services are provided. Contact our specialists for prices and dimensions."
+  },
+  "KarnizCard": {
+    "added_toast": "✓ Added to cart",
+    "currency_pm": "UZS / l.m.",
+    "price_on_request": "Price on request",
+    "standard_length": "Standard length",
+    "in_cart": "In cart",
+    "add_to_cart_aria": "Add {kod} to cart"
+  },
+  "ProductDetail": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_catalog": "Catalog",
+    "not_found": "Product not found",
+    "back_to_catalog": "Back to catalog",
+    "icon_eco": "Eco material",
+    "icon_fire": "Fire resistant",
+    "icon_paint": "Paintable",
+    "icon_care": "Fragile",
+    "icon_time": "24 hours",
+    "spec_material": "Material:",
+    "spec_dimensions": "Dimensions:",
+    "spec_catalog": "Catalog:",
+    "desc_template": "{nomi} ({kod}) — {turi} crafted at the Elit Dekor factory from high-grade G-16 gypsum.{balandlik} Widely used in interior decoration.",
+    "height_info": " Height {h}mm.",
+    "price_label": "Price:",
+    "price_on_request": "On request",
+    "currency_pm": "UZS/l.m.",
+    "qty_label": "Quantity (l.m.)",
+    "add_to_cart": "Add to cart",
+    "in_cart": "✓ In cart",
+    "added_toast": "✓ Added",
+    "request_calc": "Request calculation",
+    "view_3d": "View in 3D",
+    "view_3d_sub": "Rotate, zoom in",
+    "view_3d_soon": "Model coming soon",
+    "view_3d_empty": "3D file for this model is not uploaded yet. It will appear here once download formats are ready.",
+    "close": "Close",
+    "downloads_title": "3D models and drawings",
+    "download_model": "Download model",
+    "coming_soon": "Coming soon",
+    "download_title_fmt": "Download {ext}",
+    "related_title": "You may also like",
+    "ask_telegram": "Ask on Telegram",
+    "back_to_top": "Back to top",
+    "loading": "Loading..."
+  },
+  "CatalogHub": {
+    "breadcrumb_home": "Home",
+    "breadcrumb_catalog": "Catalog",
+    "title": "Interior decor catalog",
+    "karnizlar_title": "Cornices",
+    "bortkarnizlar_title": "Bort_Karniz",
+    "moldinglar_title": "Moldings",
+    "rozetkalar_title": "Ceiling Roses",
+    "frizlar_title": "Friezes",
+    "porezkalar_title": "Carved Borders",
+    "burchaklar_title": "Corners",
+    "coming_soon_badge": "Coming soon",
+    "in_production_desc": "Gypsum products for this category are being prepared. Contact our specialist for custom orders and complete catalogue details.",
+    "contact_consult": "Get Consultation",
+    "back_to_catalog": "All Categories",
+    "eyebrow": "Elit Dekor · Gypsum Craft",
+    "collection_title": "{title} Collection",
+    "check_1": "100% pure Samarkand gypsum (durable and eco-friendly)",
+    "check_2": "Class A1 fire safety (non-combustible natural mineral)",
+    "check_3": "Custom casting for individual dimensions and projects",
+    "check_4": "3ds Max, DWG, and OBJ architectural models provided",
+    "ask_telegram": "Ask on Telegram"
+  },
+  "akobirPortfolio": {
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "experience": "Experience",
+      "services": "Services",
+      "projects": "Projects"
+    },
+    "hero": {
+      "line1": "EXPLORE MY",
+      "line2": "PORTFOLIO",
+      "roleLine1": "Business Analyst",
+      "roleLine2": "& Vibe Coder",
+      "tagline": "Crafting high-impact digital products that stand out from the crowd.",
+      "scrollDown": "Scroll down",
+      "contactMe": "Contact me"
+    },
+    "expandAbout": {
+      "topLeft": "TURNING VISIONARY IDEAS INTO FAST, DISTINCTIVE DIGITAL EXPERIENCES",
+      "topRight": "BASED IN TASHKENT • WORLDWIDE",
+      "discipline": "DISCIPLINE & CRAFT — BUSINESS ANALYSIS • VIBE CODING • NEXT.JS • FIGMA",
+      "bio": "I SPECIALIZE IN BRIDGING SHARP BUSINESS ANALYSIS WITH AI-ACCELERATED VIBE CODING — SHIPPING HIGH-CLARITY DIGITAL PRODUCTS WITH SPEED, PRECISION, AND MEASURABLE IMPACT.",
+      "getInTouch": "GET IN TOUCH",
+      "services": "SERVICES",
+      "scrollPrompt": "BACKGROUND & VISION · SCROLL TO EXPAND"
+    },
+    "aboutDetails": {
+      "heading": "About me",
+      "bio": "I'm Akobir Qo'chqorov, a 21-year-old Business Analyst & Vibe Coder at PDP University in Tashkent. I bridge deep business analysis with AI-accelerated vibe coding and modern frontend engineering to turn complex ideas into fast, high-impact digital products.",
+      "pillar1Tag": "01 · BUSINESS ANALYSIS",
+      "pillar1Title": "Clarity & Product Logic",
+      "pillar1Desc": "BPMN, UML, PRD, and sharp user-flow thinking — questioning why every feature exists before writing a single line of code.",
+      "pillar2Tag": "02 · VIBE CODING SYNERGY",
+      "pillar2Title": "AI-Accelerated Shipping",
+      "pillar2Desc": "Combining business analysis with rapid AI-driven vibe coding in Next.js & TypeScript to launch high-impact products fast."
+    },
+    "experience": {
+      "eyebrow": "CAREER TIMELINE · 2022 — PRESENT",
+      "title1": "WORK",
+      "title2": "EXPERIENCE",
+      "roleInspector": "ROLE INSPECTOR",
+      "tabs": {
+        "impact": "Impact",
+        "analysis": "Analysis",
+        "stack": "Stack"
+      },
+      "education": "EDUCATION",
+      "liquidLabel": "INTERACTIVE LIQUID SKILLS · MOVE CURSOR OR TILT PHONE",
+      "liquidGyro": "INTERACTIVE LIQUID SKILLS · GYRO ACTIVE",
+      "enableTilt": "Enable Tilt",
+      "eduTitle": "Education & Skills",
+      "eduSub": "PDP University · Liquid Lab"
+    },
+    "services": {
+      "eyebrow": "WHAT I BUILD · REAL SOLUTIONS",
+      "heading": "SERVICES",
+      "deliverables": "WEBSITE & PRODUCT TYPES",
+      "examplesLabel": "LIVE EXAMPLES",
+      "inquire": "INQUIRE"
+    },
+    "projects": {
+      "eyebrow": "FEATURED CASE STUDIES",
+      "heading": "PROJECTS",
+      "liveProject": "Live Project",
+      "archiveEyebrow": "ALL SHIPPED WORK & REPOSITORIES",
+      "archiveHeading": "COMPLETE ARCHIVE",
+      "openProject": "Open Project",
+      "all": "All"
+    },
+    "footer": {
+      "eyebrow": "AVAILABLE FOR SELECTIVE COLLABORATIONS",
+      "letsTalk": "LET'S TALK"
+    },
+    "modal": {
+      "eyebrow": "START A CONVERSATION",
+      "heading": "LET'S BUILD SOMETHING",
+      "namePlaceholder": "Your Name",
+      "emailPlaceholder": "Email Address",
+      "msgPlaceholder": "Tell me about your project...",
+      "send": "SEND MESSAGE",
+      "sentTitle": "Message Ready!",
+      "sentDesc": "For instant reply, reach Akobir directly on Telegram (@akoow_007) or akobirqochqorov@gmail.com."
+    },
+    "expData": {
+      "01": {
+        "period": "2025 — PRESENT",
+        "phase": "FINTECH SYSTEMS",
+        "role": "Frontend Developer & Business Analyst",
+        "summary": "Designing banking interfaces, modular frontend widgets, and translating complex transaction requirements into intuitive UI logic.",
+        "impact": [
+          {
+            "label": "Banking UI & Card Widgets",
+            "detail": "Built responsive card management flows, account summaries, and secure form patterns."
+          },
+          {
+            "label": "Transaction Experience",
+            "detail": "Streamlined multi-step transfer flows with clear validation and instant user feedback."
+          },
+          {
+            "label": "Cross-Device Consistency",
+            "detail": "Delivered pixel-accurate interfaces across desktop banking and mobile viewports."
+          }
+        ],
+        "analysis": [
+          {
+            "label": "PRD → UI State Mapping",
+            "detail": "Translated complex fintech product requirements directly into deterministic UI states."
+          },
+          {
+            "label": "BPMN Flow Modeling",
+            "detail": "Mapped payment edge cases, failure states, and approval steps before implementation."
+          }
+        ],
+        "stack": [
+          {
+            "name": "Next.js & React",
+            "role": "App Router & Modular UI"
+          },
+          {
+            "name": "TypeScript",
+            "role": "Strict Financial Types"
+          },
+          {
+            "name": "Tailwind CSS",
+            "role": "Design System & Dark UI"
+          },
+          {
+            "name": "BPMN / PRD",
+            "role": "Business Logic Modeling"
+          }
+        ]
+      },
+      "02": {
+        "period": "2023 — 2024",
+        "phase": "ENERGY ANALYTICS",
+        "role": "Frontend Developer",
+        "summary": "Developed modular frontend architectures, managed real-time energy data dashboards, and optimized web application performance.",
+        "impact": [
+          {
+            "label": "Energy Data Dashboards",
+            "detail": "Developed real-time client dashboards for visualizing and monitoring energy metrics."
+          },
+          {
+            "label": "Modular Component System",
+            "detail": "Engineered reusable React & Next.js building blocks for faster feature delivery."
+          },
+          {
+            "label": "Performance Optimization",
+            "detail": "Reduced render bottlenecks and improved dark-mode responsiveness across devices."
+          }
+        ],
+        "analysis": [
+          {
+            "label": "KPI & Metric Hierarchy",
+            "detail": "Structured dense energy telemetry into scannable, decision-ready dashboard views."
+          },
+          {
+            "label": "Client Workflow Alignment",
+            "detail": "Iterated directly on operator feedback to eliminate unnecessary reporting clicks."
+          }
+        ],
+        "stack": [
+          {
+            "name": "React & Next.js",
+            "role": "Dashboard Architecture"
+          },
+          {
+            "name": "TypeScript",
+            "role": "Data Visualization Types"
+          },
+          {
+            "name": "Tailwind CSS",
+            "role": "Responsive Dark Theme"
+          },
+          {
+            "name": "Data Analytics",
+            "role": "Telemetry & Charts"
+          }
+        ]
+      },
+      "03": {
+        "period": "2023",
+        "phase": "USER EMPATHY",
+        "role": "Customer Support Specialist",
+        "summary": "Interacted with hundreds of customers daily, resolving technical issues and mastering real-world user communication dynamics.",
+        "impact": [
+          {
+            "label": "High-Volume Problem Solving",
+            "detail": "Resolved technical & account issues for hundreds of telecom and fintech users daily."
+          },
+          {
+            "label": "Fast Escalation Loops",
+            "detail": "Reduced repeat tickets by writing clear, structured reproduction steps for engineers."
+          }
+        ],
+        "analysis": [
+          {
+            "label": "User Pain-Point Discovery",
+            "detail": "Identified recurring onboarding & billing friction points directly from live users."
+          },
+          {
+            "label": "Empathy-Driven UX",
+            "detail": "Brought real-world customer communication clarity into every product I design today."
+          }
+        ],
+        "stack": [
+          {
+            "name": "CRM & Ticketing",
+            "role": "Issue Triage & SLAs"
+          },
+          {
+            "name": "User Research",
+            "role": "Live Friction Audits"
+          },
+          {
+            "name": "Communication",
+            "role": "Tech ↔ User Translation"
+          }
+        ]
+      },
+      "04": {
+        "period": "2022",
+        "phase": "INFRASTRUCTURE",
+        "role": "Network Support Technician",
+        "summary": "Diagnosed gateway and router configuration issues and supported users on broadband and network connection setups.",
+        "impact": [
+          {
+            "label": "Gateway & Router Diagnostics",
+            "detail": "Troubleshot broadband, DNS, and hardware router setups for residential & B2B clients."
+          },
+          {
+            "label": "Reliable Field Resolution",
+            "detail": "Guided users step-by-step through network stabilization and hardware configuration."
+          }
+        ],
+        "analysis": [
+          {
+            "label": "Root-Cause Triage",
+            "detail": "Practiced systematic elimination—from physical line checks to protocol-level fixes."
+          }
+        ],
+        "stack": [
+          {
+            "name": "TCP/IP & DNS",
+            "role": "Network Diagnostics"
+          },
+          {
+            "name": "Router Config",
+            "role": "Gateway & NAT Setup"
+          },
+          {
+            "name": "Broadband",
+            "role": "Latency & Signal Triage"
+          }
+        ]
+      },
+      "05": {
+        "period": "2022 — 2023",
+        "phase": "CREATIVE AGENCY",
+        "role": "Mobilographer & Video Creator",
+        "summary": "Directed, shot, and edited commercial vertical reels, brand promos, and dynamic visual stories for agency clients.",
+        "impact": [
+          {
+            "label": "Commercial Reels & Production",
+            "detail": "Filmed and edited high-retention short-form video campaigns for local brands."
+          },
+          {
+            "label": "Dynamic Cuts & Color Grading",
+            "detail": "Crafted rhythmic pacing, lighting balance, and mobile-first visual hooks."
+          },
+          {
+            "label": "Client Brand Storytelling",
+            "detail": "Turned agency briefs into engaging visual narratives tailored for social feeds."
+          }
+        ],
+        "analysis": [],
+        "stack": []
+      }
+    },
+    "educationItems": [
+      {
+        "period": "2023 — Present",
+        "name": "PDP University",
+        "detail": "Software Engineering & Business Analytics (4th-year)"
+      },
+      {
+        "period": "2012 — 2023",
+        "name": "Specialized School №160",
+        "detail": "Physics & Mathematics Focus"
+      }
+    ],
+    "skillDetails": {
+      "HTML & CSS": "Semantic HTML5, CSS Grid/Flexbox, hardware-accelerated animations",
+      "Tailwind CSS": "Design tokens, responsive layouts, custom glass & dark-mode systems",
+      "JS & TypeScript": "Type-safe architectures, async state flows, clean functional patterns",
+      "Agile & Scrum": "Sprint planning, backlog prioritization, iterative product delivery",
+      "BPMN & UML": "Business process mapping, sequence diagrams, system logic flows",
+      "PRD Design": "Product requirements, user stories, acceptance criteria & scope metrics",
+      "Figma (UI/UX)": "Wireframing, interactive prototypes, component systems & handoff",
+      "Data Analysis & SQL": "Relational queries, KPI tracking, dashboard metrics & insights",
+      "React_NextJS": "App Router, Server Actions, SSR/static export, performance tuning"
+    },
+    "servicesList": [
+      {
+        "num": "01",
+        "name": "Vibe Coding & Frontend",
+        "description": "Fast, AI-accelerated Next.js & TypeScript web products built from scratch — from high-converting landing pages to full SaaS MVPs.",
+        "deliverables": [
+          "Landing & Promo Websites",
+          "SaaS & Startup MVPs",
+          "AI-Powered Platforms",
+          "Interactive 3D & E-Commerce Catalogs",
+          "Multi-language Corporate Sites (UZ/RU/EN)",
+          "HoReCa, Travel & Booking Portals"
+        ],
+        "examples": "Arlo AI · SkillSwap · Intask · Elit Dekor · OstimGlobal · Moxridin"
+      },
+      {
+        "num": "02",
+        "name": "Business Analysis & PRD",
+        "description": "Turning vague ideas into crystal-clear product specifications, process diagrams, and developer-ready backlogs before a single line of code is written.",
+        "deliverables": [
+          "Product Requirements Documents (PRD)",
+          "BPMN & UML Process Modeling",
+          "User Flows & Edge-Case Mapping",
+          "Sprint Backlog & User Stories",
+          "Competitor & KPI Audits",
+          "UX Friction Diagnostics"
+        ],
+        "examples": "PayFintech · Pully · SkillSwap · Greenbyte"
+      },
+      {
+        "num": "03",
+        "name": "Fintech & Analytics Dashboards",
+        "description": "High-clarity financial interfaces, P2P payment flows, card management widgets, and real-time B2B telemetry dashboards.",
+        "deliverables": [
+          "Banking & Card Management UI",
+          "P2P Payment & Transfer Flows",
+          "Real-Time Energy & KPI Dashboards",
+          "Admin & CRM Control Panels",
+          "Rating & Evaluation Systems",
+          "Secure Form & Validation Architecture"
+        ],
+        "examples": "PayFintech · Pully · Greenbyte · Bahola · Garant"
+      },
+      {
+        "num": "04",
+        "name": "UI/UX & Creative Motion",
+        "description": "Editorial design systems in Figma paired with 60fps GSAP, Framer Motion, View Transitions, and interactive Canvas physics.",
+        "deliverables": [
+          "Figma Wireframes & Interactive Prototypes",
+          "Custom Design Systems & Tokens",
+          "Dark / Light Adaptive Themes",
+          "GSAP & View Transitions Motion",
+          "Site Redesign & UI Audits",
+          "Responsive Mobile-First Engineering"
+        ],
+        "examples": "Portfolio V2 · VibeCoding · Tozago · TravelZone"
+      }
+    ],
+    "projectDescs": {
+      "Payfintech": "Modern banking interface with transaction flows, card management widgets, and secure, high-clarity financial form patterns.",
+      "Greenbyte": "Energy analytics platform featuring real-time data visualization, modular architecture, and a responsive dark-mode dashboard.",
+      "Pully": "Peer-to-peer payment platform unifying bank accounts and e-wallets into one fast, intuitive financial interface.",
+      "Arlo AI": "AI productivity assistant with conversational UI, prompt management, ElevenLabs voice integration, and real-time streaming.",
+      "Intask": "Task & productivity workspace with structured boards, smart reminders, and a focus-first, distraction-free layout.",
+      "Garant": "Customer loyalty & rewards platform web application.",
+      "SkillSwap": "Peer-to-peer student skill exchange with AI verification.",
+      "VibeCoding": "Interactive AI-driven vibe coding hub & rapid product studio.",
+      "Bahola": "Next.js rating & evaluation web application.",
+      "Elit Dekor": "Next.js 15 architectural gypsum catalog & 3D showroom.",
+      "OstimGlobal": "Multi-language corporate web platform.",
+      "Tozago": "Vite + React + TypeScript service & booking platform.",
+      "Oxen Travel": "Travel & tour experience digital platform.",
+      "TravelZone": "Destination discovery and tour booking website.",
+      "3BEY & Moxridin": "Restaurant & hospitality websites (3BEY & Moxridin).",
+      "SkillSwap_uz": "Peer-to-peer student skill exchange platform with university auth, AI GitHub portfolio verification, and real-time Socket.io chat."
+    },
+    "categories": {
+      "All": "All",
+      "Fintech": "Fintech",
+      "AI & Ed-Tech": "AI & Ed-Tech",
+      "Web & SaaS": "Web & SaaS",
+      "Services & Hospitality": "Services & Hospitality"
+    }
+  }
+}

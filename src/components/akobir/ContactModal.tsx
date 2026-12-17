@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Send, Mail, MapPin, CheckCircle2 } from 'lucide-react';
 import { OWNER } from '@/data/akobirPortfolio';
+import { useAkobirLang } from '@/context/AkobirLangContext';
 
 interface ContactModalProps {
   open: boolean;
@@ -11,6 +12,7 @@ interface ContactModalProps {
 }
 
 export function ContactModal({ open, onClose, defaultService = 'Frontend Engineering' }: ContactModalProps) {
+  const { t } = useAkobirLang();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [service, setService] = useState(defaultService);
@@ -50,20 +52,17 @@ export function ContactModal({ open, onClose, defaultService = 'Frontend Enginee
         </button>
 
         <p className="text-[11px] uppercase tracking-[0.22em] text-white/50">
-          START A CONVERSATION
+          {t.modal.eyebrow}
         </p>
         <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mt-1">
-          LET&apos;S BUILD SOMETHING
+          {t.modal.heading}
         </h3>
 
         {sent ? (
           <div className="py-12 flex flex-col items-center text-center gap-3">
             <CheckCircle2 className="w-12 h-12 text-emerald-400" />
-            <p className="text-lg font-semibold text-white">Message Ready!</p>
-            <p className="text-sm text-white/60 max-w-xs">
-              For instant reply, reach Akobir directly on Telegram ({OWNER.telegramHandle}) or{' '}
-              {OWNER.email}.
-            </p>
+            <p className="text-lg font-semibold text-white">{t.modal.sentTitle}</p>
+            <p className="text-sm text-white/60 max-w-xs">{t.modal.sentDesc}</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
@@ -71,7 +70,7 @@ export function ContactModal({ open, onClose, defaultService = 'Frontend Enginee
               <input
                 type="text"
                 required
-                placeholder="Your Name"
+                placeholder={t.modal.namePlaceholder}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/50"
@@ -79,7 +78,7 @@ export function ContactModal({ open, onClose, defaultService = 'Frontend Enginee
               <input
                 type="email"
                 required
-                placeholder="Email Address"
+                placeholder={t.modal.emailPlaceholder}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/50"
@@ -91,16 +90,17 @@ export function ContactModal({ open, onClose, defaultService = 'Frontend Enginee
               onChange={(e) => setService(e.target.value)}
               className="w-full rounded-2xl bg-[#181818] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-white/50"
             >
-              <option value="Frontend Engineering">Frontend Engineering (Next.js / React)</option>
-              <option value="Business Analysis & PRD">Business Analysis & PRD</option>
-              <option value="UI/UX & Creative Motion">UI/UX & Creative Motion</option>
-              <option value="Full-Cycle Hybrid Delivery">Full-Cycle Hybrid Delivery</option>
+              {t.servicesList.map((srv) => (
+                <option key={srv.num} value={srv.name}>
+                  {srv.name}
+                </option>
+              ))}
             </select>
 
             <textarea
               required
               rows={3}
-              placeholder="Tell me about your project..."
+              placeholder={t.modal.msgPlaceholder}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/50 resize-none"
@@ -117,7 +117,7 @@ export function ContactModal({ open, onClose, defaultService = 'Frontend Enginee
                 outlineOffset: '-3px',
               }}
             >
-              SEND MESSAGE
+              {t.modal.send}
             </button>
           </form>
         )}

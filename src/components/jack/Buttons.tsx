@@ -5,10 +5,16 @@ import React from 'react';
 interface ContactButtonProps {
   onClick?: () => void;
   href?: string;
+  label?: string;
   className?: string;
 }
 
-export function ContactButton({ onClick, href = '#contact', className = '' }: ContactButtonProps) {
+export function ContactButton({
+  onClick,
+  href = '#contact',
+  label = 'Contact Me',
+  className = '',
+}: ContactButtonProps) {
   const styles: React.CSSProperties = {
     backgroundColor: 'var(--accent, #C8FF00)',
     color: 'var(--accent-ink, #07080A)',
@@ -20,14 +26,14 @@ export function ContactButton({ onClick, href = '#contact', className = '' }: Co
   if (onClick) {
     return (
       <button type="button" onClick={onClick} style={styles} className={classes}>
-        Contact Me
+        <span data-lw="char">{label}</span>
       </button>
     );
   }
 
   return (
     <a href={href} style={styles} className={classes}>
-      Contact Me
+      <span data-lw="char">{label}</span>
     </a>
   );
 }

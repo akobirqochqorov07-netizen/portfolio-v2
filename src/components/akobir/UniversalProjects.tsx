@@ -18,6 +18,7 @@ import {
   type AllProjectItem,
   type ProjectCardData,
 } from '@/data/akobirPortfolio';
+import { useAkobirLang } from '@/context/AkobirLangContext';
 
 const CATEGORIES: Array<'All' | AllProjectItem['category']> = [
   'All',
@@ -31,10 +32,14 @@ function StackingProjectCard({
   project,
   index,
   totalCards,
+  description,
+  liveLabel,
 }: {
   project: ProjectCardData;
   index: number;
   totalCards: number;
+  description: string;
+  liveLabel: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -97,7 +102,7 @@ function StackingProjectCard({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-medium uppercase tracking-widest px-6 py-2.5 sm:px-8 sm:py-3 text-xs sm:text-sm hover:bg-[#D7E2EA]/10 transition-colors"
               >
-                <span>Live Project</span>
+                <span>{liveLabel}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
@@ -105,7 +110,7 @@ function StackingProjectCard({
 
           {/* Description & Tags */}
           <p className="text-sm sm:text-base md:text-lg text-[#D7E2EA]/85 font-light leading-relaxed max-w-3xl mt-6">
-            {project.description}
+            {description}
           </p>
 
           <div className="flex flex-wrap gap-2 mt-6">
@@ -125,6 +130,7 @@ function StackingProjectCard({
 }
 
 export function UniversalProjects() {
+  const { t } = useAkobirLang();
   const [selectedCategory, setSelectedCategory] = useState<'All' | AllProjectItem['category']>(
     'All',
   );
@@ -142,16 +148,18 @@ export function UniversalProjects() {
     >
       <FadeIn delay={0} y={40}>
         <p
+          data-lw="word"
           className="text-center text-[11px] uppercase tracking-[0.28em] mb-3"
           style={{ color: 'var(--text-muted)' }}
         >
-          FEATURED CASE STUDIES
+          {t.projects.eyebrow}
         </p>
         <h2
+          data-lw="char"
           className="hero-heading-adaptive font-black uppercase text-center leading-none tracking-tight mb-14 sm:mb-20"
           style={{ fontSize: 'clamp(3rem, 11vw, 150px)' }}
         >
-          PROJECTS
+          {t.projects.heading}
         </h2>
       </FadeIn>
 
@@ -163,6 +171,11 @@ export function UniversalProjects() {
             project={project}
             index={index}
             totalCards={FEATURED_PROJECTS.length}
+            description={
+              (t.projectDescs as Record<string, string>)[project.name.replace(/\./g, '_')] ??
+              project.description
+            }
+            liveLabel={t.projects.liveProject}
           />
         ))}
       </div>
@@ -175,16 +188,18 @@ export function UniversalProjects() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <p
+              data-lw="word"
               className="text-[11px] uppercase tracking-[0.25em]"
               style={{ color: 'var(--text-muted)' }}
             >
-              ALL SHIPPED WORK &amp; REPOSITORIES
+              {t.projects.archiveEyebrow}
             </p>
             <h3
+              data-lw="char"
               className="text-3xl sm:text-5xl font-black uppercase mt-2"
               style={{ color: 'var(--text-primary)' }}
             >
-              COMPLETE ARCHIVE ({ALL_PROJECTS.length})
+              {t.projects.archiveHeading} ({ALL_PROJECTS.length})
             </h3>
           </div>
 
@@ -201,7 +216,7 @@ export function UniversalProjects() {
                   borderColor: selectedCategory === cat ? 'var(--accent)' : 'var(--border-subtle)',
                 }}
               >
-                {cat}
+                {(t.categories as Record<string, string>)[cat] ?? cat}
               </button>
             ))}
           </div>
@@ -263,7 +278,8 @@ export function UniversalProjects() {
                   className="text-sm font-light mt-2 leading-relaxed"
                   style={{ color: 'var(--text-muted)' }}
                 >
-                  {item.description}
+                  {(t.projectDescs as Record<string, string>)[item.name.replace(/\./g, '_')] ??
+                    item.description}
                 </p>
               </div>
 
@@ -274,7 +290,7 @@ export function UniversalProjects() {
                 className="mt-5 inline-flex items-center gap-1.5 text-xs uppercase tracking-widest font-semibold transition-colors"
                 style={{ color: 'var(--accent-text)' }}
               >
-                <span>Open Project</span>
+                <span data-lw="char">{t.projects.openProject}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>

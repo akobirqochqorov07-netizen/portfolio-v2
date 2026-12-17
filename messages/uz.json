@@ -1,0 +1,1060 @@
+{
+  "Header": {
+    "home": "Bosh sahifa",
+    "about": "Biz haqimizda",
+    "catalog": "Katalog",
+    "catalog_interior": "Interyer katalogi",
+    "catalog_facade": "Fasad katalogi",
+    "catalog_3d": "3D-panellar",
+    "catalog_special": "Maxsus buyurtma",
+    "gallery": "Galereya",
+    "virtual_showroom": "Virtual showroom",
+    "services": "Xizmatlar",
+    "contacts": "Aloqa",
+    "location_label": "Lokatsiya",
+    "email_label": "Pochta",
+    "search_placeholder": "Katalogda qidirish...",
+    "search_btn": "Qidirish",
+    "search_aria": "Qidirish",
+    "menu_aria": "Menyu",
+    "callback_btn": "Qo'ng'iroq buyurtma",
+    "work_hours_1": "Du.-Juma: 9:00 - 18:00",
+    "work_hours_2": "Shanba: 10:00 - 15:00",
+    "callback_title": "Qo'ng'iroq buyurtma",
+    "your_city": "Shahringiz",
+    "form_name_label": "Ism:",
+    "form_phone_label": "Telefon:",
+    "form_name_placeholder": "Misol: Ahrorov Sardor",
+    "form_phone_placeholder": "+998 (__) ___-__-__",
+    "form_agree": "Shaxsiy ma'lumotlarni qayta ishlashga roziman",
+    "form_privacy_link": "maxfiylik siyosati",
+    "form_submit": "Qo'ng'iroq buyurtma",
+    "form_success_title": "Rahmat!",
+    "form_success_msg": "Tez orada siz bilan bog'lanamiz.",
+    "form_err_name": "Ismingizni kiriting",
+    "form_err_phone": "Telefon raqamni kiriting",
+    "form_err_agree": "Rozilik talab etiladi",
+    "form_err_send": "Yuborib bo'lmadi. Qayta urinib ko'ring yoki +998 97 920 07 09 raqamiga qo'ng'iroq qiling."
+  },
+  "Footer": {
+    "cta_title": "Loyihangizni birgalikda boshlaymiz",
+    "cta_desc": "O'lchovdan o'rnatishgacha barcha bosqichni o'zimiz bajaramiz. Ariza qoldiring, mutaxassisimiz siz bilan bog'lanadi",
+    "btn": "Ariza qoldirish",
+    "rights": "Barcha huquqlar himoyalangan.",
+    "nav_about": "Biz haqimizda",
+    "nav_catalog": "Katalog",
+    "nav_gallery": "Galereya",
+    "nav_services": "Xizmatlar",
+    "nav_contacts": "Aloqa",
+    "nav_fibrobeton": "Steklofibrobeton",
+    "nav_3d": "3D-modellar",
+    "nav_fibrogips": "Steklofibrogips",
+    "nav_privacy": "Maxfiylik siyosati",
+    "nav_newsletter": "Axborot xabarnomalariga rozilik",
+    "nav_blog": "Blog",
+    "nav_video": "Video darslar",
+    "nav_tours": "Ekskursiyalar",
+    "nav_sitemap": "Sayt xaritasi",
+    "nav_director": "Direktorga yozing"
+  },
+  "ContactForm": {
+    "err_send": "Yuborib bo'lmadi. Qayta urinib ko'ring yoki +998 97 920 07 09 raqamiga qo'ng'iroq qiling.",
+    "name_label": "Ismingiz",
+    "phone_label": "Telefon raqam",
+    "email_label": "Email (ixtiyoriy)",
+    "name_placeholder": "Misol: Ahrorov Sardor",
+    "phone_placeholder": "+998 (__) ___-__-__",
+    "email_placeholder": "Misol: info@example.uz",
+    "submit_btn": "Zayavka qoldirish",
+    "loading": "Yuborilmoqda...",
+    "agree_text": "Shaxsiy ma'lumotlarni qayta ishlashga roziman",
+    "agree_privacy_link": "maxfiylik siyosati",
+    "newsletter_text": "Reklama va axborot xabarnomalarini olishga roziman",
+    "newsletter_link": "axborot xabarnomasi",
+    "success_msg": "Tez orada siz bilan bog'lanamiz.",
+    "err_name": "Ismingizni kiriting",
+    "err_phone": "Telefon raqamni kiriting",
+    "err_agree": "Rozilik talab etiladi"
+  },
+  "HeroSlider": {
+    "slide1_title": "Qadimiy Va Beqiyos Go'zallik",
+    "slide1_subtitle": "Bino ko'rinishini qirollar saroyidek bezatasiz",
+    "slide1_btn": "Smetani hisoblash",
+    "slide2_title": "Interyerda Benuqson Uslub",
+    "slide2_subtitle": "Eksklyuziv loyihalar uchun yengil va mustahkam ganch materiallari",
+    "slide2_btn": "Galereyani ko'rish",
+    "slide3_title": "ELIT DEKOR GANCHLARI",
+    "slide3_subtitle": "SAN'AT HAR BIR BURCHAKDA",
+    "slide3_btn": "Katalogni ko'rish",
+    "slide4_title": "FASADINGIZ UCHUN DEKOR",
+    "slide4_subtitle": "STEKLOFIBROBETONDAN",
+    "slide4_tagline": "G'OYALARNI HAYOTGA TATBIQ ETAMIZ",
+    "slide4_btn": "Hisoblashga buyurtma",
+    "slide5_title1": "Ganch bezaklarini",
+    "slide5_title2": "o'rnatish xizmatlari",
+    "slide5_subtitle": "professionallardan",
+    "slide5_btn": "Montajga ariza qoldirish",
+    "slide5_quality": "Sifatli montaj kafolati",
+    "slide5_brigadir": "shaxsiy brigadir bilan.",
+    "slide5_cycle": "To'liq ishlash jarayoni (sikli).",
+    "prev_aria": "Oldingi slayd",
+    "next_aria": "Keyingi slayd",
+    "dot_aria": "Slayd"
+  },
+  "ProcessPath": {
+    "section_title": "Buyurtmadan o'rnatishgacha",
+    "section_desc": "O'lchovdan montajgacha hamma bosqichni bitta jamoa bajaradi.",
+    "step1_title": "O'lcham olish",
+    "step1_desc": "Ustamiz obyektga kelib aniq o'lcham oladi.",
+    "step2_title": "Shartnoma va Smeta",
+    "step2_desc": "O'lchovlar asosida aniq xarajatlar smetasi va ish rejasi tuzilib, kelishiladi.",
+    "step3_title": "Ishlab chiqarish",
+    "step3_desc": "O'z zavodimizda gips va fibrobetondan tayyorlaymiz.",
+    "step4_title": "Yetkazib berish",
+    "step4_desc": "Dekorni obyektgacha ehtiyotkorlik bilan yetkazamiz.",
+    "step5_title": "O'rnatish",
+    "step5_desc": "Tajribali jamoa montaj qilib topshiradi."
+  },
+  "ServiceTimeline": {
+    "section_title": "Ishingiz qanday boradi",
+    "step1_title": "O'lcham olish",
+    "step1_desc": "Ustamiz obyektga kelib aniq o'lcham oladi va loyiha uchun barcha ma'lumotlarni yig'adi.",
+    "step2_title": "Dizayn loyiha",
+    "step2_desc": "Dizaynerlarimiz sizning interyer yoki fasadingizga mos yechim chizib beradi.",
+    "step3_title": "Ishlab chiqarish",
+    "step3_desc": "O'z zavodimizda gips va fibrobetondan yuqori sifatli elementlar tayyorlaymiz.",
+    "step4_title": "Yetkazib berish",
+    "step4_desc": "Tayyor mahsulotlarni obyektingizgacha ehtiyotkorlik bilan yetkazib beramiz.",
+    "step5_title": "O'rnatish",
+    "step5_desc": "Tajribali jamoa a'lo darajada montaj qiladi va siz uchun tozalab topshiradi."
+  },
+  "GalleryPage": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_gallery": "Galereya",
+    "title": "Galereya",
+    "desc": "Real loyihalarimiz va mukammal ganch bezaklarining nafis ko'rinishlari. Sizning interyeringiz uchun benuqson ilhom manbai.",
+    "all_filter": "Hammasi",
+    "categories": {
+      "int": "Interyerlar",
+      "panel": "Devor panellari",
+      "relyef": "Relyef va panno",
+      "kamin": "Kaminlar",
+      "ustun": "Ustun va konsollar",
+      "karniz": "Karniz va shift"
+    }
+  },
+  "ContactsPage": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_contacts": "Aloqa",
+    "title": "Aloqa",
+    "form_panel_title": "Zayavka qoldiring",
+    "form_panel_desc": "Savollaringiz bormi? Formani to'ldiring, menejerlarimiz eng qisqa vaqt ichida sizga aloqaga chiqishadi.",
+    "address_name": "Showroom va Ishlab chiqarish",
+    "address_street": "Samarqand shahri (Showroom)",
+    "address_hours": "Du.-Juma: 9:00 - 18:00\nSha.: 10:00 - 15:00"
+  },
+  "Brand": {
+    "work_hours_1": "Du.-Juma: 9:00 - 18:00",
+    "work_hours_2": "Shanba: 10:00 - 15:00"
+  },
+  "ServicesPage": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_services": "Xizmatlar",
+    "title": "Xizmatlarimiz",
+    "desc": "O'lcham olishdan montajgacha — barcha bosqichni o'z zavodimiz va jamoa bilan amalga oshiramiz.",
+    "cta": "Buyurtma berish",
+    "items": {
+      "tyaga": {
+        "title": "Gipsdan tyaga",
+        "subtitle": "Karniz va profillar",
+        "desc": "Zavodimizda an'anaviy va zamonaviy usullarda ishlangan karnizlar, galdirma profillar, rozеtkalar va boshqa profil elementlari tayyorlanadi. Har bir detalga mukammal silliqlik beriladi.",
+        "tags": [
+          "Interyerda",
+          "Fasadda"
+        ]
+      },
+      "lepka": {
+        "title": "Lepka",
+        "subtitle": "Naqsh va relyef bezaklar",
+        "desc": "Qo'lda yasalgan gips naqshlari, relyef panno va devoriy bezaklar. Klassik motilar, arabcha arabesk va zamonaviy geometrik kompozitsiyalar — sizning tanlovingiz.",
+        "tags": [
+          "Interyerda"
+        ]
+      },
+      "fibrobeton": {
+        "title": "Fibrobeton",
+        "subtitle": "Fasad dekorlari",
+        "desc": "Yog'in-sochin va UV nurga chidamli steklofibrobeton asosida ishlangan fasad qoplamalar. Engil, mustahkam, har qanday fasad shakliga moslashuvchan.",
+        "tags": [
+          "Fasadda"
+        ]
+      },
+      "eksklyuziv": {
+        "title": "Eksklyuziv buyurtmalar",
+        "subtitle": "Aynan sizning istagingiz bo'yicha",
+        "desc": "Eksklyuziv narsalarni yasash xizmati. Biz ayni sizning xohishingiz va chizmangizga qarab xohlagan gul va qolipni yasab beramiz. Faqat sizning obyektingiz uchun maxsus ishlab chiqariladi.",
+        "tags": [
+          "Maxsus dizayn"
+        ]
+      }
+    }
+  },
+  "VirtualShowroom": {
+    "hero_title": "Virtual Showroom",
+    "description": "Elit Dekor 3D Virtual Showroom — mahsulotlarimiz va interyer yechimlarimizni 360° interaktiv formatda tomosha qiling.",
+    "loading": "3D Virtual Showroom yuklanmoqda...",
+    "coming_soon": "Tez orada",
+    "coming_soon_desc": "Elit Dekor 3D Virtual Showroom loyihasi hozirda tayyorlanmoqda. Tez kunda to‘liq interaktiv formatda taqdim etiladi.",
+    "back_to_home": "Bosh sahifaga qaytish"
+  },
+  "HomePage": {
+    "about": {
+      "title": "Interyer va fasad lepnini ishlab chiqaruvchi zavod — Elit Dekor",
+      "p1": "Elit Dekor — 2018-yildan buyon Samarqandda ganch mahsulotlarini ishlab chiqarish va o'rnatish bilan shug'ullanib kelayotgan ishonchli kompaniya. Biz dekorativ va me'moriy ganch bezaklarini — kornişlar, rozеtkalar, ustunlar va maxsus buyurtma elementlarini zamonaviy texnologiyalar yordamida tayyorlaymiz.",
+      "p2": "Har bir mahsulotimiz yuqori sifat nazoratidan o'tadi. Loyihalarimiz Samarqand va uning atrofidagi viloyatlarda keng tarqalgan. Faqat tabiiy xom ashyodan tayyorlangan uzoq umrli ganch mahsulotlarini taqdim etamiz.",
+      "p3": "Loyiha bosqichidan tortib to tayyor montajgacha to'liq kompleks xizmat ko'rsatamiz.",
+      "leader_title": "Kompaniya Rahbari"
+    },
+    "why": {
+      "title": "Nima uchun aynan Elit Dekor?",
+      "item1_title": "Oliy Sifat",
+      "item1_desc": "Materiallarimiz yillar davomida oʻz mustahkamligini va koʻrkini yoʻqotmaydi, rangini saqlab qoladi.",
+      "item2_title": "Keng Assortiment",
+      "item2_desc": "Yuzlab xil mahsulotlarimiz bilan har qanday dizayn gʻoyangizni roʻyobga chiqaramiz.",
+      "item3_title": "Kompleks Yondashuv",
+      "item3_desc": "Oʻlcham olishdan tortib to obyektni toʻliq montaj qilib topshirishgacha toʻliq jarayon.",
+      "item4_title": "Boy Tajriba",
+      "item4_desc": "2018-yildan beri xususiy uylar va yirik biznes majmualarida muvaffaqiyatli loyihalar."
+    },
+    "gallery": {
+      "title": "Ganch bezakli",
+      "subtitle": "Interyerlar Galereyasi",
+      "desc": "Bizning galereyamizda ilhom izlash uchun hamkorlarimiz bilan amalga oshirilgan real loyihalar va nafis ganch bezaklari vizualizatsiyalarini topishingiz mumkin.",
+      "btn": "Galereyaga o'tish",
+      "stat1": "Sifat kafolati",
+      "stat2": "Dizaynerlar bazasi",
+      "stat3": "Amalga oshgan loyihalar",
+      "image_overlay": "Turli uslubdagi noyob interyerlar"
+    },
+    "catalogs": {
+      "interior": "Interyer dekorlari katalogi",
+      "facade": "Fasad dekorlari katalogi"
+    },
+    "services": {
+      "subtitle": "Nima qilamiz",
+      "title": "Bizning xizmatlar",
+      "view_all": "Barcha xizmatlar",
+      "s1": "Individual Loyihalash",
+      "s2": "Professional Montaj",
+      "s3": "O'lchov Xizmati",
+      "s4": "Yetkazib Berish",
+      "d1": "Sizning g'oyangiz asosida noyob interyerlar va fasadlar yaratamiz",
+      "d2": "Tajribali ustalar tomonidan aniq va toza o'rnatish",
+      "d3": "Professionallar tomonidan aniq o'lchov va maslahat",
+      "d4": "Samarqand va O'zbekiston bo'ylab tez va xavfsiz yetkazib berish"
+    },
+    "blog": {
+      "subtitle": "Ijtimoiy tarmoqlar",
+      "title": "Biz ijtimoiy tarmoqlarda",
+      "header_desc": "Yangiliklar, real ishlar va ilhom uchun bizni kuzating",
+      "follow_us": "Bizni kuzating",
+      "tg_block_title": "Telegram kanalimiz",
+      "tg_block_desc": "Yangi ishlar, mahsulotlar va kompaniya yangiliklari — kanalimizda.",
+      "tg_btn": "Telegram kanaliga o'tish",
+      "ig_block_title": "Instagram profilimiz",
+      "ig_block_desc": "Dekorativ yechimlar, loyihalar va ilhom beruvchi kontentlar — profilimizda.",
+      "ig_btn": "Instagram profiliga o'tish"
+    },
+    "faq": {
+      "subtitle": "Tez-tez so'raladigan savollar",
+      "title": "Savollar qoldimi?",
+      "desc": "Eng ko'p beriladigan savollarga javoblarni shu yerda topsangiz bo'ladi.",
+      "q1": "Buyurtma berish uchun qancha vaqt oldindan murojaat qilish kerak?",
+      "a1": "Odatda kichik buyurtmalar 3-5 ish kunida tayyorlanadi. Katta va maxsus loyihalar uchun 2-3 hafta oldindan murojaat qilishni tavsiya etamiz.",
+      "q2": "Mahsulotlaringiz Samarqanddan tashqariga yetkazib beriladimi?",
+      "a2": "Ha, biz O'zbekiston bo'ylab yetkazib berish xizmatini amalga oshiramiz. Narx va muddat haqida aloqa orqali bilib olishingiz mumkin.",
+      "q3": "Mahsulotlaringiz sifatiga kafolat berasizmi?",
+      "a3": "Ha. Barcha mahsulotlarimiz 100% tabiiy gipsdan tayyorlanadi va sifat kafolati beriladi. Nosozlik yuzaga kelsa, biz uni almashtirish yoki tuzatish majburiyatini olamiz.",
+      "q4": "Montaj xizmatini ham ko'rsatasizmi?",
+      "a4": "Ha, tajribali ustalarimiz tomonidan montaj va o'rnatish xizmatini ham taqdim etamiz. Narx hajmga va loyiha murakkabligiga qarab belgilanadi.",
+      "q5": "Minimal buyurtma miqdori bormi?",
+      "a5": "Minimal buyurtma miqdori mahsulot turiga qarab farqlanadi. Ba'zi mahsulotlar uchun minimal chegara yo'q, boshqalari uchun esa narx jadvalidagi shartlarga amal qilinadi."
+    },
+    "comparison": {
+      "gypsum": "Gips",
+      "polyurethane": "Poliuretan",
+      "gyp_1": "100 yildan ortiq xizmat qiladi",
+      "gyp_2": "Tabiiy material",
+      "gyp_3": "Zaharsiz, nafas oluvchi material",
+      "poly_1": "Zaharli",
+      "poly_2": "Bir necha yilda emirilib ketadi",
+      "poly_3": "Yong'in xavfi yuqori, jamoat joylarida bo'lmaydi"
+    },
+    "contacts": {
+      "subtitle": "Bog'lanish",
+      "title": "Bizning kontaktlar",
+      "questions_title": "Savollar qoldimi?",
+      "questions_desc": "Formani to'ldiring va biz siz bilan bog'lanamiz",
+      "address_name": "Showroom va Ishlab chiqarish",
+      "address_street": "Samarqand shahri (Showroom)",
+      "address_hours": "Du.-Juma: 9:00 - 18:00\nSha.: 10:00 - 15:00",
+      "phone_label": "Telefon",
+      "email_label": "Elektron pochta",
+      "address_label": "Manzil",
+      "hours_label": "Ish vaqti",
+      "social_label": "Ijtimoiy tarmoqlar",
+      "map_click": "Xaritani faollashtirish uchun bosing",
+      "map_close": "Yopish"
+    },
+    "cookies": {
+      "desc": "Veb-saytimiz to'g'ri ishlashi va tarmoq trafigini tahlil qilish uchun kuki(cookie) fayllaridan foydalanamiz.",
+      "link": "Shaxsiy ma'lumotlarni qayta ishlashga rozilik va siyosat",
+      "btn": "Tushunarli"
+    }
+  },
+  "AboutPage": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_about": "Kompaniya haqida",
+    "title": "Elit Dekor — Ganch lepnin zavodi",
+    "desc1": "Elit Dekor — 2018-yildan buyon Samarqandda ganch mahsulotlarini ishlab chiqarish va o'rnatish bilan shug'ullanib kelayotgan ishonchli kompaniya.",
+    "desc2": "Katalogimizda gips, steklofibrogips va steklofibrobetondan tayyorlangan 5000 dan ortiq mahsulot turlari mavjud va ular doimiy ravishda to'ldirib boriladi. Bizning ofislarimiz va shou-rumlarimiz Samarqandda joylashgan bo'lib, mahsulotlarimiz vakolatxonalari tarmog'i mavjud.",
+    "desc3": "Biz har doim buyurtmachilarimizga sizning eskizlaringiz bo'yicha buyurtma asosida gips naqshlarini tayyorlash va professional montaj qilish xizmatlarini ko'rsatishga tayyormiz.",
+    "director_role": "Bosh direktor",
+    "stat_year": "Tashkil etilgan yili",
+    "stat_items": "Katalogdagi mahsulotlar",
+    "stat_projects": "Bajarilgan loyihalar",
+    "stat_designers": "Dizaynerlar bazasi",
+    "why_title": "Nima uchun aynan bizni tanlashadi",
+    "adv1_title": "Sifat kafolati",
+    "adv1_desc": "Barcha mahsulotlar o'z ishlab chiqarishimizda barcha standartlarga rioya qilgan holda tayyorlanadi",
+    "adv2_title": "Keng assortiment",
+    "adv2_desc": "Interyer va fasadning har qanday uslubi uchun 5000 dan ortiq mahsulot turlari",
+    "adv3_title": "To'liq sikl",
+    "adv3_desc": "Loyiha, ishlab chiqarish, yetkazib berish va montaj — barchasi bitta joyda",
+    "adv4_title": "8+ yillik tajriba",
+    "adv4_desc": "Lepka bozorida 20 yildan ortiq tajriba. Minglab muvaffaqiyatli amalga oshirilgan loyihalar"
+  },
+  "CatalogSection": {
+    "more_categories": "Ko'proq kategoriyalar",
+    "show_more": "Ko'proq ko'rsatish",
+    "karniz_title": "Karnizlar",
+    "karniz_desc": "{count} ta model · {groups} ta o'lcham guruhi",
+    "karniz_btn": "Katalogni ko'rish",
+    "bortkarniz_title": "Bort_Karnizlar",
+    "bortkarniz_desc": "{count} ta model · {groups} ta o'lcham guruhi",
+    "bortkarniz_btn": "Katalogni ko'rish"
+  },
+  "CatalogPage": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_interior": "Interyer dekoratsiyasi",
+    "title": "Interyer dekoratsiyasi",
+    "desc": "Elit Dekor zavodidan interyer uchun gips va ganch lepka bezaklari. 5000 dan ortiq mahsulot turlari."
+  },
+  "ProductCard": {
+    "from_price": "dan",
+    "unit": "p.m.",
+    "currency": "so'm",
+    "detail_btn": "Batafsil",
+    "made_to_order": "Buyurtma bo'yicha",
+    "in_stock": "Mavjud",
+    "add_to_cart": "Savatga qo'shish",
+    "add_to_cart_aria": "{name} mahsulotini savatga qo'shish",
+    "aria_view": "{name} mahsulotini ko'rish"
+  },
+  "CategoryPage": {
+    "breadcrumb_home": "Bosh sahifa",
+    "found": "Topildi",
+    "found_suffix": "ta mahsulot",
+    "empty_title": "Hech narsa topilmadi",
+    "empty_desc": "Filtrlarni o'zgartirib ko'ring",
+    "clear_filters": "Filtrlarni tozalash",
+    "filters_btn": "Filtrlar",
+    "filters_title": "Filtrlar",
+    "sort_label": "Saralash",
+    "sort_default": "Standart",
+    "sort_price_asc": "Narx: arzondan qimmatga",
+    "sort_price_desc": "Narx: qimmatdan arzonga",
+    "filter_height": "Balandlik (mm)",
+    "filter_price": "Narx (so'm/p.m.)",
+    "filter_material": "Material",
+    "filter_availability": "Mavjudlik",
+    "filter_in_stock": "Mavjud",
+    "filter_made_to_order": "Buyurtma bo'yicha",
+    "active_filters": "Faol filtrlar",
+    "clear_all": "Hammasini tozalash",
+    "min": "dan",
+    "max": "gacha",
+    "apply": "Qo'llash",
+    "karnizy": "Karnizlar",
+    "rozetki": "Rozetkalar",
+    "moldinghi": "Moldinglar",
+    "friezes": "Frizlar",
+    "columns": "Ustunlar",
+    "panels": "Panno",
+    "other": "Boshqa"
+  },
+  "FasadPage": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_facade": "Steklofibrobeton",
+    "title": "Steklofibrobeton (SFB)",
+    "desc1": "Steklofibrobeton (SFB) — sement eritmasining shisha tola bilan armaturalanishidan olingan zamonaviy material. Yuqori mustahkamlik, sovuqqa va namlikka chidamlilik xususiyatiga ega.",
+    "desc2": "Fasad bezaklari uchun juda mos keladi: karnizlar, ustunlar, pilyastrlar va boshqa me'moriy elementlar.",
+    "feature1": "Yuqori mustahkamlik",
+    "feature2": "Sovuqqa chidamlilik",
+    "feature3": "Namlikka chidamlilik",
+    "feature4": "Uzoq umr ko'rish",
+    "feature5": "Fasadlar uchun ideal yechim",
+    "catalog_btn": "Fasad dekoratsiyasi katalogi",
+    "order_title": "SFB mahsulotlariga buyurtma berish"
+  },
+  "FibrogipsPage": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_fibro": "Steklofibrogips",
+    "title": "Steklofibrogips (SFG)",
+    "desc1": "Steklofibrogips (SFG) — gips va shisha tolasi birikmasidan tashkil topgan kompozit material. U yengilligi va murakkab me'moriy shakllarni yaratish imkoniyati bilan ajralib turadi.",
+    "desc2": "SFG mahsulotlari baland shiftli interyerlar, gumbazlar, arkalar va fasad bezaklari uchun juda mos tushadi.",
+    "feature1": "Yuqori mustahkamlik",
+    "feature2": "Yengillik",
+    "feature3": "Yong'inga chidamlilik",
+    "feature4": "Uzoq umr ko'rish",
+    "feature5": "Murakkab shakllar yaratish imkoniyati",
+    "order_title": "SFG mahsulotlariga buyurtma berish",
+    "usage_title": "SFG qo'llanilishi",
+    "use1_title": "Bosh ibodatxona loyihasi",
+    "use1_desc": "SFG qo'llanilgan yirik loyiha",
+    "use2_title": "Interyer dekoratsiyasi",
+    "use2_desc": "SFGdan karnizlar, rozetkalar, moldinglar",
+    "use3_title": "Fasad dekoratsiyasi",
+    "use3_desc": "SFGdan ustunlar, pilyastrlar va karnizlar"
+  },
+  "CartPage": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_cart": "Savat",
+    "title": "Savat",
+    "empty_title": "Savatingiz bo'sh",
+    "empty_desc": "Katalogdan mahsulotlarni qo'shing",
+    "go_catalog": "Katalogga o'tish",
+    "items_in_cart": "Savatdagi mahsulotlar",
+    "clear_cart": "Savatni tozalash",
+    "art_sku": "Art.:",
+    "currency": "so'm",
+    "total_heading": "Jami",
+    "total_items": "Mahsulotlar soni:",
+    "total_sum": "Jami summasi:",
+    "checkout_btn": "Buyurtmani rasmiylashtirish",
+    "continue_shopping": "Xaridni davom ettirish",
+    "price_on_request": "Narx so'rang",
+    "price_after_order": "Narx buyurtmadan keyin aniqlanadi"
+  },
+  "ProductPage": {
+    "tech_title": "Texnik xususiyatlar",
+    "tech_height": "Balandlik, mm",
+    "tech_depth": "Chuqurlik, mm",
+    "tech_material": "Material",
+    "tech_min_order": "Minimal buyurtma, p.m.",
+    "tech_drawing": "Profilning kesimi",
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_catalog": "Interyer dekoratsiyasi",
+    "material": "Material",
+    "dimensions": "O'lchamlar",
+    "weight": "Vazn",
+    "min_order": "Minimal buyurtma",
+    "weight_unit": "kg/p.m.",
+    "min_order_unit": "p.m.",
+    "availability_in_stock": "Mavjud",
+    "availability_made_to_order": "Buyurtma bo'yicha",
+    "view_3d": "3D'da ko'rish",
+    "calc_title": "Necha metr kerak?",
+    "calc_length_label": "Kerakli uzunlik (metr)",
+    "calc_pieces": "dona",
+    "calc_actual": "Haqiqiy uzunlik",
+    "calc_total": "Taxminiy jami",
+    "calc_min_warning": "Minimal buyurtma: {min} p.m.",
+    "calc_note": "* Taxminiy narx, aniq narxni menejer tasdiqlaydi.",
+    "order_btn": "Hisob-kitob buyurtma qilish",
+    "order_title": "Hisob-kitob buyurtma qilish",
+    "order_name": "Ismingiz",
+    "order_phone": "Telefon (+998)",
+    "order_comment": "Izoh (ixtiyoriy)",
+    "order_length_auto": "Kerakli uzunlik: {length} p.m.",
+    "order_submit": "Yuborish",
+    "order_sending": "Yuborilmoqda...",
+    "order_success": "So'rovingiz qabul qilindi! Tez orada bog'lanamiz.",
+    "order_error": "Xatolik yuz berdi. Qayta urinib ko'ring.",
+    "order_err_name": "Ismingizni kiriting",
+    "order_err_phone": "Telefon raqamni kiriting",
+    "order_err_phone_format": "+998 bilan boshlanishi kerak",
+    "tab_description": "Tavsif",
+    "tab_dimensions": "O'lchamlar",
+    "tab_install": "O'rnatish",
+    "install_text": "Karnizni o'rnatish uchun tajribali ustalarimiz bilan bog'laning. Biz o'lchov olishdan tortib to'liq montajgacha xizmat ko'rsatamiz.",
+    "downloads_title": "3D modellar va chizmalar",
+    "downloads_desc": "Loyihangizga qo'shish uchun bepul yuklab oling.",
+    "download_btn": "Yuklab olish",
+    "download_pdf": "Texnik tavsifni yuklab olish",
+    "download_aria": "{code} modelini {format} formatida yuklab olish",
+    "related_title": "O'xshash mahsulotlar",
+    "services_title": "Sizga yana kerak bo'lishi mumkin",
+    "svc_design": "Individual loyihalash",
+    "svc_install": "Professional o'rnatish",
+    "svc_measure": "O'lchov xizmati",
+    "svc_delivery": "Yetkazib berish",
+    "viewer_rotate": "Aylantirish uchun suring, yaqinlashtirish uchun g'ildirak yoki ikki barmoq",
+    "viewer_loading": "Yuklanmoqda...",
+    "viewer_error": "3D model yuklanmadi",
+    "viewer_close": "Yopish",
+    "viewer_zoom_out": "Uzoqlashtirish",
+    "viewer_zoom_in": "Yaqinlashtirish",
+    "viewer_reset": "Boshlang'ich ko'rinish",
+    "viewer_autorotate": "Avto-aylanish",
+    "viewer_fullscreen": "To'liq ekran",
+    "telegram_cta": "Telegramda so'rash",
+    "phone_cta": "Qo'ng'iroq qilish",
+    "add_to_cart": "Savatga qo'shish",
+    "badge_gypsum": "Gips",
+    "badge_eco": "Ekologik",
+    "badge_paintable": "Bo'yaladi",
+    "badge_fragile": "Ehtiyotkorlik bilan",
+    "badge_24h": "24 soat ichida",
+    "specs_title": "Xususiyatlar",
+    "specs_min_order": "Minimal buyurtma",
+    "specs_height": "Balandlik",
+    "specs_depth": "Chuqurlik",
+    "specs_material": "Material",
+    "specs_weight": "Og'irlik",
+    "specs_note": "Yetkazib berish narxi hisobga olinmagan"
+  },
+  "SearchPage": {
+    "title": "Qidiruv",
+    "placeholder": "Qidiruv so'zini kiriting...",
+    "submit_btn": "Topish",
+    "found_count": "Topildi",
+    "results_suffix": "ta natija",
+    "empty_title": "Hech narsa topilmadi",
+    "empty_desc": "Qidiruv so'zini o'zgartirib ko'ring",
+    "types": {
+      "category": "Kategoriya",
+      "service": "Xizmat",
+      "page": "Sahifa"
+    }
+  },
+  "ArticlesPage": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_blog": "Blog",
+    "title": "Elit Dekor Blogi",
+    "read_more": "Batafsil o'qish →",
+    "questions_title": "Savollaringiz bormi?",
+    "questions_desc": "Formani to'ldiring va biz siz bilan bog'lanamiz"
+  },
+  "CartDrawer": {
+    "order_done_title": "Buyurtmangiz qabul qilindi!",
+    "order_done_number": "Raqam",
+    "order_done_text": "Tez orada siz bilan bog'lanamiz.",
+    "order_done_close": "Yopish",
+    "order_done_catalog": "Katalogga qaytish",
+    "title": "Sizning tanlovingiz",
+    "close_aria": "Savatni yopish",
+    "empty_title": "Tanlovingiz bo'sh",
+    "empty_desc": "Katalogdan mahsulotlar qo'shing",
+    "catalog_link": "Katalogga o'tish",
+    "success_title": "So'rov yuborildi!",
+    "success_msg": "Tez orada siz bilan bog'lanib, buyurtmangizni muhokama qilamiz.",
+    "close_btn": "Yopish",
+    "badge_aria": "Savatda {count} ta mahsulot",
+    "list_heading": "Mahsulotlar",
+    "remove": "O'chirish",
+    "qty_minus": "Kamaytirish",
+    "qty_plus": "Ko'paytirish"
+  },
+  "OrderForm": {
+    "name_label": "Ismingiz",
+    "name_placeholder": "Misol: Sardor Valiyev",
+    "phone_label": "Telefon raqam",
+    "phone_placeholder": "+998 (__) ___-__-__",
+    "comment_label": "Izoh (ixtiyoriy)",
+    "comment_placeholder": "Buyurtma haqida qo'shimcha ma'lumot",
+    "submit_btn": "So'rov yuborish",
+    "loading": "Yuborilmoqda...",
+    "success_msg": "So'rovingiz yuborildi!",
+    "err_name": "Ismingizni kiriting",
+    "err_phone": "Telefon raqamingizni kiriting",
+    "err_cart_empty": "Avval katalogdan mahsulotlar tanlang",
+    "err_send": "Yuborishda xatolik. Qayta urinib ko'ring.",
+    "err_agree": "Rozilik talab etiladi"
+  },
+  "KarnizCatalog": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_catalog": "Katalog",
+    "interior_title": "Interyer {name}lari",
+    "category_title": "{cat} {name}lar",
+    "all_chip": "Barchasi",
+    "sort_default": "Standart tartib",
+    "sort_price_asc": "Narx: arzondan qimmatga ↑",
+    "sort_price_desc": "Narx: qimmatdan arzonga ↓",
+    "sort_code_asc": "Kod bo'yicha (K-001...)",
+    "sort_dim_asc": "O'lcham bo'yicha (kichikdan kattaga)",
+    "search_placeholder_karniz": "Qidirish: K-001, 30×30...",
+    "search_placeholder_bort": "Qidirish: BK-001, 120×80...",
+    "filter_has_price": "Narxi borlar",
+    "product_count": "{count} ta mahsulot",
+    "not_found": "Hech narsa topilmadi",
+    "show_all": "Hammasini ko'rish",
+    "seo_title": "{name} — gips lepninadan",
+    "seo_p1": "Elit Dekor — O'zbekistonda interyer va fasad uchun gips mahsulotlari ishlab chiqaruvchi zavod. {name}larimiz yuqori sifatli G-16 markali gipsdan tayyorlanib, interyerga nafosatli ko'rinish beradi.",
+    "seo_p2": "Har bir {birlik}ning 3D modeli va texnik chizmasi mavjud. O'rnatish xizmati ko'rsatiladi. Narx va o'lchamlar bo'yicha mutaxassislarimizga murojaat qiling."
+  },
+  "KarnizCard": {
+    "added_toast": "✓ Savatga qo'shildi",
+    "currency_pm": "so'm / p.m.",
+    "price_on_request": "Narx so'rang",
+    "standard_length": "Standart uzunlik",
+    "in_cart": "Savatda mavjud",
+    "add_to_cart_aria": "{kod} ni savatga qo'shish"
+  },
+  "ProductDetail": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_catalog": "Katalog",
+    "not_found": "Mahsulot topilmadi",
+    "back_to_catalog": "Katalogga qaytish",
+    "icon_eco": "Eko material",
+    "icon_fire": "Yong'inga chidamli",
+    "icon_paint": "Bo'yaladi",
+    "icon_care": "Ehtiyotkorlik",
+    "icon_time": "24 soat",
+    "spec_material": "Material:",
+    "spec_dimensions": "O'lcham:",
+    "spec_catalog": "Katalog:",
+    "desc_template": "{nomi} ({kod}) — Elit Dekor zavodida G-16 markali yuqori sifatli gipsdan tayyorlangan {turi}.{balandlik} Interyer bezatishda keng qo'llaniladi.",
+    "height_info": " Balandligi {h}mm.",
+    "price_label": "Narx:",
+    "price_on_request": "So'rang",
+    "currency_pm": "so'm/p.m.",
+    "qty_label": "Miqdor (p.m.)",
+    "add_to_cart": "Savatga qo'shish",
+    "in_cart": "✓ Savatda",
+    "added_toast": "✓ Qo'shildi",
+    "request_calc": "Hisob-kitob buyurtma qilish",
+    "view_3d": "3D da ko'rish",
+    "view_3d_sub": "Aylanib ko‘ring, yaqinlashtiring",
+    "view_3d_soon": "Model tez orada qo‘shiladi",
+    "view_3d_empty": "Ushbu model uchun 3D fayl hali joylanmagan. Yuklab olish formatlari tayyor bo‘lgach shu yerda ochiladi.",
+    "close": "Yopish",
+    "downloads_title": "3D modellar va chizmalar",
+    "download_model": "Modelni yuklab olish",
+    "coming_soon": "Tez orada",
+    "download_title_fmt": "{ext} yuklab olish",
+    "related_title": "Sizga ham kerak bo'lishi mumkin",
+    "ask_telegram": "Telegram da so'rash",
+    "back_to_top": "Tepaga",
+    "loading": "Yuklanmoqda..."
+  },
+  "CatalogHub": {
+    "breadcrumb_home": "Bosh sahifa",
+    "breadcrumb_catalog": "Katalog",
+    "title": "Interyer dekorlari katalogi",
+    "karnizlar_title": "Karnizlar",
+    "bortkarnizlar_title": "Bort_Karnizlar",
+    "moldinglar_title": "Moldinglar",
+    "rozetkalar_title": "Rozetkalar",
+    "frizlar_title": "Frizlar",
+    "porezkalar_title": "Porezkalar",
+    "burchaklar_title": "Burchaklar",
+    "coming_soon_badge": "Tez kunda",
+    "in_production_desc": "Ushbu bo‘limdagi ganch mahsulotlari katalogga kiritilmoqda. Buyurtma berish yoki to‘liq assortimentni bilish uchun mutaxassisimizga murojaat qiling.",
+    "contact_consult": "Konsultatsiya olish",
+    "back_to_catalog": "Barcha bo‘limlar",
+    "eyebrow": "Elit Dekor · Ganch san’ati",
+    "collection_title": "{title} to‘plami",
+    "check_1": "100% Sof Samarqand ganchi (mustahkam va ekologik toza)",
+    "check_2": "Yong‘in xavfsizligi A1 klass (yonmaydigan tabiiy mineral)",
+    "check_3": "Maxsus o‘lcham va loyihalar bo‘yicha individual quyish",
+    "check_4": "3D Max, DWG va OBJ arxitektura chizmalari taqdim etiladi",
+    "ask_telegram": "Telegram orqali so‘rash"
+  },
+  "akobirPortfolio": {
+    "nav": {
+      "home": "Bosh sahifa",
+      "about": "Men haqimda",
+      "experience": "Tajriba",
+      "services": "Xizmatlar",
+      "projects": "Loyihalar"
+    },
+    "hero": {
+      "line1": "MENING",
+      "line2": "PORTFOLIOM",
+      "roleLine1": "Biznes-tahlilchi",
+      "roleLine2": "& Vibe Coder",
+      "tagline": "Boshqalardan ajralib turadigan kuchli raqamli mahsulotlar yarataman.",
+      "scrollDown": "Pastga suring",
+      "contactMe": "Bog‘lanish"
+    },
+    "expandAbout": {
+      "topLeft": "VIZYONAL G‘OYALARNI TEZ VA AJOYIB RAQAMLI TAJRIBAGA AYLANTIRISH",
+      "topRight": "TOSHKENTDA JOYLASHGAN • DUNYO BO‘YLAB",
+      "discipline": "INTIZOM VA HUNAR — BIZNES TAHLIL • VIBE CODING • NEXT.JS • FIGMA",
+      "bio": "MEN CHUQUR BIZNES TAHLILNI AI ASOSIDAGI VIBE CODING BILAN BIRLASHTIRIB, ANIQLIK VA REAL NATIJAGA YO‘NALTIRILGAN RAQAMLI MAHSULOTLAR YARATAMAN.",
+      "getInTouch": "BOG‘LANISH",
+      "services": "XIZMATLAR",
+      "scrollPrompt": "KELIB CHIQISH VA QARASHLAR · KENGAYTIRISH UCHUN SURING"
+    },
+    "aboutDetails": {
+      "heading": "Men haqimda",
+      "bio": "Men Akobir Qo‘chqorov — Toshkentdagi PDP University’da tahsil olayotgan 21 yoshli Biznes-tahlilchi va Vibe Coder’man. Chuqur biznes tahlilni zamonaviy frontend va AI-tezlashtirilgan dasturlash bilan birlashtirib, real muammolarni hal qiluvchi mahsulotlar yarataman.",
+      "pillar1Tag": "01 · BIZNES TAHLIL",
+      "pillar1Title": "Aniqlik va Mahsulot Mantiqi",
+      "pillar1Desc": "BPMN, UML, PRD va foydalanuvchi oqimlari — kod yozishdan oldin har bir funksiyaning maqsadini aniq belgilash.",
+      "pillar2Tag": "02 · VIBE CODING SINERGIYASI",
+      "pillar2Title": "AI bilan Tezkor Natija",
+      "pillar2Desc": "Biznes tahlilni Next.js va TypeScript’da AI-tezlashtirilgan vibe coding bilan uyg‘unlashtirib, g‘oyalarni tez ishga tushirish."
+    },
+    "experience": {
+      "eyebrow": "KARYERA YO‘LI · 2022 — HOZIRGACHA",
+      "title1": "ISH",
+      "title2": "TAJRIBAM",
+      "roleInspector": "ROL TAFSILOTLARI",
+      "tabs": {
+        "impact": "Natija",
+        "analysis": "Tahlil",
+        "stack": "Texnologiya"
+      },
+      "education": "TA’LIM",
+      "liquidLabel": "INTERAKTIV SUYUQLIK KO‘NIKMALAR · KURSOR YOKI TELEFONNI QIYSHAYTIRING",
+      "liquidGyro": "INTERAKTIV SUYUQLIK KO‘NIKMALAR · GIROSKOP FAOL",
+      "enableTilt": "Qiyshaytirishni yoqish",
+      "eduTitle": "Ta’lim va Ko‘nikmalar",
+      "eduSub": "PDP University · Suyuqlik Lab"
+    },
+    "services": {
+      "eyebrow": "NIMALAR QURAMAN · REAL YECHIMLAR",
+      "heading": "XIZMATLAR",
+      "deliverables": "YASAB BERILADIGAN SAYT TURLARI",
+      "examplesLabel": "REAL MISOLLAR",
+      "inquire": "SO‘ROV YUBORISH"
+    },
+    "projects": {
+      "eyebrow": "TANLANGAN LOYIHALAR",
+      "heading": "LOYIHALAR",
+      "liveProject": "Jonli ko‘rish",
+      "archiveEyebrow": "BARCHA TOPSHIRILGAN ISHLAR VA REPOZITORIYLAR",
+      "archiveHeading": "TO‘LIQ ARXIV",
+      "openProject": "Loyihani ochish",
+      "all": "Barchasi"
+    },
+    "footer": {
+      "eyebrow": "TANLANGAN HAMKORLIKLAR UCHUN OCHIQMAN",
+      "letsTalk": "GAPLASHAMIZ"
+    },
+    "modal": {
+      "eyebrow": "SUHBATNI BOSHLASH",
+      "heading": "BIRGALIKDA YARATAYLIK",
+      "namePlaceholder": "Ismingiz",
+      "emailPlaceholder": "Email manzilingiz",
+      "msgPlaceholder": "Loyihangiz haqida yozing...",
+      "send": "XABAR YUBORISH",
+      "sentTitle": "Xabar tayyor!",
+      "sentDesc": "Tezkor javob uchun Telegram (@akoow_007) yoki akobirqochqorov@gmail.com orqali bog‘laning."
+    },
+    "expData": {
+      "01": {
+        "period": "2025 — HOZIRGACHA",
+        "phase": "FINTECH TIZIMLAR",
+        "role": "Frontend Dasturchi & Biznes-tahlilchi",
+        "summary": "Bank interfeyslari, modulli frontend vidjetlar yaratish va murakkab tranzaksiya talablarini qulay UI mantiqiga aylantirish.",
+        "impact": [
+          {
+            "label": "Bank UI va Karta Vidjetlari",
+            "detail": "Moslashuvchan karta boshqaruvi, hisob ma’lumotlari va xavfsiz forma oqimlari qurildi."
+          },
+          {
+            "label": "Tranzaksiya Tajribasi",
+            "detail": "Ko‘p bosqichli pul o‘tkazmalarini aniq validatsiya va tezkor javob bilan soddalashtirdim."
+          },
+          {
+            "label": "Qurilmalararo Aniqlik",
+            "detail": "Desktop bank va mobil ekranlarda bir xil pixel-aniq interfeyslar topshirildi."
+          }
+        ],
+        "analysis": [
+          {
+            "label": "PRD → UI Holat Xaritasi",
+            "detail": "Murakkab fintech talablarini to‘g‘ridan-to‘g‘ri aniq UI holatlariga o‘girdim."
+          },
+          {
+            "label": "BPMN Oqim Modellash",
+            "detail": "Kod yozishdan oldin to‘lovdagi chekka holatlar va tasdiq bosqichlarini modellashtirdim."
+          }
+        ],
+        "stack": [
+          {
+            "name": "Next.js & React",
+            "role": "App Router va Modulli UI"
+          },
+          {
+            "name": "TypeScript",
+            "role": "Qat’iy Moliyaviy Tiplar"
+          },
+          {
+            "name": "Tailwind CSS",
+            "role": "Dizayn Tizimi & Dark UI"
+          },
+          {
+            "name": "BPMN / PRD",
+            "role": "Biznes Mantiq Modellash"
+          }
+        ]
+      },
+      "02": {
+        "period": "2023 — 2024",
+        "phase": "ENERGIYA TAHLILI",
+        "role": "Frontend Dasturchi",
+        "summary": "Modulli frontend arxitekturalarini ishlab chiqish, real vaqtli energiya ma’lumotlari boshqaruv panellarini qurish va tezlikni optimallashtirish.",
+        "impact": [
+          {
+            "label": "Energiya Boshqaruv Panellari",
+            "detail": "Energiya ko‘rsatkichlarini real vaqtda kuzatuvchi mijoz dashboardlari yaratildi."
+          },
+          {
+            "label": "Modulli Komponent Tizimi",
+            "detail": "Tezkor funksiyalar qo‘shish uchun qayta ishlatiladigan React/Next.js bloklari qurildi."
+          },
+          {
+            "label": "Tezlik Optimallashtirish",
+            "detail": "Render kechikishlari kamaytirildi va dark-mode moslashuvchanligi yaxshilandi."
+          }
+        ],
+        "analysis": [
+          {
+            "label": "KPI va Metrika Ierarxiyasi",
+            "detail": "Murakkab energiya telemetriyasini qaror qabul qilishga tayyor ko‘rinishga keltirdim."
+          },
+          {
+            "label": "Mijoz Jarayonlariga Moslash",
+            "detail": "Operatorlar fikri asosida ortiqcha hisobot bosishlarini olib tashladim."
+          }
+        ],
+        "stack": [
+          {
+            "name": "React & Next.js",
+            "role": "Dashboard Arxitekturasi"
+          },
+          {
+            "name": "TypeScript",
+            "role": "Ma’lumot Vizualizatsiyasi"
+          },
+          {
+            "name": "Tailwind CSS",
+            "role": "Moslashuvchan Dark Tema"
+          },
+          {
+            "name": "Data Analytics",
+            "role": "Telemetriya va Grafiklar"
+          }
+        ]
+      },
+      "03": {
+        "period": "2023",
+        "phase": "FOYDALANUVCHI EMPATIYASI",
+        "role": "Mijozlarni Qo‘llab-quvvatlash Mutaxassisi",
+        "summary": "Har kuni yuzlab mijozlar bilan muloqot qilib, texnik muammolarni hal qilish va foydalanuvchi psixologiyasini chuqur o‘rganish.",
+        "impact": [
+          {
+            "label": "Katta Hajmli Muammolarni Yechish",
+            "detail": "Kuniga yuzlab telekom va fintech foydalanuvchilarining hisob hamda texnik muammolarini hal qildim."
+          },
+          {
+            "label": "Tezkor Eskalatsiya",
+            "detail": "Muhandislar uchun aniq qadam-baqadam xato tavsiflari yozib, takroriy murojaatlarni kamaytirdim."
+          }
+        ],
+        "analysis": [
+          {
+            "label": "Foydalanuvchi Og‘riq Nuqtalari",
+            "detail": "Ro‘yxatdan o‘tish va to‘lovdagi takroriy qiyinchiliklarni jonli mijozlardan aniqladim."
+          },
+          {
+            "label": "Empatiyaga Asoslangan UX",
+            "detail": "Bugungi har bir mahsulot dizayniga real mijoz muloqoti aniqligini olib kirdim."
+          }
+        ],
+        "stack": [
+          {
+            "name": "CRM & Ticketing",
+            "role": "Murojaatlar va SLA"
+          },
+          {
+            "name": "User Research",
+            "role": "Jonli Muammo Auditi"
+          },
+          {
+            "name": "Kommunikatsiya",
+            "role": "Texnik ↔ Mijoz Tarjimoni"
+          }
+        ]
+      },
+      "04": {
+        "period": "2022",
+        "phase": "INFRATUZILMA",
+        "role": "Tarmoq Qo‘llab-quvvatlash Texnigi",
+        "summary": "Shlyuz va router sozlamalaridagi nosozliklarni aniqlash hamda foydalanuvchilarga keng polosali tarmoqni sozlashda yordam berish.",
+        "impact": [
+          {
+            "label": "Router va Shlyuz Diagnostikasi",
+            "detail": "Uy va B2B mijozlar uchun internet, DNS va router sozlamalaridagi xatolarni tuzatdim."
+          },
+          {
+            "label": "Ishonchli Yechimlar",
+            "detail": "Foydalanuvchilarga tarmoqni barqarorlashtirishda bosqichma-bosqich texnik yordam ko‘rsatdim."
+          }
+        ],
+        "analysis": [
+          {
+            "label": "Asl Sababni Topish",
+            "detail": "Fizik liniyadan tortib protokol darajasigacha tizimli tekshirish tajribasini orttirdim."
+          }
+        ],
+        "stack": [
+          {
+            "name": "TCP/IP & DNS",
+            "role": "Tarmoq Diagnostikasi"
+          },
+          {
+            "name": "Router Config",
+            "role": "Gateway va NAT Sozlash"
+          },
+          {
+            "name": "Broadband",
+            "role": "Kechikish va Signal Tahlili"
+          }
+        ]
+      },
+      "05": {
+        "period": "2022 — 2023",
+        "phase": "KREATIV AGENTLIK",
+        "role": "Mobilograf & Video Kreyator",
+        "summary": "Agentlik mijozlari uchun tijoriy vertikal reelslar, brend promolari va dinamik vizual hikoyalar suratga olish va montaj qilish.",
+        "impact": [
+          {
+            "label": "Tijoriy Reels & Syomka",
+            "detail": "Mahalliy brendlar uchun yuqori ko‘rishga ega qisqa metrajli video kampaniyalar tayyorlandi."
+          },
+          {
+            "label": "Dinamik Montaj & Rang",
+            "detail": "Ritmik kadr almashinuvi, yorug‘lik balansi va e’tiborni tortuvchi vizual huklar yaratildi."
+          },
+          {
+            "label": "Brend Vizual Hikoyasi",
+            "detail": "Agentlik briflari ijtimoiy tarmoqlar uchun ta’sirchan video kontentga aylantirildi."
+          }
+        ],
+        "analysis": [],
+        "stack": []
+      }
+    },
+    "educationItems": [
+      {
+        "period": "2023 — Hozirgacha",
+        "name": "PDP University",
+        "detail": "Dasturiy injiniring & Biznes-tahlil (4-kurs)"
+      },
+      {
+        "period": "2012 — 2023",
+        "name": "160-ixtisoslashtirilgan maktab",
+        "detail": "Fizika va matematika yo‘nalishi"
+      }
+    ],
+    "skillDetails": {
+      "HTML & CSS": "Semantik HTML5, CSS Grid/Flexbox, tezkor apparat animatsiyalari",
+      "Tailwind CSS": "Dizayn tokenlari, moslashuvchan gridlar, shisha va dark-mode tizimlar",
+      "JS & TypeScript": "Xavfsiz tiplangan arxitektura, asinxron oqimlar, toza funksional kod",
+      "Agile & Scrum": "Sprint rejalash, backlog ustuvorligi, bosqichma-bosqich yetkazib berish",
+      "BPMN & UML": "Biznes jarayonlari xaritasi, ketma-ketlik diagrammalari, tizim mantiqi",
+      "PRD Design": "Mahsulot talablari hujjati, user story’lar, qabul mezonlari va metrikalar",
+      "Figma (UI/UX)": "Wireframe, interaktiv prototiplar, komponent tizimlari va handoff",
+      "Data Analysis & SQL": "Relyatsion so‘rovlar, KPI kuzatuvi, dashboard metrikalari va tahlil",
+      "React_NextJS": "App Router, Server Actions, SSR/statik eksport, tezlik optimizatsiyasi"
+    },
+    "servicesList": [
+      {
+        "num": "01",
+        "name": "Vibe Coding & Frontend",
+        "description": "Next.js va TypeScript asosida g‘oyadan tayyor mahsulotgacha tezkor veb-yechimlar — konversiyali landinglardan tortib to‘liq SaaS MVP’largacha.",
+        "deliverables": [
+          "Landing Page & Promo saytlar",
+          "SaaS & Startap MVP ilovalar",
+          "AI-integratsiyali platformalar",
+          "Interaktiv 3D & E-Commerce kataloglar",
+          "Ko‘p tilli korporativ saytlar (UZ/RU/EN)",
+          "Restoran, Servis & Turizm portallari"
+        ],
+        "examples": "Arlo AI · SkillSwap · Intask · Elit Dekor · OstimGlobal · Moxridin"
+      },
+      {
+        "num": "02",
+        "name": "Biznes-Tahlil & PRD",
+        "description": "Kod yozishdan oldin g‘oyani aniq texnik hujjat, biznes jarayonlar xaritasi va dasturchilarga tayyor vazifalar tizimiga aylantirish.",
+        "deliverables": [
+          "Mahsulot talablari hujjati (PRD)",
+          "BPMN & UML jarayon sxemalari",
+          "User Flow va chekka holatlar xaritasi",
+          "Sprint Backlog & User Story’lar",
+          "Raqobatchilar va KPI tahlili",
+          "Mavjud sayt UX auditi"
+        ],
+        "examples": "PayFintech · Pully · SkillSwap · Greenbyte"
+      },
+      {
+        "num": "03",
+        "name": "Fintech & Analitika Dashboardlar",
+        "description": "To‘lov tizimlari, bank karta vidjetlari, P2P o‘tkazma oqimlari hamda real vaqtli biznes/energiya boshqaruv panellari.",
+        "deliverables": [
+          "Bank va karta boshqaruvi UI",
+          "P2P to‘lov va o‘tkazma oqimlari",
+          "Real-vaqt energiya va KPI panellari",
+          "Admin & CRM boshqaruv tizimlari",
+          "Reyting va baholash platformalari",
+          "Xavfsiz forma va validatsiya mantiqi"
+        ],
+        "examples": "PayFintech · Pully · Greenbyte · Bahola · Garant"
+      },
+      {
+        "num": "04",
+        "name": "UI/UX & Kreativ Motion",
+        "description": "Figma’da editorial dizayn tizimlari hamda 60fps GSAP, Framer Motion, View Transitions va interaktiv Canvas fizikasi.",
+        "deliverables": [
+          "Figma Wireframe & Interaktiv Prototip",
+          "Individual Dizayn Tizimi & Tokenlar",
+          "Dark / Light moslashuvchan mavzular",
+          "GSAP & View Transitions animatsiyalar",
+          "Eski saytlarni zamonaviy redizayn qilish",
+          "Mobilga 100% moslashuvchan interfeys"
+        ],
+        "examples": "Portfolio V2 · VibeCoding · Tozago · TravelZone"
+      }
+    ],
+    "projectDescs": {
+      "Payfintech": "Tranzaksiya oqimlari, karta boshqaruv vidjetlari va xavfsiz moliyaviy formalarga ega zamonaviy bank interfeysi.",
+      "Greenbyte": "Real vaqtli ma’lumotlar vizualizatsiyasi, modulli arxitektura va moslashuvchan dark-mode paneliga ega energiya tahlil platformasi.",
+      "Pully": "Bank hisoblari va elektron hamyonlarni bitta qulay moliyaviy interfeysga birlashtiruvchi P2P to‘lov platformasi.",
+      "Arlo AI": "Muloqot interfeysi, prompt boshqaruvi, ElevenLabs ovoz integratsiyasi va real vaqtli oqimga ega AI yordamchi.",
+      "Intask": "Tartibli doskalar, aqlli eslatmalar va diqqatni jamlovchi toza tuzilishga ega vazifalar boshqaruv maydoni.",
+      "Garant": "Mijozlar sodiqligi va mukofotlar tizimi veb-ilovasi.",
+      "SkillSwap": "AI tekshiruvli talabalar ko‘nikma almashish platformasi.",
+      "VibeCoding": "AI asosidagi interaktiv vibe coding markazi va tezkor studiya.",
+      "Bahola": "Next.js asosidagi baholash va reyting veb-ilovasi.",
+      "Elit Dekor": "Next.js 15 da ganch mahsulotlari katalogi va 3D ko‘rgazma zali.",
+      "OstimGlobal": "Ko‘p tilli korporativ veb-platforma.",
+      "Tozago": "Vite + React + TypeScript xizmatlar va bron qilish platformasi.",
+      "Oxen Travel": "Sayohat va turizm tajribasi raqamli platformasi.",
+      "TravelZone": "Sayohat yo‘nalishlari va turlarni bron qilish sayti.",
+      "3BEY & Moxridin": "Restoran va mehmondo‘stlik veb-saytlari (3BEY & Moxridin).",
+      "SkillSwap_uz": "Universitet autentifikatsiyasi, AI GitHub tekshiruvi va real vaqtli Socket.io chatiga ega talabalar ko‘nikma almashish platformasi."
+    },
+    "categories": {
+      "All": "Barchasi",
+      "Fintech": "Fintech",
+      "AI & Ed-Tech": "AI & Ta’lim",
+      "Web & SaaS": "Veb & SaaS",
+      "Services & Hospitality": "Xizmatlar & Turizm"
+    }
+  }
+}

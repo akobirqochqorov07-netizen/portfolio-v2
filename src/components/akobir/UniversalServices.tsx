@@ -3,13 +3,14 @@
 import React, { useState } from 'react';
 import { ChevronDown, ArrowUpRight } from 'lucide-react';
 import { FadeIn } from '@/components/jack/FadeIn';
-import { SERVICES } from '@/data/akobirPortfolio';
+import { useAkobirLang } from '@/context/AkobirLangContext';
 
 export function UniversalServices({
   onInquire,
 }: {
   onInquire: (serviceName: string) => void;
 }) {
+  const { t } = useAkobirLang();
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
@@ -18,19 +19,23 @@ export function UniversalServices({
       className="bg-[#FFFFFF] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32"
     >
       <FadeIn delay={0} y={40}>
-        <p className="text-center text-[11px] uppercase tracking-[0.28em] text-[#0C0C0C]/50 mb-3">
-          WHAT I DO · HYBRID VALUE
+        <p
+          data-lw="word"
+          className="text-center text-[11px] uppercase tracking-[0.28em] text-[#0C0C0C]/50 mb-3"
+        >
+          {t.services.eyebrow}
         </p>
         <h2
+          data-lw="char"
           className="text-[#0C0C0C] font-black uppercase text-center leading-none tracking-tight mb-14 sm:mb-20"
           style={{ fontSize: 'clamp(3rem, 11vw, 150px)' }}
         >
-          SERVICES
+          {t.services.heading}
         </h2>
       </FadeIn>
 
       <div className="max-w-5xl mx-auto flex flex-col gap-4">
-        {SERVICES.map((service, i) => {
+        {t.servicesList.map((service, i) => {
           const isOpen = openIdx === i;
           return (
             <FadeIn key={service.num} delay={i * 0.08} y={24}>
@@ -82,36 +87,52 @@ export function UniversalServices({
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 sm:px-10 pb-8 pt-2 border-t border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <div className="max-w-2xl">
-                      <p className="text-sm sm:text-base text-[#D7E2EA]/80 font-light leading-relaxed">
-                        {service.description}
+                  <div className="px-6 sm:px-10 pb-8 pt-4 border-t border-white/10">
+                    <p className="text-sm sm:text-base text-[#D7E2EA]/85 font-light leading-relaxed max-w-3xl">
+                      {service.description}
+                    </p>
+
+                    {/* Clean 2-column editorial list (no pill clutter) */}
+                    <div className="mt-6 pt-5 border-t border-white/10">
+                      <p className="text-[10px] uppercase tracking-[0.24em] text-white/45 font-semibold mb-4">
+                        {t.services.deliverables}
                       </p>
-                      <div className="mt-5">
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-white/45 mb-2.5">
-                          DELIVERABLES:
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {service.deliverables.map((del) => (
-                            <span
-                              key={del}
-                              className="text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 text-[#D7E2EA]"
-                            >
-                              {del}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
+                        {service.deliverables.map((item, idx) => (
+                          <div
+                            key={item}
+                            className="flex items-center gap-3 py-1.5 border-b border-white/[0.08]"
+                          >
+                            <span className="text-[10px] font-mono text-[#C8FF00] font-bold">
+                              {String(idx + 1).padStart(2, '0')}
                             </span>
-                          ))}
-                        </div>
+                            <span className="text-xs sm:text-sm text-white/90 font-normal">
+                              {item}
+                            </span>
+                          </div>
+                        ))}
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => onInquire(service.name)}
-                      className="inline-flex items-center gap-2 rounded-full bg-white text-[#0C0C0C] px-6 py-3 text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform shrink-0 cursor-pointer"
-                    >
-                      <span>INQUIRE</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </button>
+                    <div className="mt-6 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <span className="text-[10px] uppercase tracking-[0.22em] text-white/40 block">
+                          {t.services.examplesLabel}
+                        </span>
+                        <span className="text-xs sm:text-sm text-white/75 font-light mt-0.5 block">
+                          {service.examples}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => onInquire(service.name)}
+                        className="inline-flex items-center gap-2 rounded-full bg-[#C8FF00] text-[#07080A] px-6 py-3 text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform shrink-0 cursor-pointer self-start sm:self-auto"
+                      >
+                        <span data-lw="char">{t.services.inquire}</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Smartphone } from 'lucide-react';
 import { SKILLS } from '@/data/akobirPortfolio';
+import { useAkobirLang } from '@/context/AkobirLangContext';
 
 const SKILL_DETAILS: Record<string, string> = {
   'HTML & CSS': 'Semantic HTML5, CSS Grid/Flexbox, hardware-accelerated animations',
@@ -184,6 +185,7 @@ function LiquidSkillCell({
 }
 
 export function LiquidSkillsChamber() {
+  const { t } = useAkobirLang();
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [gyroEnabled, setGyroEnabled] = useState(false);
   const [needsIOSPermission, setNeedsIOSPermission] = useState(false);
@@ -288,10 +290,11 @@ export function LiquidSkillsChamber() {
             style={{ backgroundColor: 'var(--accent)' }}
           />
           <p
+            data-lw="word"
             className="text-[11px] uppercase tracking-[0.22em] font-semibold"
             style={{ color: 'var(--text-muted)' }}
           >
-            INTERACTIVE LIQUID SKILLS · {gyroEnabled ? 'GYRO ACTIVE' : 'MOVE CURSOR OR TILT PHONE'}
+            {gyroEnabled ? t.experience.liquidGyro : t.experience.liquidLabel}
           </p>
         </div>
 
@@ -307,7 +310,7 @@ export function LiquidSkillsChamber() {
             }}
           >
             <Smartphone className="w-3 h-3" />
-            <span>Enable Tilt</span>
+            <span>{t.experience.enableTilt}</span>
           </button>
         )}
       </div>
@@ -346,7 +349,9 @@ export function LiquidSkillsChamber() {
             {activeSkill.name} · {activeSkill.level}%
           </span>
           <p className="text-xs sm:text-sm mt-0.5" style={{ color: 'var(--text-primary)' }}>
-            {SKILL_DETAILS[activeSkill.name]}
+            {(t.skillDetails as Record<string, string>)[
+              activeSkill.name === 'React & Next.js' ? 'React_NextJS' : activeSkill.name
+            ] ?? SKILL_DETAILS[activeSkill.name]}
           </p>
         </div>
       </div>

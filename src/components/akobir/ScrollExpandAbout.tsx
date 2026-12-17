@@ -3,8 +3,10 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import { useAkobirLang } from '@/context/AkobirLangContext';
 
 export function ScrollExpandAbout({ onOpenContact }: { onOpenContact: () => void }) {
+  const { t } = useAkobirLang();
   const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -82,7 +84,7 @@ export function ScrollExpandAbout({ onOpenContact }: { onOpenContact: () => void
           {/* High-Res Glowing Silhouette in Light Beam (Image 4) */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             <img
-              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/images/about-light-beam.jpg`}
+              src="/images/about-light-beam.jpg"
               alt="Floating silhouette in light beam"
               className="w-full h-full object-cover"
             />
@@ -100,8 +102,11 @@ export function ScrollExpandAbout({ onOpenContact }: { onOpenContact: () => void
             style={{ opacity: splitOpacity }}
             className="absolute inset-x-0 bottom-5 text-center z-20 pointer-events-none"
           >
-            <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-white/75">
-              BACKGROUND &amp; VISION · SCROLL TO EXPAND
+            <span
+              data-lw="word"
+              className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-white/75"
+            >
+              {t.expandAbout.scrollPrompt}
             </span>
           </motion.div>
 
@@ -112,24 +117,34 @@ export function ScrollExpandAbout({ onOpenContact }: { onOpenContact: () => void
           >
             {/* Top Bar */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4">
-              <h3 className="text-sm sm:text-lg md:text-xl font-bold uppercase tracking-wide text-white max-w-2xl">
-                TURNING VISIONARY IDEAS INTO FAST, DISTINCTIVE DIGITAL EXPERIENCES
+              <h3
+                data-lw="word"
+                className="text-sm sm:text-lg md:text-xl font-bold uppercase tracking-wide text-white max-w-2xl"
+              >
+                {t.expandAbout.topLeft}
               </h3>
-              <span className="text-[11px] uppercase tracking-[0.22em] text-white/65">
-                BASED IN TASHKENT • WORLDWIDE
+              <span
+                data-lw="word"
+                className="text-[11px] uppercase tracking-[0.22em] text-white/65"
+              >
+                {t.expandAbout.topRight}
               </span>
             </div>
 
             {/* Bottom Bar */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-t border-white/15 pt-5">
               <div className="max-w-2xl">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-white/60 mb-2">
-                  DISCIPLINE &amp; CRAFT — BUSINESS ANALYSIS • VIBE CODING • NEXT.JS • FIGMA
+                <p
+                  data-lw="word"
+                  className="text-[11px] uppercase tracking-[0.22em] text-white/60 mb-2"
+                >
+                  {t.expandAbout.discipline}
                 </p>
-                <p className="text-xs sm:text-sm md:text-base uppercase tracking-wide text-white/90 leading-relaxed font-light">
-                  I SPECIALIZE IN BRIDGING SHARP BUSINESS ANALYSIS WITH AI-ACCELERATED VIBE CODING
-                  — SHIPPING HIGH-CLARITY DIGITAL PRODUCTS WITH SPEED, PRECISION, AND MEASURABLE
-                  IMPACT.
+                <p
+                  data-lw="word"
+                  className="text-xs sm:text-sm md:text-base uppercase tracking-wide text-white/90 leading-relaxed font-light"
+                >
+                  {t.expandAbout.bio}
                 </p>
               </div>
 
@@ -139,14 +154,15 @@ export function ScrollExpandAbout({ onOpenContact }: { onOpenContact: () => void
                   onClick={onOpenContact}
                   className="inline-flex items-center gap-2 rounded-full bg-white text-[#0C0C0C] px-6 py-3 text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform cursor-pointer"
                 >
-                  <span>GET IN TOUCH</span>
+                  <span data-lw="char">{t.expandAbout.getInTouch}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <a
                   href="#services"
+                  data-lw="char"
                   className="liquid-glass inline-flex items-center justify-center rounded-full text-white px-6 py-3 text-xs font-semibold uppercase tracking-widest hover:scale-105 transition-transform"
                 >
-                  SERVICES
+                  {t.expandAbout.services}
                 </a>
               </div>
             </div>

@@ -6,8 +6,10 @@ import { FadeIn } from '@/components/jack/FadeIn';
 import { AnimatedText } from '@/components/jack/AnimatedText';
 import { ContactButton } from '@/components/jack/Buttons';
 import { OWNER } from '@/data/akobirPortfolio';
+import { useAkobirLang } from '@/context/AkobirLangContext';
 
 export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void }) {
+  const { t } = useAkobirLang();
   return (
     <section
       id="about-details"
@@ -94,15 +96,16 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
 
         <FadeIn delay={0.05} y={40}>
           <h2
+            data-lw="char"
             className="hero-heading-adaptive font-black uppercase leading-none tracking-tight text-center mb-10 sm:mb-12"
             style={{ fontSize: 'clamp(3rem, 11vw, 145px)' }}
           >
-            About me
+            {t.aboutDetails.heading}
           </h2>
         </FadeIn>
 
         <AnimatedText
-          text={OWNER.aboutParagraph}
+          text={t.aboutDetails.bio}
           className="font-medium text-center leading-relaxed max-w-[600px]"
           style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)', color: 'var(--text-primary)' }}
         />
@@ -118,23 +121,25 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
               }}
             >
               <p
+                data-lw="word"
                 className="text-[11px] uppercase tracking-[0.2em] font-semibold mb-2"
                 style={{ color: 'var(--accent-text)' }}
               >
-                01 · BUSINESS ANALYSIS
+                {t.aboutDetails.pillar1Tag}
               </p>
               <h3
+                data-lw="word"
                 className="text-lg font-bold uppercase"
                 style={{ color: 'var(--text-primary)' }}
               >
-                Clarity &amp; Product Logic
+                {t.aboutDetails.pillar1Title}
               </h3>
               <p
+                data-lw="word"
                 className="text-sm font-light mt-2 leading-relaxed"
                 style={{ color: 'var(--text-muted)' }}
               >
-                BPMN, UML, PRD, and sharp user-flow thinking — questioning why every feature exists
-                before writing a single line of code.
+                {t.aboutDetails.pillar1Desc}
               </p>
             </div>
             <div
@@ -145,30 +150,32 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
               }}
             >
               <p
+                data-lw="word"
                 className="text-[11px] uppercase tracking-[0.2em] font-semibold mb-2"
-                style={{ color: 'var(--accent)' }}
+                style={{ color: 'var(--accent-text)' }}
               >
-                02 · VIBE CODING SYNERGY
+                {t.aboutDetails.pillar2Tag}
               </p>
               <h3
+                data-lw="word"
                 className="text-lg font-bold uppercase"
                 style={{ color: 'var(--text-primary)' }}
               >
-                AI-Accelerated Shipping
+                {t.aboutDetails.pillar2Title}
               </h3>
               <p
+                data-lw="word"
                 className="text-sm font-light mt-2 leading-relaxed"
                 style={{ color: 'var(--text-muted)' }}
               >
-                Combining business analysis with rapid AI-driven vibe coding in Next.js &amp;
-                TypeScript to launch high-impact products fast.
+                {t.aboutDetails.pillar2Desc}
               </p>
             </div>
           </div>
         </FadeIn>
 
         <div className="mt-12 sm:mt-16">
-          <ContactButton onClick={onOpenContact} />
+          <ContactButton onClick={onOpenContact} label={t.hero.contactMe} />
         </div>
       </div>
     </section>

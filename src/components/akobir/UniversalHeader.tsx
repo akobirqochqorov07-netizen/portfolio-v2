@@ -5,6 +5,8 @@ import { motion } from 'framer-motion';
 import { Send, Menu, X } from 'lucide-react';
 import { OWNER } from '@/data/akobirPortfolio';
 import { ThemeToggle } from './ThemeToggle';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import { useAkobirLang } from '@/context/AkobirLangContext';
 
 function GithubIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
@@ -42,14 +44,15 @@ function InstagramIcon({ className = 'w-4 h-4' }: { className?: string }) {
 }
 
 const NAV_ITEMS = [
-  { label: 'HOME', href: '#home' },
-  { label: 'ABOUT', href: '#about' },
-  { label: 'EXPERIENCE', href: '#experience' },
-  { label: 'SERVICES', href: '#services' },
-  { label: 'PROJECTS', href: '#projects' },
+  { key: 'home' as const, href: '#home' },
+  { key: 'about' as const, href: '#about' },
+  { key: 'experience' as const, href: '#experience' },
+  { key: 'services' as const, href: '#services' },
+  { key: 'projects' as const, href: '#projects' },
 ];
 
 export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }) {
+  const { t } = useAkobirLang();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [onLightHero, setOnLightHero] = useState(true);
   const [activeNav, setActiveNav] = useState('#home');
@@ -60,26 +63,45 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
     window.addEventListener('akobir:intro-reveal', onReveal);
     const fallback = window.setTimeout(() => setRevealed(true), 4200);
 
+    let rafId = 0;
+    let lastDark = !onLightHero;
+    let lastNav = '#home';
+
     const checkSurface = () => {
+      rafId = 0;
       const bodyIsDark = document.body.classList.contains('dark');
-      setOnLightHero(!bodyIsDark);
+      if (bodyIsDark !== lastDark) {
+        lastDark = bodyIsDark;
+        setOnLightHero(!bodyIsDark);
+      }
 
       const ids = ['#projects', '#services', '#experience', '#about', '#home'];
       const probe = window.scrollY + window.innerHeight * 0.35;
       for (const id of ids) {
-        const el = document.querySelector(id) as HTMLElement | null;
+        const el = document.getElementById(id.slice(1));
         if (el && probe >= el.offsetTop) {
-          setActiveNav(id);
+          if (id !== lastNav) {
+            lastNav = id;
+            setActiveNav(id);
+          }
           break;
         }
       }
     };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(checkSurface);
+      }
+    };
+
     checkSurface();
-    window.addEventListener('scroll', checkSurface, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('akobir:intro-reveal', onReveal);
       window.clearTimeout(fallback);
-      window.removeEventListener('scroll', checkSurface);
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -101,13 +123,14 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
           transition={{ duration: 1.0, ease: [0.53, 0.25, 0.3, 0.99], delay: 0.12 }}
           className="max-w-7xl mx-auto flex items-center justify-between gap-3"
         >
-          {/* Left Wordmark — always single-line, matching nav pill height */}
+          {/* Left Wordmark — compact "AKOBIR •" on narrow mobile, full name on sm+ */}
           <a
             href="#home"
             style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
-            className={`${glassClass} pointer-events-auto inline-flex items-center gap-2 rounded-full px-3.5 sm:px-4 h-10 text-[10px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all`}
+            className={`${glassClass} pointer-events-auto inline-flex items-center gap-2 rounded-full px-3 sm:px-4 h-10 text-[10px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all`}
           >
-            <span>AKOBIR QO&apos;CHQOROV</span>
+            <span className="sm:hidden">AKOBIR</span>
+            <span className="hidden sm:inline">AKOBIR QO&apos;CHQOROV</span>
             <span
               className="w-1.5 h-1.5 rounded-full shrink-0"
               style={{ backgroundColor: 'var(--accent)' }}
@@ -116,43 +139,46 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
 
           {/* Center Floating Pill Nav (Desktop) */}
           <nav
+            data-lw-flip
             className={`${glassClass} pointer-events-auto hidden md:flex items-center gap-0.5 lg:gap-1 rounded-full h-10 px-1.5 transition-all shrink-0`}
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeNav === item.href;
               return (
                 <a
-                  key={item.label}
+                  key={item.key}
                   href={item.href}
+                  data-lw="char"
                   style={
                     isActive
                       ? { color: onLightHero ? '#FFFFFF' : '#0A0A0A' }
                       : { color: onLightHero ? 'rgba(17,17,17,0.78)' : 'rgba(255,255,255,0.88)' }
                   }
-                  className={`px-2.5 lg:px-4 py-1.5 rounded-full text-[10px] lg:text-xs tracking-widest uppercase whitespace-nowrap transition-colors ${
+                  className={`px-2.5 lg:px-3.5 py-1.5 rounded-full text-[10px] lg:text-xs tracking-widest uppercase whitespace-nowrap transition-colors ${
                     isActive ? activePillClass : mutedTextClass
                   }`}
                 >
-                  {item.label}
+                  {t.nav[item.key]}
                 </a>
               );
             })}
           </nav>
 
-          {/* Right Controls: Theme Toggle + Social Pill */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Right Controls: Language Switcher + Theme Toggle + Social Pill */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <LanguageSwitcher onLightSurface={onLightHero} />
             <ThemeToggle onLightSurface={onLightHero} />
 
             <div
               style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
-              className={`${glassClass} pointer-events-auto flex items-center gap-1 sm:gap-1.5 rounded-full h-10 px-2.5 sm:px-3 transition-all`}
+              className={`${glassClass} pointer-events-auto flex items-center justify-center gap-1 sm:gap-1.5 rounded-full h-10 px-2 md:px-3 transition-all`}
             >
             <a
               href={OWNER.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className={`p-1.5 rounded-full transition-colors ${mutedTextClass}`}
+              className={`p-1.5 rounded-full transition-colors hidden md:inline-flex ${mutedTextClass}`}
             >
               <GithubIcon className="w-4 h-4" />
             </a>
@@ -161,7 +187,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className={`p-1.5 rounded-full transition-colors hidden sm:inline-flex ${mutedTextClass}`}
+              className={`p-1.5 rounded-full transition-colors hidden md:inline-flex ${mutedTextClass}`}
             >
               <LinkedinIcon className="w-4 h-4" />
             </a>
@@ -170,7 +196,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Telegram"
-              className={`p-1.5 rounded-full transition-colors ${mutedTextClass}`}
+              className={`p-1.5 rounded-full transition-colors hidden md:inline-flex ${mutedTextClass}`}
             >
               <Send className="w-4 h-4" />
             </a>
@@ -179,7 +205,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className={`p-1.5 rounded-full transition-colors hidden sm:inline-flex ${mutedTextClass}`}
+              className={`p-1.5 rounded-full transition-colors hidden md:inline-flex ${mutedTextClass}`}
             >
               <InstagramIcon className="w-4 h-4" />
             </a>
@@ -222,12 +248,12 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
               <div className="flex flex-col gap-3">
                 {NAV_ITEMS.map((item) => (
                   <a
-                    key={item.label}
+                    key={item.key}
                     href={item.href}
                     onClick={() => setDrawerOpen(false)}
                     className="py-2.5 px-4 rounded-xl text-sm uppercase tracking-widest text-[#D7E2EA] hover:bg-white/10 transition-colors"
                   >
-                    {item.label}
+                    {t.nav[item.key]}
                   </a>
                 ))}
                 <button
@@ -238,7 +264,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
                   }}
                   className="mt-2 py-2.5 px-4 rounded-xl text-sm uppercase tracking-widest bg-white text-[#0C0C0C] font-semibold text-left"
                 >
-                  CONTACT ME →
+                  {t.hero.contactMe} →
                 </button>
               </div>
             </div>

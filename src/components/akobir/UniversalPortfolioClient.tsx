@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { AkobirLangProvider, type AkobirLang } from '@/context/AkobirLangContext';
 import { UniversalHeader } from './UniversalHeader';
 import { UniversalHero } from './UniversalHero';
 import { ScrollExpandAbout } from './ScrollExpandAbout';
@@ -14,7 +15,7 @@ import { ContactModal } from './ContactModal';
 import { LiquidGlassFilter } from './LiquidGlassFilter';
 import { IntroLoader } from './IntroLoader';
 
-export function UniversalPortfolioClient() {
+export function UniversalPortfolioClient({ initialLang = 'en' }: { initialLang?: AkobirLang }) {
   const [contactOpen, setContactOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('Frontend Engineering');
 
@@ -24,7 +25,7 @@ export function UniversalPortfolioClient() {
   };
 
   return (
-    <>
+    <AkobirLangProvider initialLang={initialLang}>
       <IntroLoader />
       <LiquidGlassFilter />
       <UniversalHeader onOpenContact={() => handleOpenContact()} />
@@ -43,6 +44,6 @@ export function UniversalPortfolioClient() {
         onClose={() => setContactOpen(false)}
         defaultService={selectedService}
       />
-    </>
+    </AkobirLangProvider>
   );
 }
