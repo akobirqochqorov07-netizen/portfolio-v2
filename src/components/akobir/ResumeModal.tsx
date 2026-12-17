@@ -5,6 +5,7 @@ import { X, Printer, Mail, Phone, MapPin, ExternalLink } from 'lucide-react';
 import { OWNER } from '@/data/akobirPortfolio';
 import { useAkobirLang } from '@/context/AkobirLangContext';
 import { buildCardIsoPath, getCardField } from '@/lib/cardInkMorph';
+import { assetPath } from '@/lib/assetPath';
 
 const RESUME_UI = {
   en: {
@@ -116,11 +117,11 @@ export function ResumeModal({
   if (!open) return null;
 
   const jobs = [
-    { id: '01', name: 'PayFintech', logo: '/images/companies/payfintech.png', lightPill: true },
-    { id: '02', name: 'Greenbyt', logo: '/images/companies/greenbyte.png', lightPill: false },
-    { id: '03', name: 'Humans & Uztelecom', logo: '/images/companies/humans.png', lightPill: false },
-    { id: '04', name: 'Comnet', logo: '/images/companies/comnet.png', lightPill: true },
-    { id: '05', name: 'Fly Media', logo: '/images/companies/flymedia.png', lightPill: true },
+    { id: '01', name: 'PayFintech', logo: assetPath('/images/companies/payfintech.png'), lightPill: true },
+    { id: '02', name: 'Greenbyt', logo: assetPath('/images/companies/greenbyte.png'), lightPill: false },
+    { id: '03', name: 'Humans & Uztelecom', logo: assetPath('/images/companies/humans.png'), lightPill: false },
+    { id: '04', name: 'Comnet', logo: assetPath('/images/companies/comnet.png'), lightPill: true },
+    { id: '05', name: 'Fly Media', logo: assetPath('/images/companies/flymedia.png'), lightPill: true },
   ];
 
   return (
@@ -219,7 +220,7 @@ export function ResumeModal({
             </div>
           </div>
           <img
-            src="/images/akobir-portrait.png"
+            src={assetPath('/images/akobir-portrait.png')}
             alt={OWNER.name}
             className="w-20 h-20 rounded-2xl object-cover border shrink-0"
             style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-card)' }}

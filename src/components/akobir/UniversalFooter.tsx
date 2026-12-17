@@ -5,12 +5,13 @@ import { ContactButton } from '@/components/jack/Buttons';
 import { OWNER } from '@/data/akobirPortfolio';
 import { useAkobirLang } from '@/context/AkobirLangContext';
 import { TrilliantMap3D } from './TrilliantMap3D';
+import { assetPath } from '@/lib/assetPath';
 
 const SOCIALS = [
-  { label: 'GitHub', href: OWNER.github, icon: '/images/socials/github.png' },
-  { label: 'LinkedIn', href: OWNER.linkedin, icon: '/images/socials/linkedin.png' },
-  { label: 'Telegram', href: OWNER.telegram, icon: '/images/socials/telegram.png' },
-  { label: 'Instagram', href: OWNER.instagram, icon: '/images/socials/instagram.png' },
+  { label: 'GitHub', href: OWNER.github, icon: assetPath('/images/socials/github.png') },
+  { label: 'LinkedIn', href: OWNER.linkedin, icon: assetPath('/images/socials/linkedin.png') },
+  { label: 'Telegram', href: OWNER.telegram, icon: assetPath('/images/socials/telegram.png') },
+  { label: 'Instagram', href: OWNER.instagram, icon: assetPath('/images/socials/instagram.png') },
 ];
 
 export function UniversalFooter({ onOpenContact }: { onOpenContact: () => void }) {

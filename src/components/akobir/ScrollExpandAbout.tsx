@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useAkobirLang } from '@/context/AkobirLangContext';
+import { assetPath } from '@/lib/assetPath';
 
 export function ScrollExpandAbout({ onOpenContact }: { onOpenContact: () => void }) {
   const { t } = useAkobirLang();
@@ -84,7 +85,7 @@ export function ScrollExpandAbout({ onOpenContact }: { onOpenContact: () => void
           {/* High-Res Glowing Silhouette in Light Beam (Image 4) */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             <img
-              src="/images/about-light-beam.jpg"
+              src={assetPath('/images/about-light-beam.jpg')}
               alt="Floating silhouette in light beam"
               className="w-full h-full object-cover"
             />

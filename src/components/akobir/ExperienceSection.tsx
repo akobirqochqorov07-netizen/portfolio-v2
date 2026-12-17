@@ -8,6 +8,7 @@ import { TileMatrixBackdrop } from './TileMatrixBackdrop';
 import { ResumeModal } from './ResumeModal';
 import { buildCardIsoPath, getCardField } from '@/lib/cardInkMorph';
 import { useAkobirLang } from '@/context/AkobirLangContext';
+import { assetPath } from '@/lib/assetPath';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -209,23 +210,23 @@ const EDUCATION = [
 ];
 
 const SKILL_LOGOS = [
-  { name: 'HTML5', level: 95, logo: '/images/logos/html5.svg', lightBg: false },
-  { name: 'CSS3', level: 95, logo: '/images/logos/css3.svg', lightBg: false },
-  { name: 'Tailwind CSS', level: 95, logo: '/images/logos/tailwindcss.svg', lightBg: false },
-  { name: 'JavaScript', level: 90, logo: '/images/logos/javascript.svg', lightBg: false },
-  { name: 'TypeScript', level: 90, logo: '/images/logos/typescript.svg', lightBg: false },
-  { name: 'React', level: 90, logo: '/images/logos/react.svg', lightBg: false },
-  { name: 'Next.js', level: 90, logo: '/images/logos/nextjs.svg', lightBg: true },
-  { name: 'Figma', level: 80, logo: '/images/logos/figma.svg', lightBg: false },
-  { name: 'SQL & Agile', level: 85, logo: '/images/logos/sql.svg', lightBg: false },
+  { name: 'HTML5', level: 95, logo: assetPath('/images/logos/html5.svg'), lightBg: false },
+  { name: 'CSS3', level: 95, logo: assetPath('/images/logos/css3.svg'), lightBg: false },
+  { name: 'Tailwind CSS', level: 95, logo: assetPath('/images/logos/tailwindcss.svg'), lightBg: false },
+  { name: 'JavaScript', level: 90, logo: assetPath('/images/logos/javascript.svg'), lightBg: false },
+  { name: 'TypeScript', level: 90, logo: assetPath('/images/logos/typescript.svg'), lightBg: false },
+  { name: 'React', level: 90, logo: assetPath('/images/logos/react.svg'), lightBg: false },
+  { name: 'Next.js', level: 90, logo: assetPath('/images/logos/nextjs.svg'), lightBg: true },
+  { name: 'Figma', level: 80, logo: assetPath('/images/logos/figma.svg'), lightBg: false },
+  { name: 'SQL & Agile', level: 85, logo: assetPath('/images/logos/sql.svg'), lightBg: false },
 ] as const;
 
 const COMPANY_LOGOS: Record<string, { logo: string; lightBg: boolean; isSquare?: boolean }> = {
-  '01': { logo: '/images/companies/payfintech.png', lightBg: true },
-  '02': { logo: '/images/companies/greenbyte.png', lightBg: false },
-  '03': { logo: '/images/companies/humans.png', lightBg: false, isSquare: true },
-  '04': { logo: '/images/companies/comnet.png', lightBg: true },
-  '05': { logo: '/images/companies/flymedia.png', lightBg: true },
+  '01': { logo: assetPath('/images/companies/payfintech.png'), lightBg: true },
+  '02': { logo: assetPath('/images/companies/greenbyte.png'), lightBg: false },
+  '03': { logo: assetPath('/images/companies/humans.png'), lightBg: false, isSquare: true },
+  '04': { logo: assetPath('/images/companies/comnet.png'), lightBg: true },
+  '05': { logo: assetPath('/images/companies/flymedia.png'), lightBg: true },
 };
 
 function StepCardBody({ step }: { step: StepItem }) {
@@ -280,7 +281,7 @@ function StepCardBody({ step }: { step: StepItem }) {
           >
             {skillsHeading}
           </p>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {SKILL_LOGOS.map((skill) => (
               <div
                 key={skill.name}
@@ -671,7 +672,7 @@ export function ExperienceSection() {
               />
 
               <img
-                src="/images/akobir-pointing.png"
+                src={assetPath('/images/akobir-pointing.png')}
                 alt="Akobir pointing to work experience"
                 className="relative z-10 w-full h-auto max-h-[460px] sm:max-h-[540px] lg:max-h-[720px] object-contain object-bottom select-none pointer-events-none drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
               />
@@ -712,7 +713,7 @@ export function ExperienceSection() {
             <div
               role="tablist"
               aria-label="Experience stages"
-              className="grid grid-cols-3 sm:grid-cols-6 gap-1 p-1.5 rounded-2xl sm:rounded-full border"
+              className="flex sm:grid sm:grid-cols-6 gap-1 p-1.5 rounded-full border overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               style={{
                 backgroundColor: 'var(--bg-card)',
                 borderColor: 'var(--border-subtle)',
@@ -733,7 +734,7 @@ export function ExperienceSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => selectStep(i)}
-                    className="h-9 px-2 rounded-full flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wide whitespace-nowrap transition-all duration-200 cursor-pointer"
+                    className="shrink-0 h-9 px-3 sm:px-2 rounded-full flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wide whitespace-nowrap transition-all duration-200 cursor-pointer"
                     style={{
                       backgroundColor: isActive ? 'var(--accent)' : 'transparent',
                       color: isActive ? 'var(--accent-ink)' : 'var(--text-muted)',

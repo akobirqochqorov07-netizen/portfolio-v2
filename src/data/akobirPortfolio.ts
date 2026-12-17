@@ -1,3 +1,5 @@
+import { assetPath } from '@/lib/assetPath';
+
 export interface ProjectCardData {
   num: string;
   name: string;
@@ -36,7 +38,7 @@ export const OWNER = {
   linkedin: 'https://www.linkedin.com/in/akobir-qochqorov-51b178345/',
   instagram: 'https://www.instagram.com/akbr.kv?igsh=NXl4cm1kZ2lhOWRt&utm_source=qr',
   avatarUrl: 'https://avatars.githubusercontent.com/u/228648815?v=4',
-  portrait3DUrl: '/images/akobir-portrait.png',
+  portrait3DUrl: assetPath('/images/akobir-portrait.png'),
   aboutParagraph:
     "I'm Akobir Qo'chqorov, a 21-year-old Business Analyst & Vibe Coder at PDP University in Tashkent. I bridge deep business analysis with AI-accelerated vibe coding and modern frontend engineering to turn complex ideas into fast, high-impact digital products.",
 };
@@ -210,7 +212,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Fintech',
     liveUrl: 'https://payfintech.uz/',
     description: 'Modern banking interface with transaction flows & card widgets.',
-    previewImage: '/images/projects/payfintech.jpg',
+    previewImage: assetPath('/images/projects/payfintech.jpg'),
   },
   {
     name: 'Pully',
@@ -218,7 +220,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Fintech',
     liveUrl: 'https://pully.uz/',
     description: 'P2P payment platform unifying bank accounts and e-wallets.',
-    previewImage: '/images/projects/pully.jpg',
+    previewImage: assetPath('/images/projects/pully.jpg'),
   },
   {
     name: 'Garant',
@@ -226,7 +228,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Loyalty',
     liveUrl: 'https://garant-lemon.vercel.app/',
     description: 'Customer loyalty & rewards platform web application.',
-    previewImage: '/images/projects/garant.jpg',
+    previewImage: assetPath('/images/projects/garant.jpg'),
   },
   {
     name: 'Arlo AI',
@@ -235,7 +237,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/ARLO-Ai/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/ARLO-Ai',
     description: 'AI conversational assistant with prompt & voice workflows.',
-    previewImage: '/images/projects/arlo-ai.jpg',
+    previewImage: assetPath('/images/projects/arlo-ai.jpg'),
   },
   {
     name: 'SkillSwap',
@@ -244,7 +246,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/SkillSwap2/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/SkillSwap2',
     description: 'Peer-to-peer student skill exchange with AI verification.',
-    previewImage: '/images/projects/skillswap.jpg',
+    previewImage: assetPath('/images/projects/skillswap.jpg'),
   },
   {
     name: 'VibeCoding',
@@ -253,7 +255,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/Vibecoding/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/Vibecoding',
     description: 'Interactive AI-driven vibe coding hub & rapid product studio.',
-    previewImage: '/images/projects/vibecoding.jpg',
+    previewImage: assetPath('/images/projects/vibecoding.jpg'),
   },
   {
     name: 'Greenbyte',
@@ -262,7 +264,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/GreenByte/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/GreenByte',
     description: 'Real-time energy analytics platform & dark-mode dashboard.',
-    previewImage: '/images/projects/greenbyte.jpg',
+    previewImage: assetPath('/images/projects/greenbyte.jpg'),
   },
   {
     name: 'Intask',
@@ -270,7 +272,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Productivity',
     liveUrl: 'https://intask.uz/',
     description: 'Focus-first task & productivity workspace with boards.',
-    previewImage: '/images/projects/intask.jpg',
+    previewImage: assetPath('/images/projects/intask.jpg'),
   },
   {
     name: 'Bahola',
@@ -279,7 +281,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/Bahola/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/Bahola',
     description: 'Next.js rating & evaluation web application.',
-    previewImage: '/images/projects/bahola.jpg',
+    previewImage: assetPath('/images/projects/bahola.jpg'),
   },
   {
     name: 'Elit Dekor',
@@ -288,7 +290,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://elitdecor.vercel.app/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/Elit-decor',
     description: 'Next.js 15 architectural gypsum catalog & 3D showroom.',
-    previewImage: '/images/projects/elit-dekor.jpg',
+    previewImage: assetPath('/images/projects/elit-dekor.jpg'),
   },
   {
     name: 'OstimGlobal',
@@ -296,7 +298,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Corporate',
     liveUrl: 'https://ostimglobal.com/uz/home',
     description: 'Multi-language corporate web platform.',
-    previewImage: '/images/projects/ostimglobal.jpg',
+    previewImage: assetPath('/images/projects/ostimglobal.jpg'),
   },
   {
     name: 'Tozago',
@@ -305,7 +307,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/tozago/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/tozago',
     description: 'Vite + React + TypeScript service & booking platform.',
-    previewImage: '/images/projects/tozago.jpg',
+    previewImage: assetPath('/images/projects/tozago.jpg'),
   },
   {
     name: 'Oxen Travel',
@@ -313,7 +315,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     tag: 'Travel',
     liveUrl: 'https://www.oxentravel.com/',
     description: 'Travel & tour experience digital platform.',
-    previewImage: '/images/projects/oxen-travel.jpg',
+    previewImage: assetPath('/images/projects/oxen-travel.jpg'),
   },
   {
     name: 'TravelZone',
@@ -322,7 +324,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://akobirqochqorov07-netizen.github.io/TravelZone/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/TravelZone',
     description: 'Destination discovery and tour booking website.',
-    previewImage: '/images/projects/travelzone.jpg',
+    previewImage: assetPath('/images/projects/travelzone.jpg'),
   },
   {
     name: '3BEY & Moxridin',
@@ -331,6 +333,6 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://moxridin-sayt.vercel.app/',
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/moxridin-sayt',
     description: 'Restaurant & hospitality websites (3BEY & Moxridin).',
-    previewImage: '/images/projects/moxridin.jpg',
+    previewImage: assetPath('/images/projects/moxridin.jpg'),
   },
 ];

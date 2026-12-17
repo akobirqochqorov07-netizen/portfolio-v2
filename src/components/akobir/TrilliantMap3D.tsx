@@ -5,6 +5,7 @@ import { ArrowUpRight, Navigation } from 'lucide-react';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { OWNER } from '@/data/akobirPortfolio';
 import { useAkobirLang } from '@/context/AkobirLangContext';
+import { assetPath } from '@/lib/assetPath';
 
 const TRILLIANT_COORDS: [number, number] = [69.2822022, 41.3154525];
 
@@ -82,7 +83,7 @@ export function TrilliantMap3D() {
       const mod = await import('maplibre-gl');
       if (cancelled || !mapContainerRef.current) return;
       if (typeof mod.setWorkerUrl === 'function') {
-        mod.setWorkerUrl('/maplibre-gl-worker.mjs');
+        mod.setWorkerUrl(assetPath('/maplibre-gl-worker.mjs'));
       }
 
       const instance = new mod.Map({
@@ -142,7 +143,7 @@ export function TrilliantMap3D() {
           }}
         >
           <img
-            src="/images/trilliant-building.jpg"
+            src={assetPath('/images/trilliant-building.jpg')}
             alt={copy.title}
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
