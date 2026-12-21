@@ -1,0 +1,33 @@
+{
+  "kataloglar": [
+    {
+      "id": 1,
+      "slug": "rmkatalog-1-asosiy",
+      "nomi": "Dekorativ ramkalar",
+      "karnizlar": [
+        "ramka-001"
+      ]
+    }
+  ],
+  "mahsulotlar": [
+    {
+      "kod": "ramka-001",
+      "korsatiladigan_kod": "RM-001",
+      "asl_kod": "Рамка-14",
+      "katalog": "Dekorativ ramkalar",
+      "papka": "rmkatalog-1-asosiy",
+      "kok_fon": "ramka-001-kok.jpg",
+      "oq_fon": "ramka-001-oq.jpg",
+      "balandlik_mm": null,
+      "kenglik_mm": null,
+      "eni_mm": null,
+      "chuqurlik_mm": null,
+      "diametr_mm": null,
+      "birlik": "kompl.",
+      "uzunlik_m": null,
+      "ogirlik_kg": null,
+      "material": "Gips G-16",
+      "narx_pm": null
+    }
+  ]
+}

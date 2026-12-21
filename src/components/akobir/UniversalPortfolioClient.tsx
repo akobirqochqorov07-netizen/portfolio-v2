@@ -14,6 +14,7 @@ import { UniversalFooter } from './UniversalFooter';
 import { ContactModal } from './ContactModal';
 import { LiquidGlassFilter } from './LiquidGlassFilter';
 import { IntroLoader } from './IntroLoader';
+import { VibePlayer } from './VibePlayer';
 
 export function UniversalPortfolioClient({ initialLang = 'en' }: { initialLang?: AkobirLang }) {
   const [contactOpen, setContactOpen] = useState(false);
@@ -44,6 +45,7 @@ export function UniversalPortfolioClient({ initialLang = 'en' }: { initialLang?:
         onClose={() => setContactOpen(false)}
         defaultService={selectedService}
       />
+      <VibePlayer />
     </AkobirLangProvider>
   );
 }

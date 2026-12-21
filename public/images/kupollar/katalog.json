@@ -1,0 +1,53 @@
+{
+  "kataloglar": [
+    {
+      "id": 1,
+      "slug": "kpkatalog-1-asosiy",
+      "nomi": "Meʼmoriy kupollar",
+      "karnizlar": [
+        "kupol-001",
+        "kupol-002"
+      ]
+    }
+  ],
+  "mahsulotlar": [
+    {
+      "kod": "kupol-001",
+      "korsatiladigan_kod": "KP-001",
+      "asl_kod": "Купол-3",
+      "katalog": "Meʼmoriy kupollar",
+      "papka": "kpkatalog-1-asosiy",
+      "kok_fon": "kupol-001-kok.jpg",
+      "oq_fon": "kupol-001-oq.jpg",
+      "balandlik_mm": 2856,
+      "kenglik_mm": 447,
+      "eni_mm": null,
+      "chuqurlik_mm": 447,
+      "diametr_mm": 2856,
+      "birlik": "kompl.",
+      "uzunlik_m": null,
+      "ogirlik_kg": null,
+      "material": "Gips G-16",
+      "narx_pm": 714000
+    },
+    {
+      "kod": "kupol-002",
+      "korsatiladigan_kod": "KP-002",
+      "asl_kod": "Купол-4 СФГ",
+      "katalog": "Meʼmoriy kupollar",
+      "papka": "kpkatalog-1-asosiy",
+      "kok_fon": "kupol-002-kok.jpg",
+      "oq_fon": "kupol-002-oq.jpg",
+      "balandlik_mm": 955,
+      "kenglik_mm": 353,
+      "eni_mm": null,
+      "chuqurlik_mm": 353,
+      "diametr_mm": 955,
+      "birlik": "dona",
+      "uzunlik_m": null,
+      "ogirlik_kg": 43.3,
+      "material": "SFG (Steklofibrogips)",
+      "narx_pm": 239000
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "kataloglar": [
+    {
+      "id": 1,
+      "slug": "fkatalog-1-asosiy",
+      "nomi": "Klassik frizlar",
+      "karnizlar": [
+        "friz-001",
+        "friz-002",
+        "friz-003",
+        "friz-004",
+        "friz-005"
+      ]
+    }
+  ],
+  "mahsulotlar": [
+    {
+      "kod": "friz-001",
+      "korsatiladigan_kod": "F-001",
+      "asl_kod": "Дф-110",
+      "katalog": "Klassik frizlar",
+      "papka": "fkatalog-1-asosiy",
+      "kok_fon": "friz-001-kok.jpg",
+      "oq_fon": "friz-001-oq.jpg",
+      "balandlik_mm": 53,
+      "kenglik_mm": 14,
+      "eni_mm": null,
+      "chuqurlik_mm": 14,
+      "diametr_mm": null,
+      "birlik": "p.m.",
+      "uzunlik_m": 1,
+      "ogirlik_kg": 0.31,
+      "material": "Gips G-16",
+      "narx_pm": 13500
+    },
+    {
+      "kod": "friz-002",
+      "korsatiladigan_kod": "F-002",
+      "asl_kod": "Дф-70",
+      "katalog": "Klassik frizlar",
+      "papka": "fkatalog-1-asosiy",
+      "kok_fon": "friz-002-kok.jpg",
+      "oq_fon": "friz-002-oq.jpg",
+      "balandlik_mm": 135,
+      "kenglik_mm": 19,
+      "eni_mm": null,
+      "chuqurlik_mm": 19,
+      "diametr_mm": null,
+      "birlik": "p.m.",
+      "uzunlik_m": 1,
+      "ogirlik_kg": 2.619,
+      "material": "Gips G-16",
+      "narx_pm": 34000
+    },
+    {
+      "kod": "friz-003",
+      "korsatiladigan_kod": "F-003",
+      "asl_kod": "Дф-165",
+      "katalog": "Klassik frizlar",
+      "papka": "fkatalog-1-asosiy",
+      "kok_fon": "friz-003-kok.jpg",
+      "oq_fon": "friz-003-oq.jpg",
+      "balandlik_mm": 84,
+      "kenglik_mm": 24,
+      "eni_mm": null,
+      "chuqurlik_mm": 24,
+      "diametr_mm": null,
+      "birlik": "p.m.",
+      "uzunlik_m": 1,
+      "ogirlik_kg": 0.724,
+      "material": "Gips G-16",
+      "narx_pm": 21000
+    },
+    {
+      "kod": "friz-004",
+      "korsatiladigan_kod": "F-004",
+      "asl_kod": "Дф-164",
+      "katalog": "Klassik frizlar",
+      "papka": "fkatalog-1-asosiy",
+      "kok_fon": "friz-004-kok.jpg",
+      "oq_fon": "friz-004-oq.jpg",
+      "balandlik_mm": 86,
+      "kenglik_mm": 25,
+      "eni_mm": null,
+      "chuqurlik_mm": 25,
+      "diametr_mm": null,
+      "birlik": "p.m.",
+      "uzunlik_m": 1,
+      "ogirlik_kg": 0.751,
+      "material": "Gips G-16",
+      "narx_pm": 21500
+    },
+    {
+      "kod": "friz-005",
+      "korsatiladigan_kod": "F-005",
+      "asl_kod": "Дф-75",
+      "katalog": "Klassik frizlar",
+      "papka": "fkatalog-1-asosiy",
+      "kok_fon": "friz-005-kok.jpg",
+      "oq_fon": "friz-005-oq.jpg",
+      "balandlik_mm": 103,
+      "kenglik_mm": 70,
+      "eni_mm": null,
+      "chuqurlik_mm": 70,
+      "diametr_mm": null,
+      "birlik": "p.m.",
+      "uzunlik_m": 1,
+      "ogirlik_kg": 4.3,
+      "material": "Gips G-16",
+      "narx_pm": 26000
+    }
+  ]
+}

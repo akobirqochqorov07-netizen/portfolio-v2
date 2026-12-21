@@ -677,33 +677,6 @@ export function ExperienceSection() {
                 className="relative z-10 w-full h-auto max-h-[460px] sm:max-h-[540px] lg:max-h-[720px] object-contain object-bottom select-none pointer-events-none drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
               />
 
-              {/* Creative curved energy arc + soft aura at finger-tip (replaces straight line) */}
-              <div
-                aria-hidden
-                className="hidden lg:block absolute z-20 pointer-events-none"
-                style={{ left: '78%', top: '46%', width: '92px', height: '64px' }}
-              >
-                <span
-                  className="absolute left-1 top-6 w-5 h-5 rounded-full blur-md opacity-70"
-                  style={{ backgroundColor: 'var(--accent)' }}
-                />
-                <svg viewBox="0 0 92 64" fill="none" className="w-full h-full overflow-visible">
-                  <defs>
-                    <linearGradient id="fingerArcGrad" x1="0" y1="32" x2="92" y2="12" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.95" />
-                      <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M 8 34 Q 44 10 88 18"
-                    stroke="url(#fingerArcGrad)"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeDasharray="5 5"
-                  />
-                  <circle cx="8" cy="34" r="4" fill="var(--accent)" />
-                </svg>
-              </div>
             </div>
           </div>
 
