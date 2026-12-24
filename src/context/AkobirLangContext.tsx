@@ -45,9 +45,15 @@ export function AkobirLangProvider({
         // Ignore cookie errors
       }
       document.documentElement.lang = next;
-      runLiquidWaveTransition(originX, originY, () => {
-        setLang(next);
-      });
+      runLiquidWaveTransition(
+        originX,
+        originY,
+        () => {
+          setLang(next);
+        },
+        next,
+        lang,
+      );
     },
     [lang],
   );

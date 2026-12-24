@@ -23,8 +23,8 @@ export function ScrollExpandAbout({ onOpenContact }: { onOpenContact: () => void
   const bgOpacity = useTransform(scrollYProgress, [0, 0.55], [0.85, 0.15]);
 
   // Split ABOUT / ME stacked in the center, sliding apart to left & right on scroll
-  const leftTextX = useTransform(scrollYProgress, [0, 0.45], ['0px', '-220px']);
-  const rightTextX = useTransform(scrollYProgress, [0, 0.45], ['0px', '220px']);
+  const leftTextX = useTransform(scrollYProgress, [0, 0.45], ['0vw', '-24vw']);
+  const rightTextX = useTransform(scrollYProgress, [0, 0.45], ['0vw', '24vw']);
   const splitOpacity = useTransform(scrollYProgress, [0, 0.38], [1, 0]);
 
   // Reveal inner overlay content

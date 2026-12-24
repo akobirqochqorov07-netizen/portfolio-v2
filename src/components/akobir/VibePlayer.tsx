@@ -61,8 +61,9 @@ interface AudioSingleton {
   playing: boolean;
   volume: number;
   currentSrc: string;
-  initialSeekDone: boolean;
 }
+
+const FIRST_VISIT_AUDIO_KEY = 'akobir:dubplate-autoplay-done';
 
 function getAudioSingleton(): AudioSingleton | null {
   if (typeof window === 'undefined') return null;
@@ -70,15 +71,23 @@ function getAudioSingleton(): AudioSingleton | null {
   if (!win.__akobirAudioSingleton) {
     const audio = new Audio();
     audio.preload = 'none';
+    let shouldAutoplay = false;
+    try {
+      if (!window.localStorage.getItem(FIRST_VISIT_AUDIO_KEY)) {
+        shouldAutoplay = true;
+        window.localStorage.setItem(FIRST_VISIT_AUDIO_KEY, '1');
+      }
+    } catch {
+      shouldAutoplay = false;
+    }
     win.__akobirAudioSingleton = {
       audio,
       ctx: null,
       analyser: null,
-      trackId: '14', // Start with Dubplate at 2:27 (147s)
-      playing: true,
+      trackId: '14', // Dubplate from 0:00
+      playing: shouldAutoplay,
       volume: 0.75,
       currentSrc: '',
-      initialSeekDone: false,
     };
   }
   return win.__akobirAudioSingleton;
@@ -189,7 +198,7 @@ export function VibePlayer() {
 
   const [genre, setGenre] = useState<GenreId>('all');
   const [trackId, setTrackId] = useState(() => singleton?.trackId ?? TRACKS[0].id);
-  const [playing, setPlaying] = useState(() => singleton?.playing ?? true);
+  const [playing, setPlaying] = useState(() => singleton?.playing ?? false);
   const [deckOpen, setDeckOpen] = useState(false);
   const [volume, setVolume] = useState(() => singleton?.volume ?? 0.75);
   const [currentTime, setCurrentTime] = useState(() => singleton?.audio.currentTime ?? 0);
@@ -233,11 +242,6 @@ export function VibePlayer() {
     const onTime = () => setCurrentTime(audio.currentTime);
     const onMeta = () => {
       setDuration(audio.duration || 0);
-      if (!s.initialSeekDone && s.trackId === '14' && audio.duration > 147) {
-        s.initialSeekDone = true;
-        audio.currentTime = 147;
-        setCurrentTime(147);
-      }
     };
     const onEnded = () => {
       const idx = TRACKS.findIndex((t) => t.id === s.trackId);

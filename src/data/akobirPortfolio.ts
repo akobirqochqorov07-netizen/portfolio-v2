@@ -19,6 +19,7 @@ export interface AllProjectItem {
   githubUrl?: string;
   description: string;
   previewImage: string;
+  wireframeImage?: string;
 }
 
 export const OWNER = {
@@ -213,6 +214,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://payfintech.uz/',
     description: 'Modern banking interface with transaction flows & card widgets.',
     previewImage: assetPath('/images/projects/payfintech.jpg'),
+    wireframeImage: assetPath('/images/projects/payfintech-wireframe.jpg'),
   },
   {
     name: 'Pully',
@@ -221,6 +223,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://pully.uz/',
     description: 'P2P payment platform unifying bank accounts and e-wallets.',
     previewImage: assetPath('/images/projects/pully.jpg'),
+    wireframeImage: assetPath('/images/projects/pully-wireframe.jpg'),
   },
   {
     name: 'Garant',
@@ -229,6 +232,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     liveUrl: 'https://garant-lemon.vercel.app/',
     description: 'Customer loyalty & rewards platform web application.',
     previewImage: assetPath('/images/projects/garant.jpg'),
+    wireframeImage: assetPath('/images/projects/garant-wireframe.jpg'),
   },
   {
     name: 'Arlo AI',
@@ -238,6 +242,7 @@ export const ALL_PROJECTS: AllProjectItem[] = [
     githubUrl: 'https://github.com/akobirqochqorov07-netizen/ARLO-Ai',
     description: 'AI conversational assistant with prompt & voice workflows.',
     previewImage: assetPath('/images/projects/arlo-ai.jpg'),
+    wireframeImage: assetPath('/images/projects/arlo-ai-wireframe.jpg'),
   },
   {
     name: 'SkillSwap',

@@ -21,6 +21,25 @@ export function IntroLoader() {
 
   // Step 1: Lock scroll, measure [data-hero-circle], and set exact coords before building GSAP timeline
   useEffect(() => {
+    const win = window as unknown as { __akobirIntroRevealed?: boolean };
+    let skipIntro = Boolean(win.__akobirIntroRevealed);
+    try {
+      if (window.sessionStorage.getItem('akobir:skip-home-intro') === '1') {
+        skipIntro = true;
+        window.sessionStorage.removeItem('akobir:skip-home-intro');
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    if (skipIntro) {
+      win.__akobirIntroRevealed = true;
+      document.body.style.overflow = '';
+      window.dispatchEvent(new CustomEvent('akobir:intro-reveal'));
+      setVisible(false);
+      return;
+    }
+
     window.scrollTo(0, 0);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
