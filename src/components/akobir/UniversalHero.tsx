@@ -13,6 +13,10 @@ export function UniversalHero({ onOpenContact }: { onOpenContact: () => void }) 
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
+    const win = window as unknown as { __akobirIntroRevealed?: boolean };
+    if (win.__akobirIntroRevealed) {
+      setRevealed(true);
+    }
     const onReveal = () => setRevealed(true);
     window.addEventListener('akobir:intro-reveal', onReveal);
     const fallback = window.setTimeout(() => setRevealed(true), 4200);
