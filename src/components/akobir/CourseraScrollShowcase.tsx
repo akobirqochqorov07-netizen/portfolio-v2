@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import type { AkobirLang } from '@/context/AkobirLangContext';
 import { assetPath } from '@/lib/assetPath';
+import { preloadFramesProgressively } from '@/lib/framePreloader';
 
 const TOTAL_FRAMES = 240;
 const HANDOFF_FRAME = 52; // ~2.15s: black-to-Coursera bloom completes, auto search-typing begins
@@ -91,28 +92,39 @@ export function CourseraScrollShowcase({ lang }: { lang: AkobirLang }) {
     window.addEventListener('resize', resize);
 
     let restStarted = false;
-    const loadFrame = (i: number) => {
-      if (images[i]) return;
+    let cancelPreload: (() => void) | null = null;
+    const loadFrame0 = () => {
+      if (images[0]) return;
       const img = new Image();
       img.decoding = 'async';
-      img.src = courseraFrameSrc(i);
-      img.onload = () => {
-        if (i === 0 || Math.abs(i - Math.round(smoothFrame)) <= 1) {
-          currentDrawn = -1;
-          drawFrame(smoothFrame);
-        }
+      img.src = courseraFrameSrc(0);
+      img.onload = img.onerror = () => {
+        currentDrawn = -1;
+        drawFrame(smoothFrame);
       };
-      images[i] = img;
+      images[0] = img;
     };
 
     const startRest = () => {
-      if (restStarted) return;
+      if (restStarted || !alive) return;
       restStarted = true;
-      for (let i = 1; i < TOTAL_FRAMES; i++) loadFrame(i);
+      cancelPreload = preloadFramesProgressively({
+        totalFrames: TOTAL_FRAMES,
+        getSrc: courseraFrameSrc,
+        images,
+        concurrency: 6,
+        startIndex: 1,
+        onFrameLoaded: (i) => {
+          if (Math.abs(i - Math.round(smoothFrame)) <= 2) {
+            currentDrawn = -1;
+            drawFrame(smoothFrame);
+          }
+        },
+      });
     };
 
     // Always load frame 0 immediately; preload rest once Claude frames finish or section nears viewport
-    loadFrame(0);
+    loadFrame0();
     const win = window as unknown as { __akobirClaudeReady?: boolean };
     if (win.__akobirClaudeReady) startRest();
     window.addEventListener('akobir:claude-ready', startRest, { once: true });
@@ -186,6 +198,7 @@ export function CourseraScrollShowcase({ lang }: { lang: AkobirLang }) {
       alive = false;
       io.disconnect();
       window.removeEventListener('akobir:claude-ready', startRest);
+      cancelPreload?.();
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
     };

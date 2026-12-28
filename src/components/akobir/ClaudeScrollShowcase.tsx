@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Eye, ExternalLink } from 'lucide-react';
 import type { AkobirLang } from '@/context/AkobirLangContext';
 import { assetPath } from '@/lib/assetPath';
+import { preloadFramesProgressively } from '@/lib/framePreloader';
 
 const TOTAL_FRAMES = 150;
 
@@ -186,7 +187,8 @@ export function ClaudeScrollShowcase({
     window.addEventListener('resize', resize);
 
     let restStarted = false;
-    let loadedCount = 0;
+    let cancelPreload: (() => void) | null = null;
+    let readyFallbackTimer = 0;
     const markClaudeReady = () => {
       const win = window as unknown as { __akobirClaudeReady?: boolean };
       if (!win.__akobirClaudeReady) {
@@ -195,31 +197,40 @@ export function ClaudeScrollShowcase({
       }
     };
 
-    const loadFrame = (i: number) => {
-      if (images[i]) return;
+    const loadFrame0 = () => {
+      if (images[0]) return;
       const img = new Image();
       img.decoding = 'async';
-      img.src = claudeFrameSrc(i);
+      img.src = claudeFrameSrc(0);
       img.onload = img.onerror = () => {
-        loadedCount += 1;
-        if (i === 0 || Math.abs(i - Math.round(smoothFrame)) <= 1) {
-          currentDrawn = -1;
-          drawFrame(smoothFrame);
-        }
-        if (loadedCount >= TOTAL_FRAMES) markClaudeReady();
+        currentDrawn = -1;
+        drawFrame(smoothFrame);
       };
-      images[i] = img;
+      images[0] = img;
     };
 
     const startRest = () => {
-      if (restStarted) return;
+      if (restStarted || !alive) return;
       restStarted = true;
-      for (let i = 1; i < TOTAL_FRAMES; i++) loadFrame(i);
-      window.setTimeout(markClaudeReady, 2500);
+      readyFallbackTimer = window.setTimeout(markClaudeReady, 12000);
+      cancelPreload = preloadFramesProgressively({
+        totalFrames: TOTAL_FRAMES,
+        getSrc: claudeFrameSrc,
+        images,
+        concurrency: 6,
+        startIndex: 1,
+        onFrameLoaded: (i) => {
+          if (Math.abs(i - Math.round(smoothFrame)) <= 2) {
+            currentDrawn = -1;
+            drawFrame(smoothFrame);
+          }
+        },
+        onComplete: markClaudeReady,
+      });
     };
 
     // Always load frame 0 immediately; preload rest once CloudScrollHero finishes or section nears viewport
-    loadFrame(0);
+    loadFrame0();
     const win = window as unknown as { __akobirCloudsReady?: boolean };
     if (win.__akobirCloudsReady) startRest();
     window.addEventListener('akobir:clouds-ready', startRest, { once: true });
@@ -285,7 +296,9 @@ export function ClaudeScrollShowcase({
     return () => {
       alive = false;
       io.disconnect();
+      window.clearTimeout(readyFallbackTimer);
       window.removeEventListener('akobir:clouds-ready', startRest);
+      cancelPreload?.();
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
     };

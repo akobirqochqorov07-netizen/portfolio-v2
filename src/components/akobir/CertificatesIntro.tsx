@@ -23,9 +23,18 @@ export function CertificatesIntro({
   const videoRef = useRef<HTMLVideoElement>(null);
   const closingRef = useRef(false);
 
+  const markIntroVideoReady = () => {
+    const win = window as unknown as { __akobirIntroVideoReady?: boolean };
+    if (!win.__akobirIntroVideoReady) {
+      win.__akobirIntroVideoReady = true;
+      window.dispatchEvent(new CustomEvent('akobir:intro-video-ready'));
+    }
+  };
+
   const closeIntro = () => {
     if (closingRef.current) return;
     closingRef.current = true;
+    markIntroVideoReady();
     const overlay = overlayRef.current;
     if (!overlay) {
       document.body.style.overflow = '';
@@ -53,6 +62,7 @@ export function CertificatesIntro({
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) {
+      markIntroVideoReady();
       const t = window.setTimeout(() => {
         document.body.style.overflow = prevOverflow;
         setVisible(false);
@@ -74,8 +84,13 @@ export function CertificatesIntro({
       closeIntro();
     }, 4200);
 
+    const readyFallbackTimer = window.setTimeout(() => {
+      markIntroVideoReady();
+    }, 1200);
+
     return () => {
       window.clearTimeout(fallbackTimer);
+      window.clearTimeout(readyFallbackTimer);
       document.body.style.overflow = prevOverflow;
     };
   }, []);
@@ -96,9 +111,11 @@ export function CertificatesIntro({
         ref={videoRef}
         src={assetPath('/videos/cert-intro.mp4')}
         poster={assetPath('/images/certificates/cert-intro-poster.jpg')}
+        preload="auto"
         autoPlay
         muted
         playsInline
+        onCanPlayThrough={markIntroVideoReady}
         onEnded={() => closeIntro()}
         className="absolute inset-0 w-full h-full object-cover object-center"
       />

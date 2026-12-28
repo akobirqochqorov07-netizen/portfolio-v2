@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import type { AkobirLang } from '@/context/AkobirLangContext';
 import { assetPath } from '@/lib/assetPath';
+import { preloadFramesProgressively } from '@/lib/framePreloader';
 
 const TOTAL_FRAMES = 105;
 
@@ -80,7 +81,6 @@ export function CloudScrollHero({ lang }: { lang: AkobirLang }) {
     resize();
     window.addEventListener('resize', resize);
 
-    let loadedCount = 0;
     const markReady = () => {
       const win = window as unknown as { __akobirCloudsReady?: boolean };
       if (!win.__akobirCloudsReady) {
@@ -88,24 +88,47 @@ export function CloudScrollHero({ lang }: { lang: AkobirLang }) {
         window.dispatchEvent(new CustomEvent('akobir:clouds-ready'));
       }
     };
-    const fallbackReadyTimer = window.setTimeout(markReady, 2000);
+    const fallbackReadyTimer = window.setTimeout(markReady, 12000);
 
-    for (let i = 0; i < TOTAL_FRAMES; i++) {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = frameSrc(i);
-      img.onload = img.onerror = () => {
-        loadedCount += 1;
-        if (i === 0 || Math.abs(i - Math.round(smoothFrame)) <= 1) {
-          currentDrawn = -1;
-          drawFrame(smoothFrame);
-        }
-        if (loadedCount >= TOTAL_FRAMES) {
-          markReady();
-        }
-      };
-      images.push(img);
+    // Load frame 0 immediately so the first screen is always ready
+    const frame0 = new Image();
+    frame0.decoding = 'async';
+    frame0.src = frameSrc(0);
+    frame0.onload = frame0.onerror = () => {
+      currentDrawn = -1;
+      drawFrame(smoothFrame);
+    };
+    images[0] = frame0;
+
+    let cancelPreload: (() => void) | null = null;
+    let restStarted = false;
+    const startRest = () => {
+      if (restStarted || !alive) return;
+      restStarted = true;
+      cancelPreload = preloadFramesProgressively({
+        totalFrames: TOTAL_FRAMES,
+        getSrc: frameSrc,
+        images,
+        concurrency: 6,
+        startIndex: 1,
+        onFrameLoaded: (i) => {
+          if (Math.abs(i - Math.round(smoothFrame)) <= 2) {
+            currentDrawn = -1;
+            drawFrame(smoothFrame);
+          }
+        },
+        onComplete: markReady,
+      });
+    };
+
+    // Wait for intro video to buffer/play so we don't starve it on slow connections
+    const win = window as unknown as { __akobirIntroVideoReady?: boolean };
+    if (win.__akobirIntroVideoReady) {
+      startRest();
+    } else {
+      window.addEventListener('akobir:intro-video-ready', startRest, { once: true });
     }
+    const introFallbackTimer = window.setTimeout(startRest, 1500);
 
     const tick = () => {
       if (!alive) return;
@@ -146,6 +169,9 @@ export function CloudScrollHero({ lang }: { lang: AkobirLang }) {
     return () => {
       alive = false;
       window.clearTimeout(fallbackReadyTimer);
+      window.clearTimeout(introFallbackTimer);
+      window.removeEventListener('akobir:intro-video-ready', startRest);
+      cancelPreload?.();
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
     };
