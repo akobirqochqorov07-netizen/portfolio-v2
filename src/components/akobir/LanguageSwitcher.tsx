@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useAkobirLang, type AkobirLang } from '@/context/AkobirLangContext';
+import { LiquidMetalFrame } from '@/components/ui/liquid-metal-button';
 
 const LANGS: AkobirLang[] = ['uz', 'ru', 'en'];
 
@@ -10,13 +11,12 @@ export function LanguageSwitcher({ onLightSurface }: { onLightSurface: boolean }
   const { lang, switchLanguage } = useAkobirLang();
 
   return (
-    <div
-      className={`pointer-events-auto inline-flex items-center gap-0.5 rounded-full h-10 px-1 transition-all shrink-0 ${
-        onLightSurface ? 'liquid-glass-light' : 'liquid-glass-dark'
-      }`}
-      role="group"
-      aria-label="Language switcher"
-    >
+    <LiquidMetalFrame onLightSurface={onLightSurface} className="pointer-events-auto shrink-0">
+      <div
+        className="inline-flex items-center gap-0.5 rounded-full h-9 px-1 transition-all shrink-0"
+        role="group"
+        aria-label="Language switcher"
+      >
       {LANGS.map((code) => {
         const isActive = lang === code;
         return (
@@ -48,6 +48,7 @@ export function LanguageSwitcher({ onLightSurface }: { onLightSurface: boolean }
           </button>
         );
       })}
-    </div>
+      </div>
+    </LiquidMetalFrame>
   );
 }

@@ -1,11 +1,12 @@
 'use client';
 
 import React from 'react';
-import { ContactButton } from '@/components/jack/Buttons';
 import { OWNER } from '@/data/akobirPortfolio';
 import { useAkobirLang } from '@/context/AkobirLangContext';
 import { TrilliantMap3D } from './TrilliantMap3D';
+import GlyphMoundVoiceInput from '@/components/ui/glyph-mound-voice-input';
 import { assetPath } from '@/lib/assetPath';
+import { LiquidMetalButton } from '@/components/ui/liquid-metal-button';
 
 const SOCIALS = [
   { label: 'GitHub', href: OWNER.github, icon: assetPath('/images/socials/github.png') },
@@ -15,7 +16,21 @@ const SOCIALS = [
 ];
 
 export function UniversalFooter({ onOpenContact }: { onOpenContact: () => void }) {
-  const { t } = useAkobirLang();
+  const { t, lang } = useAkobirLang();
+  const voicePhrase =
+    lang === 'uz'
+      ? 'Menga tezkor fintech interfeys, aniq BPMN mantiq va 60fps animatsiyali veb-ilova kerak.'
+      : lang === 'ru'
+        ? 'Нужен быстрый финтех-интерфейс, чёткая BPMN-логика и плавный сайт на 60fps.'
+        : 'Build me a fast fintech product with clean BPMN logic and 60fps motion.';
+  const voicePlaceholder =
+    lang === 'uz'
+      ? 'Mikrofonni bosing va g‘oyangizni ayting'
+      : lang === 'ru'
+        ? 'Нажмите и опишите идею'
+        : 'Tap the mic and pitch your idea';
+  const voiceListening =
+    lang === 'uz' ? 'Tinglanmoqda…' : lang === 'ru' ? 'Слушаю…' : 'Listening…';
   return (
     <footer
       id="contact"
@@ -46,7 +61,19 @@ export function UniversalFooter({ onOpenContact }: { onOpenContact: () => void }
         </button>
 
         <div className="mt-8">
-          <ContactButton onClick={onOpenContact} label={t.hero.contactMe} />
+          <LiquidMetalButton onClick={onOpenContact} label={t.hero.contactMe} width={176} />
+        </div>
+
+        {/* AI Voice Brief Widget */}
+        <div className="w-full max-w-[440px] mt-8">
+          <GlyphMoundVoiceInput
+            variant="glyph"
+            phrase={voicePhrase}
+            placeholder={voicePlaceholder}
+            listeningLabel={voiceListening}
+            height="auto"
+            className="!bg-transparent !px-0"
+          />
         </div>
 
         {/* Left: 3D Map · Right: Top-to-Bottom 3D Social Icons Dock */}

@@ -3,15 +3,117 @@
 import React, { useState } from 'react';
 import { ChevronDown, ArrowUpRight } from 'lucide-react';
 import { FadeIn } from '@/components/jack/FadeIn';
-import { useAkobirLang } from '@/context/AkobirLangContext';
+import { useAkobirLang, type AkobirLang } from '@/context/AkobirLangContext';
+import { ProcessStepper, type ProcessStep } from '@/components/ui/process-stepper-line-art';
+import { LiquidMetalButton } from '@/components/ui/liquid-metal-button';
+
+const VIBE_CODING_COPY: Record<
+  AkobirLang,
+  { heading: string; headingMuted: string; steps: ProcessStep[] }
+> = {
+  en: {
+    heading: '5 Vibe Coding steps',
+    headingMuted: 'from raw idea to live product',
+    steps: [
+      {
+        title: 'Brief & BPMN logic',
+        description:
+          'We align on the business goal, map user flows and edge cases, and lock a crystal-clear PRD before coding.',
+      },
+      {
+        title: 'UI & motion direction',
+        description:
+          'Before building, we set typography, color tokens, and the interaction language so every screen feels intentional.',
+      },
+      {
+        title: 'Vibe coding prototype',
+        description:
+          'Using AI-accelerated engineering in Next.js & TypeScript, your core flows become a working prototype within days.',
+      },
+      {
+        title: 'Production build',
+        description:
+          'The approved prototype evolves into clean, responsive production code with 60fps motion and handled edge states.',
+      },
+      {
+        title: 'Audit & launch',
+        description:
+          'We test every viewport, interaction, and speed metric, then deploy cleanly to production.',
+      },
+    ],
+  },
+  uz: {
+    heading: 'Vibe Coding · 5 qadam',
+    headingMuted: 'g‘oyadan jonli mahsulotgacha',
+    steps: [
+      {
+        title: 'Brief va BPMN mantiq',
+        description:
+          'Birinchi suhbatda biznes maqsadini kelishamiz, barcha oqimlar va chekka holatlarni aniq PRD ga tushiramiz.',
+      },
+      {
+        title: 'Dizayn va motion yo‘nalish',
+        description:
+          'Kod yozishdan oldin tipografika, rang tokenlari va animatsiya uslubini belgilab olamiz.',
+      },
+      {
+        title: 'Vibe coding prototip',
+        description:
+          'Next.js va TypeScript’da AI tezlashtirilgan muhandislik bilan asosiy ekranlar bir necha kunda jonli prototipga aylanadi.',
+      },
+      {
+        title: 'Production yig‘ish',
+        description:
+          'Tasdiqlangan prototip barcha qurilmalarga mos, 60fps animatsiyali va xatosiz to‘liq mahsulotga aylanadi.',
+      },
+      {
+        title: 'Tekshiruv va launch',
+        description:
+          'Har bir ekran, holat va tezlik ko‘rsatkichini tekshirib, loyihani jonli ishga tushiramiz.',
+      },
+    ],
+  },
+  ru: {
+    heading: '5 шагов Vibe Coding',
+    headingMuted: 'от идеи до живого запуска',
+    steps: [
+      {
+        title: 'Бриф и BPMN-логика',
+        description:
+          'На первом созвоне фиксируем бизнес-цель, пользовательские сценарии и граничные случаи в чётком PRD.',
+      },
+      {
+        title: 'UI и моушн-система',
+        description:
+          'До написания кода определяем типографику, токены цветов и характер анимаций.',
+      },
+      {
+        title: 'Vibe coding прототип',
+        description:
+          'С помощью AI-ускоренной разработки на Next.js и TypeScript ключевые потоки оживают за считанные дни.',
+      },
+      {
+        title: 'Продакшн-сборка',
+        description:
+          'Одобренный прототип превращается в чистый адаптивный продукт с плавностью 60fps и обработкой всех ошибок.',
+      },
+      {
+        title: 'Тесты и запуск',
+        description:
+          'Проверяем каждый экран, состояние и скорость загрузки, после чего выводим продукт в продакшн.',
+      },
+    ],
+  },
+};
 
 export function UniversalServices({
   onInquire,
 }: {
   onInquire: (serviceName: string) => void;
 }) {
-  const { t } = useAkobirLang();
+  const { t, lang } = useAkobirLang();
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const vibeProcess = VIBE_CODING_COPY[lang] ?? VIBE_CODING_COPY.en;
 
   return (
     <section
@@ -124,14 +226,12 @@ export function UniversalServices({
                         </span>
                       </div>
 
-                      <button
-                        type="button"
+                      <LiquidMetalButton
+                        label={t.services.inquire}
                         onClick={() => onInquire(service.name)}
-                        className="inline-flex items-center gap-2 rounded-full bg-[#C8FF00] text-[#07080A] px-6 py-3 text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform shrink-0 cursor-pointer self-start sm:self-auto"
-                      >
-                        <span data-lw="char">{t.services.inquire}</span>
-                        <ArrowUpRight className="w-4 h-4" />
-                      </button>
+                        icon={<ArrowUpRight className="w-4 h-4" />}
+                        className="shrink-0 self-start sm:self-auto"
+                      />
                     </div>
                   </div>
                 )}
@@ -139,6 +239,17 @@ export function UniversalServices({
             </FadeIn>
           );
         })}
+      </div>
+
+      {/* 5-Step Vibe Coding Process Stepper */}
+      <div className="mt-16 sm:mt-24 -mx-5 sm:-mx-8 md:-mx-10">
+        <ProcessStepper
+          heading={vibeProcess.heading}
+          headingMuted={vibeProcess.headingMuted}
+          steps={vibeProcess.steps}
+          stepLength={55}
+          drawSpeed={1}
+        />
       </div>
     </section>
   );

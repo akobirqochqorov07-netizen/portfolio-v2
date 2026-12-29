@@ -8,6 +8,7 @@ import { Menu, X, Disc3 } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { useAkobirLang } from '@/context/AkobirLangContext';
+import { LiquidMetalButton, LiquidMetalFrame } from '@/components/ui/liquid-metal-button';
 
 const SECTION_ITEMS = [
   { key: 'home' as const, hash: '#home' },
@@ -129,24 +130,33 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
           className="max-w-7xl mx-auto flex items-center justify-between gap-2"
         >
           {/* Left Wordmark */}
-          <Link
-            href={isSubpage ? homeHref : '#home'}
-            style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
-            className={`${glassClass} pointer-events-auto inline-flex items-center gap-2 rounded-full px-3 sm:px-4 h-10 text-[10px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all`}
+          <LiquidMetalFrame
+            onLightSurface={onLightHero}
+            className="pointer-events-auto shrink-0"
           >
-            <span className="lg:hidden">AKOBIR</span>
-            <span className="hidden lg:inline">AKOBIR QO&apos;CHQOROV</span>
-            <span
-              className="w-1.5 h-1.5 rounded-full shrink-0"
-              style={{ backgroundColor: 'var(--accent)' }}
-            />
-          </Link>
+            <Link
+              href={isSubpage ? homeHref : '#home'}
+              style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
+              className="inline-flex items-center gap-2 rounded-full px-3 sm:px-4 h-9 text-[10px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all"
+            >
+              <span className="lg:hidden">AKOBIR</span>
+              <span className="hidden lg:inline">AKOBIR QO&apos;CHQOROV</span>
+              <span
+                className="w-1.5 h-1.5 rounded-full shrink-0"
+                style={{ backgroundColor: 'var(--accent)' }}
+              />
+            </Link>
+          </LiquidMetalFrame>
 
           {/* Center Floating Pill Nav (Desktop) */}
-          <nav
-            data-lw-flip
-            className={`${glassClass} pointer-events-auto hidden md:flex items-center gap-0.5 rounded-full h-10 px-1.5 transition-all shrink-0`}
+          <LiquidMetalFrame
+            onLightSurface={onLightHero}
+            className="pointer-events-auto hidden md:inline-flex shrink-0"
           >
+            <nav
+              data-lw-flip
+              className="flex items-center gap-0.5 rounded-full h-9 px-1.5 transition-all shrink-0"
+            >
             {SECTION_ITEMS.map((item) => {
               const isActive = !isSubpage && activeNav === item.hash;
               const href = isSubpage ? `${homeHref}${item.hash}` : item.hash;
@@ -189,36 +199,40 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
                 </Link>
               );
             })}
-          </nav>
+            </nav>
+          </LiquidMetalFrame>
 
           {/* Right Controls: Language Switcher + Theme Toggle + Spinning Vinyl Music + Mobile Menu */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageSwitcher onLightSurface={onLightHero} />
             <ThemeToggle onLightSurface={onLightHero} />
 
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event('akobir:open-vibe-deck'))}
-              aria-label="Open Vibe Playlist"
-              title="Vibe Playlist"
-              style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
-              className={`${glassClass} pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-transform hover:scale-105`}
-            >
-              <Disc3
-                className={`w-4 h-4 ${vibePlaying ? 'animate-spin' : ''}`}
-                style={{ animationDuration: '4s' }}
+            <div className="pointer-events-auto shrink-0">
+              <LiquidMetalButton
+                viewMode="icon"
+                width={40}
+                height={40}
+                onClick={() => window.dispatchEvent(new Event('akobir:open-vibe-deck'))}
+                ariaLabel="Open Vibe Playlist"
+                icon={
+                  <Disc3
+                    className={`w-4 h-4 text-zinc-200 ${vibePlaying ? 'animate-spin' : ''}`}
+                    style={{ animationDuration: '4s' }}
+                  />
+                }
               />
-            </button>
+            </div>
 
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open menu"
-              style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
-              className={`${glassClass} pointer-events-auto md:hidden w-10 h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer ${textClass}`}
-            >
-              <Menu className="w-4 h-4" />
-            </button>
+            <div className="pointer-events-auto md:hidden shrink-0">
+              <LiquidMetalButton
+                viewMode="icon"
+                width={40}
+                height={40}
+                onClick={() => setDrawerOpen(true)}
+                ariaLabel="Open menu"
+                icon={<Menu className="w-4 h-4 text-zinc-200" />}
+              />
+            </div>
           </div>
         </motion.div>
       </header>
@@ -269,16 +283,16 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
                 ))}
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setDrawerOpen(false);
-                onOpenContact();
-              }}
-              className="w-full py-3 rounded-full bg-white text-black text-xs font-bold uppercase tracking-widest"
-            >
-              {t.hero.contactMe}
-            </button>
+            <div className="flex justify-center">
+              <LiquidMetalButton
+                label={t.hero.contactMe}
+                width={220}
+                onClick={() => {
+                  setDrawerOpen(false);
+                  onOpenContact();
+                }}
+              />
+            </div>
           </div>
         </div>
       )}

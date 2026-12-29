@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { ArrowUpRight, Navigation } from 'lucide-react';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { OWNER } from '@/data/akobirPortfolio';
 import { useAkobirLang } from '@/context/AkobirLangContext';
 import { assetPath } from '@/lib/assetPath';
+import { EvDriveWidgets } from '@/components/ui/ev-drive-widgets';
 
 const TRILLIANT_COORDS: [number, number] = [69.2822022, 41.3154525];
 
@@ -131,53 +131,18 @@ export function TrilliantMap3D() {
       }}
     >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
-        {/* Left: Real Trilliant Business Centre Photo Card */}
-        <a
-          href={OWNER.mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group md:col-span-4 relative rounded-[22px] overflow-hidden min-h-[250px] sm:min-h-[300px] flex flex-col justify-between p-5 border transition-all duration-300 hover:border-[#C8FF00]/60"
-          style={{
-            backgroundColor: '#0B0D12',
-            borderColor: 'rgba(255,255,255,0.1)',
-          }}
-        >
-          <img
-            src={assetPath('/images/trilliant-building.jpg')}
-            alt={copy.title}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        {/* Left: Interactive EV Drive & Route Telemetry Widget */}
+        <div className="md:col-span-4 flex">
+          <EvDriveWidgets
+            layout="compact"
+            defaultLevel={18}
+            rangeAtFull={420}
+            unit="km"
+            charger={{ name: 'Amir Temur Supercharger', distance: 1.2, power: '150 kW' }}
+            destination="Trilliant Hub"
+            speedLimit={60}
           />
-
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(0,0,0,0.14) 0%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.9) 100%)',
-            }}
-          />
-
-          <div className="relative z-10 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-[9px] uppercase tracking-[0.22em] px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-white font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF00] animate-pulse" />
-              {copy.badge}
-            </span>
-            <span className="w-8 h-8 rounded-full bg-black/45 backdrop-blur-md border border-white/15 flex items-center justify-center text-white transition-all duration-300 group-hover:bg-[#C8FF00] group-hover:text-black group-hover:border-[#C8FF00]">
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </span>
-          </div>
-
-          <div className="relative z-10">
-            <p className="text-[10px] font-mono text-white/65 mb-1">41.3155° N, 69.2822° E</p>
-            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white leading-snug">
-              {copy.title}
-            </h3>
-            <p className="text-[11px] text-white/70 mt-0.5">{copy.street}</p>
-            <span className="mt-3 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] font-semibold text-[#C8FF00]">
-              <Navigation className="w-3 h-3" />
-              {copy.cta}
-            </span>
-          </div>
-        </a>
+        </div>
 
         {/* Right: Interactive 3D WebGL MapLibre + OpenFreeMap (3D Buildings) */}
         <div

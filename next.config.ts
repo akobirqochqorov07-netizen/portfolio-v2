@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 
 const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? '';
 const basePath =
@@ -6,16 +7,17 @@ const basePath =
     ? `/${repoName}`
     : (process.env.NEXT_PUBLIC_BASE_PATH ?? '');
 
-const nextConfig: NextConfig = {
-  output: 'export',
-  basePath,
-  env: {
-    NEXT_PUBLIC_BASE_PATH: basePath,
-  },
-  trailingSlash: true,
-  images: {
-    unoptimized: true,
-  },
-};
-
-export default nextConfig;
+export default function nextConfig(phase: string): NextConfig {
+  return {
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
+    output: 'export',
+    basePath,
+    env: {
+      NEXT_PUBLIC_BASE_PATH: basePath,
+    },
+    trailingSlash: true,
+    images: {
+      unoptimized: true,
+    },
+  };
+}

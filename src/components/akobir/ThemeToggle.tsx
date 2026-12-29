@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { runInkThemeTransition, scheduleFieldPrecompute } from '@/lib/inkThemeTransition';
+import { LiquidMetalFrame } from '@/components/ui/liquid-metal-button';
 
 export function ThemeToggle({ onLightSurface }: { onLightSurface: boolean }) {
   const [isDark, setIsDark] = useState(true);
@@ -29,13 +30,12 @@ export function ThemeToggle({ onLightSurface }: { onLightSurface: boolean }) {
   };
 
   return (
-    <div
-      className={`pointer-events-auto inline-flex items-center gap-1 rounded-full h-10 px-1.5 transition-all shrink-0 ${
-        onLightSurface ? 'liquid-glass-light' : 'liquid-glass-dark'
-      }`}
-      role="group"
-      aria-label="Theme switcher"
-    >
+    <LiquidMetalFrame onLightSurface={onLightSurface} className="pointer-events-auto shrink-0">
+      <div
+        className="inline-flex items-center gap-1 rounded-full h-9 px-1.5 transition-all shrink-0"
+        role="group"
+        aria-label="Theme switcher"
+      >
       <button
         type="button"
         data-theme-btn="light"
@@ -69,6 +69,7 @@ export function ThemeToggle({ onLightSurface }: { onLightSurface: boolean }) {
       >
         <Moon className="w-3.5 h-3.5" />
       </button>
-    </div>
+      </div>
+    </LiquidMetalFrame>
   );
 }

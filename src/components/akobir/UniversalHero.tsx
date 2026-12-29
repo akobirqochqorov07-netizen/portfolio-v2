@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { OWNER } from '@/data/akobirPortfolio';
 import { useAkobirLang } from '@/context/AkobirLangContext';
+import { LiquidMetalButton } from '@/components/ui/liquid-metal-button';
 
 const ALCHE_EASE = [0.53, 0.25, 0.3, 0.99] as const;
 
@@ -175,20 +176,11 @@ export function UniversalHero({ onOpenContact }: { onOpenContact: () => void }) 
               {t.hero.tagline}
             </p>
 
-            <button
-              type="button"
-              data-lw-flip
+            <LiquidMetalButton
+              label={t.hero.contactMe}
               onClick={onOpenContact}
-              className="inline-flex items-center gap-3 rounded-full px-6 py-3 sm:px-8 sm:py-3.5 text-xs font-bold uppercase tracking-[0.2em] shadow-lg hover:scale-105 active:scale-95 transition-transform cursor-pointer"
-              style={{
-                backgroundColor: 'var(--accent)',
-                color: 'var(--accent-ink)',
-                boxShadow: '0 10px 28px var(--accent-glow)',
-              }}
-            >
-              <span data-lw="char">{t.hero.contactMe}</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" />
-            </button>
+              icon={<ArrowUpRight className="w-4 h-4 shrink-0" />}
+            />
           </div>
         </motion.div>
       </div>

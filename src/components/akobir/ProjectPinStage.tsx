@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import type { AllProjectItem } from '@/data/akobirPortfolio';
+import { LiquidMetalButton } from '@/components/ui/liquid-metal-button';
 
 const VERT = `
 attribute vec2 aPos;
@@ -373,16 +374,13 @@ export function ProjectPinStage({ items, openLabel }: { items: AllProjectItem[];
               {cur.tag}
             </span>
           </p>
-          <a
+          <LiquidMetalButton
+            label={openLabel}
             href={cur.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-widest"
-            style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
-          >
-            {openLabel}
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
+            icon={<ArrowUpRight className="w-3.5 h-3.5" />}
+          />
         </div>
 
         <p

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { X, Send, Mail, MapPin, CheckCircle2 } from 'lucide-react';
 import { OWNER } from '@/data/akobirPortfolio';
 import { useAkobirLang } from '@/context/AkobirLangContext';
+import { LiquidMetalButton } from '@/components/ui/liquid-metal-button';
 
 interface ContactModalProps {
   open: boolean;
@@ -106,19 +107,14 @@ export function ContactModal({ open, onClose, defaultService = 'Frontend Enginee
               className="w-full rounded-2xl bg-white/5 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/50 resize-none"
             />
 
-            <button
-              type="submit"
-              className="w-full rounded-full py-3.5 font-semibold uppercase tracking-widest text-xs sm:text-sm text-white cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98]"
-              style={{
-                background:
-                  'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',
-                boxShadow: '0px 4px 4px rgba(181, 1, 167, 0.25), 4px 4px 12px #7721B1 inset',
-                outline: '2px solid #FFFFFF',
-                outlineOffset: '-3px',
-              }}
-            >
-              {t.modal.send}
-            </button>
+            <div className="flex justify-center pt-1">
+              <LiquidMetalButton
+                type="submit"
+                label={t.modal.send}
+                icon={<Send className="w-3.5 h-3.5" />}
+                width={220}
+              />
+            </div>
           </form>
         )}
 

@@ -35,8 +35,8 @@ export function UniversalPortfolioClient({ initialLang = 'en' }: { initialLang?:
         <ScrollExpandAbout onOpenContact={() => handleOpenContact()} />
         <UniversalAbout onOpenContact={() => handleOpenContact()} />
         <ExperienceSection />
-        <ProjectsMarquee />
         <UniversalServices onInquire={(serviceName) => handleOpenContact(serviceName)} />
+        <ProjectsMarquee />
         <UniversalProjects />
       </main>
       <UniversalFooter onOpenContact={() => handleOpenContact()} />

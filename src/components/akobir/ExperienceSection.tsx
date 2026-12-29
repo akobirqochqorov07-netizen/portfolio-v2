@@ -4,11 +4,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import { EXPERIENCES } from '@/data/akobirPortfolio';
-import { TileMatrixBackdrop } from './TileMatrixBackdrop';
 import { ResumeModal } from './ResumeModal';
 import { buildCardIsoPath, getCardField } from '@/lib/cardInkMorph';
 import { useAkobirLang } from '@/context/AkobirLangContext';
 import { assetPath } from '@/lib/assetPath';
+import { LiquidMetalButton } from '@/components/ui/liquid-metal-button';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -568,7 +568,6 @@ export function ExperienceSection() {
       }}
     >
       <div className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-end px-5 sm:px-8 md:px-10 pt-20 lg:pt-24 pb-0 relative">
-        <TileMatrixBackdrop />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col justify-end h-full">
           {/* Section Header */}
@@ -608,51 +607,34 @@ export function ExperienceSection() {
           </div>
 
           <div className="flex items-center gap-3 self-start sm:self-end">
-            <button
-              type="button"
+            <LiquidMetalButton
+              label={lang === 'uz' ? 'REZYUME' : lang === 'ru' ? 'РЕЗЮМЕ' : 'RESUME'}
               onClick={() => setResumeOpen(true)}
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-full text-xs font-extrabold uppercase tracking-wider cursor-pointer transition-transform hover:scale-105"
-              style={{
-                backgroundColor: 'var(--accent)',
-                color: 'var(--accent-ink)',
-                boxShadow: '0 0 20px -4px var(--accent-glow)',
-              }}
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>{lang === 'uz' ? 'REZYUME' : lang === 'ru' ? 'РЕЗЮМЕ' : 'RESUME'}</span>
-            </button>
+              icon={<FileText className="w-3.5 h-3.5" />}
+              height={42}
+            />
             <span
               className="text-xs font-mono tracking-widest mr-1"
               style={{ color: 'var(--text-muted)' }}
             >
               {String(active + 1).padStart(2, '0')} / {String(STEPS.length).padStart(2, '0')}
             </span>
-            <button
-              type="button"
+            <LiquidMetalButton
+              viewMode="icon"
+              width={40}
+              height={40}
               onClick={prev}
-              aria-label="Previous experience"
-              className="w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                backgroundColor: 'var(--bg-card)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
+              ariaLabel="Previous experience"
+              icon={<ChevronLeft className="w-4 h-4 text-zinc-200" />}
+            />
+            <LiquidMetalButton
+              viewMode="icon"
+              width={40}
+              height={40}
               onClick={next}
-              aria-label="Next experience"
-              className="w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                backgroundColor: 'var(--bg-card)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
+              ariaLabel="Next experience"
+              icon={<ChevronRight className="w-4 h-4 text-zinc-200" />}
+            />
           </div>
         </div>
 
