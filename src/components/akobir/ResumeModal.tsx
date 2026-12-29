@@ -220,7 +220,7 @@ export function ResumeModal({
             </div>
           </div>
           <img
-            src={assetPath('/images/akobir-portrait.png')}
+            src={assetPath('/images/akobir-portrait.webp')}
             alt={OWNER.name}
             className="w-20 h-20 rounded-2xl object-cover border shrink-0"
             style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-card)' }}

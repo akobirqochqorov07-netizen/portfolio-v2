@@ -1,9 +1,44 @@
 "use client";
 
-import { liquidMetalFragmentShader, ShaderMount } from "@paper-design/shaders";
 import { Sparkles } from "lucide-react";
 import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
+
+function canRunMetalShader(): boolean {
+  if (typeof window === "undefined") return false;
+  if (window.innerWidth < 768) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  return true;
+}
+
+function ensureShaderCanvasStyle() {
+  const styleId = "shader-canvas-style-exploded";
+  if (typeof document === "undefined" || document.getElementById(styleId)) return;
+  const style = document.createElement("style");
+  style.id = styleId;
+  style.textContent = `
+    .shader-container-exploded canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      border-radius: 100px !important;
+    }
+    @keyframes ripple-animation {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(4);
+        opacity: 0;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+}
 
 export interface LiquidMetalButtonProps {
   label?: string;
@@ -70,33 +105,7 @@ export function LiquidMetalButton({
   }, [viewMode, width, height, label, icon]);
 
   useEffect(() => {
-    const styleId = "shader-canvas-style-exploded";
-    if (!document.getElementById(styleId)) {
-      const style = document.createElement("style");
-      style.id = styleId;
-      style.textContent = `
-        .shader-container-exploded canvas {
-          width: 100% !important;
-          height: 100% !important;
-          display: block !important;
-          position: absolute !important;
-          top: 0 !important;
-          left: 0 !important;
-          border-radius: 100px !important;
-        }
-        @keyframes ripple-animation {
-          0% {
-            transform: translate(-50%, -50%) scale(0);
-            opacity: 0.6;
-          }
-          100% {
-            transform: translate(-50%, -50%) scale(4);
-            opacity: 0;
-          }
-        }
-      `;
-      document.head.appendChild(style);
-    }
+    ensureShaderCanvasStyle();
   }, []);
 
   useEffect(() => {
@@ -111,7 +120,7 @@ export function LiquidMetalButton({
   }, []);
 
   useEffect(() => {
-    if (!inView) {
+    if (!inView || !canRunMetalShader()) {
       if (shaderMount.current?.destroy) {
         shaderMount.current.destroy();
         shaderMount.current = null;
@@ -120,8 +129,9 @@ export function LiquidMetalButton({
     }
 
     let cancelled = false;
-    const loadShader = () => {
+    const loadShader = async () => {
       try {
+        const { liquidMetalFragmentShader, ShaderMount } = await import("@paper-design/shaders");
         if (!cancelled && shaderRef.current) {
           if (shaderMount.current?.destroy) {
             shaderMount.current.destroy();
@@ -463,7 +473,11 @@ export function LiquidMetalFrame({
   }, []);
 
   useEffect(() => {
-    if (!inView) {
+    ensureShaderCanvasStyle();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || !canRunMetalShader()) {
       if (shaderMount.current?.destroy) {
         shaderMount.current.destroy();
         shaderMount.current = null;
@@ -472,37 +486,52 @@ export function LiquidMetalFrame({
     }
 
     let cancelled = false;
-    try {
-      if (!cancelled && shaderRef.current) {
-        if (shaderMount.current?.destroy) {
-          shaderMount.current.destroy();
+    let ro: ResizeObserver | null = null;
+    (async () => {
+      try {
+        const { liquidMetalFragmentShader, ShaderMount } = await import("@paper-design/shaders");
+        if (!cancelled && shaderRef.current) {
+          if (shaderMount.current?.destroy) {
+            shaderMount.current.destroy();
+          }
+          shaderMount.current = new ShaderMount(
+            shaderRef.current,
+            liquidMetalFragmentShader,
+            {
+              u_repetition: 4,
+              u_softness: 0.5,
+              u_shiftRed: 0.3,
+              u_shiftBlue: 0.3,
+              u_distortion: 0,
+              u_contour: 0,
+              u_angle: 45,
+              u_scale: 8,
+              u_shape: 0,
+              u_offsetX: 0.1,
+              u_offsetY: -0.1,
+            },
+            undefined,
+            0.6,
+          );
+          if (typeof ResizeObserver !== "undefined" && shaderRef.current) {
+            ro = new ResizeObserver(() => {
+              const canvas = shaderRef.current?.querySelector("canvas");
+              if (canvas && shaderRef.current) {
+                canvas.style.width = "100%";
+                canvas.style.height = "100%";
+              }
+            });
+            ro.observe(shaderRef.current);
+          }
         }
-        shaderMount.current = new ShaderMount(
-          shaderRef.current,
-          liquidMetalFragmentShader,
-          {
-            u_repetition: 4,
-            u_softness: 0.5,
-            u_shiftRed: 0.3,
-            u_shiftBlue: 0.3,
-            u_distortion: 0,
-            u_contour: 0,
-            u_angle: 45,
-            u_scale: 8,
-            u_shape: 1,
-            u_offsetX: 0.1,
-            u_offsetY: -0.1,
-          },
-          undefined,
-          0.6,
-        );
+      } catch {
+        // Fallback metallic CSS ring remains visible if WebGL is unavailable
       }
-    } catch {
-      // Fallback metallic CSS ring remains visible if WebGL is unavailable
-    }
+    })();
 
     return () => {
       cancelled = true;
+      ro?.disconnect();
       if (shaderMount.current?.destroy) {
         shaderMount.current.destroy();
         shaderMount.current = null;

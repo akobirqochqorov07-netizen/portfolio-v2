@@ -16,7 +16,7 @@ export function CommunityIntroOverlay({
   onDone,
 }: CommunityIntroOverlayProps) {
   const reduce = useReducedMotion();
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const finishedRef = useRef(false);
 
@@ -28,10 +28,11 @@ export function CommunityIntroOverlay({
   };
 
   useEffect(() => {
-    if (reduce) {
+    if (reduce || window.innerWidth < 768) {
       finish();
       return;
     }
+    setVisible(true);
     const timer = window.setTimeout(finish, 5200);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -75,7 +76,7 @@ export function CommunityIntroOverlay({
           <button
             type="button"
             onClick={finish}
-            className="fixed bottom-6 right-5 z-10 rounded-[2px] border-2 px-4 py-2 text-[12px] font-extrabold uppercase tracking-[0.18em] shadow-[0_8px_18px_rgba(0,0,0,.45)] outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-[#F2C230]"
+            className="fixed bottom-6 right-5 z-10 inline-flex min-h-[44px] items-center rounded-[2px] border-2 px-4 py-2 text-[12px] font-extrabold uppercase tracking-[0.18em] shadow-[0_8px_18px_rgba(0,0,0,.45)] outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-[#F2C230]"
             style={{
               fontFamily: 'var(--font-display), system-ui, sans-serif',
               background: '#EDE6D6',

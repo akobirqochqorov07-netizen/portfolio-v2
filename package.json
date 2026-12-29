@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "@paper-design/shaders": "^0.0.84",
-    "@splinetool/runtime": "^2.0.259",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
     "gsap": "^3.12.7",

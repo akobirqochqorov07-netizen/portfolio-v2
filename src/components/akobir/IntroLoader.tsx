@@ -22,12 +22,18 @@ export function IntroLoader() {
   // Step 1: Lock scroll, measure [data-hero-circle], and set exact coords before building GSAP timeline
   useEffect(() => {
     const win = window as unknown as { __akobirIntroRevealed?: boolean };
-    let skipIntro = Boolean(win.__akobirIntroRevealed);
+    const isMobile = window.innerWidth < 768;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let skipIntro = Boolean(win.__akobirIntroRevealed) || isMobile || reduceMotion;
     try {
-      if (window.sessionStorage.getItem('akobir:skip-home-intro') === '1') {
+      if (
+        window.sessionStorage.getItem('akobir:intro-seen') === '1' ||
+        window.sessionStorage.getItem('akobir:skip-home-intro') === '1'
+      ) {
         skipIntro = true;
-        window.sessionStorage.removeItem('akobir:skip-home-intro');
       }
+      window.sessionStorage.setItem('akobir:intro-seen', '1');
+      window.sessionStorage.removeItem('akobir:skip-home-intro');
     } catch {
       // ignore storage errors
     }
@@ -43,24 +49,6 @@ export function IntroLoader() {
     window.scrollTo(0, 0);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
-      window.dispatchEvent(new CustomEvent('akobir:intro-reveal'));
-      const tween = gsap.to(overlayRef.current, {
-        opacity: 0,
-        duration: 0.3,
-        ease: 'power2.out',
-        onComplete: () => {
-          document.body.style.overflow = prevOverflow;
-          setVisible(false);
-        },
-      });
-      return () => {
-        tween.kill();
-        document.body.style.overflow = prevOverflow;
-      };
-    }
 
     const measure = () => {
       const stageEl = svgRef.current;

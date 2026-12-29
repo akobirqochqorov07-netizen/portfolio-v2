@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { AkobirLangProvider, type AkobirLang } from '@/context/AkobirLangContext';
 import { UniversalHeader } from './UniversalHeader';
 import { UniversalHero } from './UniversalHero';
@@ -8,13 +9,15 @@ import { ScrollExpandAbout } from './ScrollExpandAbout';
 import { UniversalAbout } from './UniversalAbout';
 import { ExperienceSection } from './ExperienceSection';
 import { ProjectsMarquee } from './ProjectsMarquee';
-import { UniversalServices } from './UniversalServices';
-import { UniversalProjects } from './UniversalProjects';
-import { UniversalFooter } from './UniversalFooter';
-import { ContactModal } from './ContactModal';
 import { LiquidGlassFilter } from './LiquidGlassFilter';
 import { IntroLoader } from './IntroLoader';
-import { VibePlayer } from './VibePlayer';
+
+const UniversalServices = dynamic(() => import('./UniversalServices').then((m) => m.UniversalServices), { ssr: false });
+
+const UniversalProjects = dynamic(() => import('./UniversalProjects').then((m) => m.UniversalProjects), { ssr: false });
+const UniversalFooter = dynamic(() => import('./UniversalFooter').then((m) => m.UniversalFooter), { ssr: false });
+const ContactModal = dynamic(() => import('./ContactModal').then((m) => m.ContactModal), { ssr: false });
+const VibePlayer = dynamic(() => import('./VibePlayer').then((m) => m.VibePlayer), { ssr: false });
 
 export function UniversalPortfolioClient({ initialLang = 'en' }: { initialLang?: AkobirLang }) {
   const [contactOpen, setContactOpen] = useState(false);

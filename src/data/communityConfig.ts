@@ -140,7 +140,7 @@ export const DESK = {
     ogImage: '/images/community/webcraftix-hero.jpg',
   },
 
-  photo: '/images/akobir-portrait.png',
+  photo: '/images/akobir-portrait.webp',
   photoAlt: 'Akobir',
   igAvatar: '/images/community/ig-avatar.jpg',
   igScreenshot: '/images/community/ig-profile-shot.jpg',

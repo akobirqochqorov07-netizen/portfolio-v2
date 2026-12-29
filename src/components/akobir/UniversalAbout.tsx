@@ -27,6 +27,8 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         <img
           src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png"
           alt="3D Moon Icon"
+          loading="lazy"
+          decoding="async"
           className="w-[100px] sm:w-[150px] md:w-[200px] h-auto object-contain opacity-90"
         />
       </FadeIn>
@@ -41,6 +43,8 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         <img
           src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
           alt="3D Smiley Object"
+          loading="lazy"
+          decoding="async"
           className="w-[90px] sm:w-[130px] md:w-[170px] h-auto object-contain opacity-90"
         />
       </FadeIn>
@@ -55,6 +59,8 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         <img
           src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png"
           alt="3D Lego Icon"
+          loading="lazy"
+          decoding="async"
           className="w-[100px] sm:w-[150px] md:w-[200px] h-auto object-contain opacity-90"
         />
       </FadeIn>
@@ -69,6 +75,8 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         <img
           src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
           alt="3D Cursor Group"
+          loading="lazy"
+          decoding="async"
           className="w-[110px] sm:w-[160px] md:w-[210px] h-auto object-contain opacity-90"
         />
       </FadeIn>

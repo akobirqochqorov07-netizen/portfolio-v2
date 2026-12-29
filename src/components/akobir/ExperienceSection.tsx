@@ -654,7 +654,7 @@ export function ExperienceSection() {
               />
 
               <img
-                src={assetPath('/images/akobir-pointing.png')}
+                src={assetPath('/images/akobir-pointing.webp')}
                 alt="Akobir pointing to work experience"
                 className="relative z-10 w-full h-auto max-h-[460px] sm:max-h-[540px] lg:max-h-[720px] object-contain object-bottom select-none pointer-events-none drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
               />

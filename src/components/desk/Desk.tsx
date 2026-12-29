@@ -921,7 +921,7 @@ function InfiniteFilmCell({
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             onError={() => setFailed(true)}
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
@@ -1645,6 +1645,11 @@ export default function Desk() {
     const initial = readInitialLang();
     setLang(initial);
     document.documentElement.lang = initial;
+    try {
+      window.sessionStorage.setItem('akobir:intro-seen', '1');
+    } catch {
+      /* ignore */
+    }
   }, []);
 
   const switchLang = (next: DeskLang, e: React.MouseEvent<HTMLButtonElement>) => {
@@ -1829,7 +1834,7 @@ export default function Desk() {
           <div className="flex items-center justify-between gap-3 pb-1 md:pb-2">
             <a
               href="../"
-              className="text-[20px] leading-none outline-none focus-visible:ring-2 focus-visible:ring-[#F2C230]"
+              className="inline-flex min-h-[44px] items-center text-[20px] leading-none outline-none focus-visible:ring-2 focus-visible:ring-[#F2C230]"
               style={{ ...hand, color: 'rgba(237,230,214,.84)' }}
             >
               {copy.nav.back}
@@ -1851,7 +1856,7 @@ export default function Desk() {
                       type="button"
                       onClick={(e) => switchLang(code, e)}
                       aria-pressed={active}
-                      className="rounded-[2px] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider transition-colors"
+                      className="min-h-[38px] min-w-[38px] rounded-[2px] px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition-colors"
                       style={{
                         ...display,
                         background: active ? STICKY : 'transparent',
@@ -1867,7 +1872,7 @@ export default function Desk() {
               <button
                 type="button"
                 onClick={resetDesk}
-                className="text-[18px] leading-none outline-none focus-visible:ring-2 focus-visible:ring-[#F2C230]"
+                className="inline-flex min-h-[40px] items-center text-[18px] leading-none outline-none focus-visible:ring-2 focus-visible:ring-[#F2C230]"
                 style={{ ...hand, color: STICKY }}
               >
                 {copy.nav.reset}
@@ -1884,7 +1889,7 @@ export default function Desk() {
                   key={s.id}
                   href={`#${s.id}`}
                   onClick={() => setActiveSpread(s.id)}
-                  className="shrink-0 whitespace-nowrap rounded-t-[8px] border border-b-0 px-3.5 py-1.5 text-[19px] font-bold leading-none outline-none transition-transform focus-visible:ring-2 focus-visible:ring-[#F2C230]"
+                  className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-t-[8px] border border-b-0 px-3.5 py-1.5 text-[19px] font-bold leading-none outline-none transition-transform focus-visible:ring-2 focus-visible:ring-[#F2C230]"
                   style={{
                     ...hand,
                     background: active ? STICKY : idx % 2 === 0 ? '#DDD4BF' : '#E7DEC9',

@@ -47,7 +47,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
   const subHref = (slug: string) => (basePath === '/' ? `/${slug}` : `${basePath}/${slug}`);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [onLightHero, setOnLightHero] = useState(true);
+  const onLightHero = false;
   const [activeNav, setActiveNav] = useState('#home');
   const [revealed, setRevealed] = useState(isSubpage);
   const [vibePlaying, setVibePlaying] = useState(false);
@@ -69,18 +69,11 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
     const fallback = window.setTimeout(() => setRevealed(true), 9000);
 
     let rafId = 0;
-    let lastDark = !onLightHero;
     let lastNav = isCommunity ? 'community' : isCertificates ? 'certificates' : '#home';
     setActiveNav(lastNav);
 
     const checkSurface = () => {
       rafId = 0;
-      const bodyIsDark = document.body.classList.contains('dark');
-      if (bodyIsDark !== lastDark) {
-        lastDark = bodyIsDark;
-        setOnLightHero(!bodyIsDark);
-      }
-
       if (isSubpage) return;
 
       const ids = ['#projects', '#services', '#experience', '#about', '#home'];
@@ -137,7 +130,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
             <Link
               href={isSubpage ? homeHref : '#home'}
               style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
-              className="inline-flex items-center gap-2 rounded-full px-3 sm:px-4 h-9 text-[10px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all"
+              className="inline-flex items-center gap-2 rounded-full px-3.5 sm:px-4 h-11 md:h-9 text-[11px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all"
             >
               <span className="lg:hidden">AKOBIR</span>
               <span className="hidden lg:inline">AKOBIR QO&apos;CHQOROV</span>
@@ -210,8 +203,8 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
             <div className="pointer-events-auto shrink-0">
               <LiquidMetalButton
                 viewMode="icon"
-                width={40}
-                height={40}
+                width={44}
+                height={44}
                 onClick={() => window.dispatchEvent(new Event('akobir:open-vibe-deck'))}
                 ariaLabel="Open Vibe Playlist"
                 icon={
@@ -226,8 +219,8 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
             <div className="pointer-events-auto md:hidden shrink-0">
               <LiquidMetalButton
                 viewMode="icon"
-                width={40}
-                height={40}
+                width={44}
+                height={44}
                 onClick={() => setDrawerOpen(true)}
                 ariaLabel="Open menu"
                 icon={<Menu className="w-4 h-4 text-zinc-200" />}
@@ -254,7 +247,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close menu"
-                  className="p-2 rounded-full border border-white/15 text-[#D7E2EA]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center p-2 rounded-full border border-white/15 text-[#D7E2EA]"
                 >
                   <X className="w-4 h-4" />
                 </button>

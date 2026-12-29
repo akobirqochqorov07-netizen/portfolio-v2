@@ -56,23 +56,19 @@ export function CertificatesIntro({
   };
 
   useEffect(() => {
+    const isMobile = window.innerWidth < 768;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isMobile || reduceMotion) {
+      markIntroVideoReady();
+      document.body.style.overflow = '';
+      setVisible(false);
+      onComplete?.();
+      return;
+    }
+
     window.scrollTo(0, 0);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
-      markIntroVideoReady();
-      const t = window.setTimeout(() => {
-        document.body.style.overflow = prevOverflow;
-        setVisible(false);
-        onComplete?.();
-      }, 250);
-      return () => {
-        window.clearTimeout(t);
-        document.body.style.overflow = prevOverflow;
-      };
-    }
 
     if (videoRef.current) {
       videoRef.current.play().catch(() => {
@@ -124,7 +120,7 @@ export function CertificatesIntro({
       <button
         type="button"
         onClick={closeIntro}
-        className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-20 px-4 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider text-white/75 hover:text-white border border-white/20 hover:border-white/50 bg-black/45 backdrop-blur-md transition-colors cursor-pointer"
+        className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-20 inline-flex min-h-[44px] items-center px-4 py-2 rounded-full text-[11px] font-mono uppercase tracking-wider text-white/75 hover:text-white border border-white/20 hover:border-white/50 bg-black/45 backdrop-blur-md transition-colors cursor-pointer"
       >
         {SKIP_LABELS[lang] ?? SKIP_LABELS.en} →
       </button>

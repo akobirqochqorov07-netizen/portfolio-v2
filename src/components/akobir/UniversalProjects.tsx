@@ -189,7 +189,7 @@ export function UniversalProjects() {
       {/* Minimal Orbit Showcase: person + orbiting 3D cards + 2 connected side cards */}
       <div className="mt-10 sm:mt-14 -mx-4 sm:-mx-8 md:-mx-10 -mb-24">
         <OrbitHero
-          personImage={assetPath('/images/akobir-orbit.png')}
+          personImage={assetPath('/images/akobir-orbit.webp')}
           personAlt="Akobir Qo'chqorov"
           leftCard={orbitCards.left}
           rightCard={orbitCards.right}

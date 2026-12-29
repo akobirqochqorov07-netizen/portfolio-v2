@@ -39,7 +39,7 @@ export const OWNER = {
   linkedin: 'https://www.linkedin.com/in/akobir-qochqorov-51b178345/',
   instagram: 'https://www.instagram.com/akbr.kv?igsh=NXl4cm1kZ2lhOWRt&utm_source=qr',
   avatarUrl: 'https://avatars.githubusercontent.com/u/228648815?v=4',
-  portrait3DUrl: assetPath('/images/akobir-portrait.png'),
+  portrait3DUrl: assetPath('/images/akobir-portrait.webp'),
   aboutParagraph:
     "I'm Akobir Qo'chqorov, a 21-year-old Business Analyst & Vibe Coder at PDP University in Tashkent. I bridge deep business analysis with AI-accelerated vibe coding and modern frontend engineering to turn complex ideas into fast, high-impact digital products.",
 };
