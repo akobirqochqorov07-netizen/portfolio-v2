@@ -125,6 +125,7 @@ const CSS = `
 }
 .oh.still *,.oh.still *::before{animation:none!important}
 .oh.still .lines .pulse{display:none}
+.oh.paused *,.oh.paused *::before{animation-play-state:paused!important}
 `;
 
 const CHAT =
@@ -247,13 +248,27 @@ export function OrbitHero({
     return () => ro.disconnect();
   }, []);
 
+  // Pause 3D spin & floating animations when offscreen so scrolling elsewhere stays 60fps.
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        el.classList.toggle("paused", !entry.isIntersecting);
+      },
+      { rootMargin: "150px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // A ring of curved glass panels around the head.
   useLayoutEffect(() => {
     const rootEl = root.current!,
       spin = spinRef.current!;
     if (navigator.webdriver || /[?&]still/.test(location.search)) rootEl.classList.add("still");
     const R = 365,
-      MAXSTEP = 5.0;
+      MAXSTEP = 9.0;
     rootEl.style.setProperty("--oh-ring-dur", `${ringSeconds}s`);
     spin.innerHTML = "";
     spin.parentNode!.querySelector(".path")?.remove();

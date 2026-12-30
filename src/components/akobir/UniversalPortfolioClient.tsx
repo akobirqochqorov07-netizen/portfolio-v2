@@ -8,14 +8,13 @@ import { UniversalHero } from './UniversalHero';
 import { ScrollExpandAbout } from './ScrollExpandAbout';
 import { UniversalAbout } from './UniversalAbout';
 import { ExperienceSection } from './ExperienceSection';
+import { UniversalServices } from './UniversalServices';
 import { ProjectsMarquee } from './ProjectsMarquee';
+import { UniversalProjects } from './UniversalProjects';
+import { UniversalFooter } from './UniversalFooter';
 import { LiquidGlassFilter } from './LiquidGlassFilter';
 import { IntroLoader } from './IntroLoader';
 
-const UniversalServices = dynamic(() => import('./UniversalServices').then((m) => m.UniversalServices), { ssr: false });
-
-const UniversalProjects = dynamic(() => import('./UniversalProjects').then((m) => m.UniversalProjects), { ssr: false });
-const UniversalFooter = dynamic(() => import('./UniversalFooter').then((m) => m.UniversalFooter), { ssr: false });
 const ContactModal = dynamic(() => import('./ContactModal').then((m) => m.ContactModal), { ssr: false });
 const VibePlayer = dynamic(() => import('./VibePlayer').then((m) => m.VibePlayer), { ssr: false });
 

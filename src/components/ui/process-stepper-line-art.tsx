@@ -368,18 +368,28 @@ export function ProcessStepper({
     };
 
     let raf = 0, live = false;
-    const loop = (t: number) => {
-      frame(t);
-      raf = live ? requestAnimationFrame(loop) : 0;
-    };
-    const io = new IntersectionObserver(([e]) => {
-      live = e.isIntersecting;
+    const wake = () => {
       if (live && !raf) {
         last = 0;
         raf = requestAnimationFrame(loop);
       }
+    };
+    const loop = (t: number) => {
+      frame(t);
+      const raw = clamp(progress() * n - 0.5, 0, n - 1);
+      const settled =
+        Math.abs(smooth - raw) < 0.0008 &&
+        Math.abs(lag - raw) < 0.0008 &&
+        t > oldUntil &&
+        ticks.every((k0) => Math.abs(k0.h - TICK.rest) < 0.1);
+      raf = live && !settled ? requestAnimationFrame(loop) : 0;
+    };
+    const io = new IntersectionObserver(([e]) => {
+      live = e.isIntersecting;
+      wake();
     });
     io.observe(R);
+    window.addEventListener("scroll", wake, { passive: true });
     const ro = new ResizeObserver(() => T.clientWidth !== k.W && measure());
     ro.observe(T);
     measure();
@@ -388,6 +398,7 @@ export function ProcessStepper({
       live = false;
       cancelAnimationFrame(raf);
       io.disconnect();
+      window.removeEventListener("scroll", wake);
       ro.disconnect();
     };
   }, [n, titles]);

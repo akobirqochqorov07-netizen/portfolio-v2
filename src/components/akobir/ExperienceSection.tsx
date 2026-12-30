@@ -447,13 +447,13 @@ export function ExperienceSection() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [prevActive, setPrevActive] = useState<number | null>(null);
   const [inspectorTab, setInspectorTab] = useState<InspectorTab>('impact');
-  const [inkEdgePath, setInkEdgePath] = useState('');
-  const [frameSize, setFrameSize] = useState({ w: 800, h: 500 });
 
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const cardFrameRef = useRef<HTMLDivElement>(null);
   const incomingRef = useRef<HTMLDivElement>(null);
+  const inkSvgRef = useRef<SVGSVGElement>(null);
+  const inkPathRef = useRef<SVGPathElement>(null);
   const rafRef = useRef(0);
   const activeRef = useRef(0);
   activeRef.current = active;
@@ -509,14 +509,17 @@ export function ExperienceSection() {
     const incoming = incomingRef.current;
     if (!frame || !incoming || reduce) {
       setPrevActive(null);
-      setInkEdgePath('');
+      if (inkSvgRef.current) inkSvgRef.current.style.display = 'none';
       return;
     }
 
     const rect = frame.getBoundingClientRect();
     const W = rect.width || 800;
     const H = rect.height || 500;
-    setFrameSize({ w: W, h: H });
+    if (inkSvgRef.current) {
+      inkSvgRef.current.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      inkSvgRef.current.style.display = 'block';
+    }
 
     // Erupt the organic ink-drop wave right from the left edge where Akobir's finger points
     const cx = 18;
@@ -533,13 +536,15 @@ export function ExperienceSection() {
       const R = -20 + p * (field.maxT + 42);
       const svgPath = buildCardIsoPath(field, R);
       incoming.style.clipPath = `path(evenodd, "${svgPath}")`;
-      setInkEdgePath(svgPath);
+      if (inkPathRef.current) {
+        inkPathRef.current.setAttribute('d', svgPath);
+      }
 
       if (raw < 1) {
         rafRef.current = requestAnimationFrame(tick);
       } else {
         incoming.style.clipPath = 'none';
-        setInkEdgePath('');
+        if (inkSvgRef.current) inkSvgRef.current.style.display = 'none';
         setPrevActive(null);
       }
     };
@@ -548,6 +553,7 @@ export function ExperienceSection() {
     return () => {
       cancelAnimationFrame(rafRef.current);
       if (incoming) incoming.style.clipPath = 'none';
+      if (inkSvgRef.current) inkSvgRef.current.style.display = 'none';
     };
   }, [active, prevActive, reduce]);
 
@@ -720,22 +726,23 @@ export function ExperienceSection() {
               </div>
 
               {/* Glowing Acid-Lime / Specular Meniscus Edge tracing the liquid contour */}
-              {inkEdgePath && (
-                <svg
-                  aria-hidden
-                  viewBox={`0 0 ${frameSize.w} ${frameSize.h}`}
-                  className="pointer-events-none absolute inset-0 w-full h-full z-30"
-                >
-                  <path
-                    d={inkEdgePath}
-                    fill="none"
-                    stroke="var(--accent)"
-                    strokeWidth="2"
-                    strokeOpacity="0.85"
-                    style={{ filter: 'drop-shadow(0 0 8px var(--accent-glow))' }}
-                  />
-                </svg>
-              )}
+              <svg
+                ref={inkSvgRef}
+                aria-hidden
+                viewBox="0 0 800 500"
+                className="pointer-events-none absolute inset-0 w-full h-full z-30"
+                style={{ display: 'none' }}
+              >
+                <path
+                  ref={inkPathRef}
+                  d=""
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="2"
+                  strokeOpacity="0.85"
+                  style={{ filter: 'drop-shadow(0 0 8px var(--accent-glow))' }}
+                />
+              </svg>
             </div>
           </div>
         </div>
