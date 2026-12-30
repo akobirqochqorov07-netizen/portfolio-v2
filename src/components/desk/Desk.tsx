@@ -205,10 +205,15 @@ function DeskObject({
   const moved = useRef(false);
 
   useEffect(() => {
-    const saved = readStore()[id];
-    if (saved) {
-      x.set(saved.x);
-      y.set(saved.y);
+    if (isMobile) {
+      x.set(0);
+      y.set(0);
+    } else {
+      const saved = readStore()[id];
+      if (saved) {
+        x.set(Math.max(-180, Math.min(180, saved.x)));
+        y.set(Math.max(-180, Math.min(180, saved.y)));
+      }
     }
     const onReset = () => {
       animate(x, 0, { type: 'spring', stiffness: 160, damping: 20 });
@@ -216,7 +221,7 @@ function DeskObject({
     };
     window.addEventListener('desk:reset', onReset);
     return () => window.removeEventListener('desk:reset', onReset);
-  }, [id, x, y]);
+  }, [id, isMobile, x, y]);
 
   const save = useCallback(() => {
     const store = readStore();
@@ -250,10 +255,8 @@ function DeskObject({
   return (
     <motion.div
       className={className}
-      initial={reduce || isMobile ? false : { y: -180, opacity: 0, rotate: rotate + 10 * spin }}
-      animate={isMobile ? { y: 0, opacity: 1, rotate: 0 } : undefined}
-      whileInView={isMobile ? undefined : { y: 0, opacity: 1, rotate }}
-      viewport={{ once: true, amount: 0.15 }}
+      initial={false}
+      animate={{ y: 0, opacity: 1, scale: 1, rotate: isMobile ? 0 : rotate }}
       transition={
         heavy
           ? { type: 'spring', stiffness: 280, damping: 25, mass: 1.2, delay }
@@ -1701,6 +1704,18 @@ export default function Desk() {
   };
 
   const copy = DESK.i18n[lang];
+
+  useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+    document.body.style.overflow = '';
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        window.dispatchEvent(new Event('resize'));
+      });
+    }
+  }, []);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-spread]'));
