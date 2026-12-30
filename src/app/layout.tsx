@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { Kanit } from 'next/font/google';
 import './globals.css';
+import { assetPath } from '@/lib/assetPath';
 
 const kanit = Kanit({
   subsets: ['latin'],
@@ -12,6 +13,9 @@ export const metadata: Metadata = {
   title: "Akobir Qo'chqorov — Business Analyst & Vibe Coder",
   description:
     'Universal portfolio of Akobir Qochqorov — Business Analyst & Vibe Coder in Tashkent, Uzbekistan.',
+  icons: {
+    icon: assetPath('/favicon.ico'),
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

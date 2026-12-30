@@ -31,8 +31,20 @@ export function ThemeToggle({ onLightSurface }: { onLightSurface: boolean }) {
 
   return (
     <LiquidMetalFrame onLightSurface={onLightSurface} className="pointer-events-auto shrink-0">
+      {/* Mobile: single compact toggle button so header never overflows */}
+      <button
+        type="button"
+        onClick={(e) => handleToggle(!isDark, e)}
+        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        className="md:hidden w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-colors"
+        style={{ color: isDark ? '#C8FF00' : '#FFFFFF' }}
+      >
+        {isDark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+      </button>
+
+      {/* Desktop: 2-button pill */}
       <div
-        className="inline-flex items-center gap-1 rounded-full h-11 md:h-9 px-1.5 transition-all shrink-0"
+        className="hidden md:inline-flex items-center gap-1 rounded-full h-9 px-1.5 transition-all shrink-0"
         role="group"
         aria-label="Theme switcher"
       >
@@ -42,7 +54,7 @@ export function ThemeToggle({ onLightSurface }: { onLightSurface: boolean }) {
         onClick={(e) => handleToggle(false, e)}
         aria-label="Light mode"
         title="Light Mode"
-        className={`w-9 h-9 md:w-7 md:h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+        className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
           !isDark
             ? 'on bg-[#111214] text-[#C8FF00] shadow-sm'
             : onLightSurface
@@ -59,7 +71,7 @@ export function ThemeToggle({ onLightSurface }: { onLightSurface: boolean }) {
         onClick={(e) => handleToggle(true, e)}
         aria-label="Dark mode"
         title="Dark Mode"
-        className={`w-9 h-9 md:w-7 md:h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+        className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
           isDark
             ? 'on bg-[#C8FF00] text-[#07080A] shadow-[0_0_12px_rgba(200,255,0,0.45)]'
             : onLightSurface

@@ -22,18 +22,24 @@ export function IntroLoader() {
   // Step 1: Lock scroll, measure [data-hero-circle], and set exact coords before building GSAP timeline
   useEffect(() => {
     const win = window as unknown as { __akobirIntroRevealed?: boolean };
-    const isMobile = window.innerWidth < 768;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let skipIntro = Boolean(win.__akobirIntroRevealed) || isMobile || reduceMotion;
+    const navEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const isReload = navEntry?.type === 'reload';
+
+    let skipIntro = Boolean(win.__akobirIntroRevealed) || reduceMotion;
     try {
-      if (
-        window.sessionStorage.getItem('akobir:intro-seen') === '1' ||
-        window.sessionStorage.getItem('akobir:skip-home-intro') === '1'
+      if (isReload) {
+        window.sessionStorage.removeItem('akobir:skip-home-intro');
+        skipIntro = reduceMotion;
+      } else if (window.sessionStorage.getItem('akobir:skip-home-intro') === '1') {
+        skipIntro = true;
+        window.sessionStorage.removeItem('akobir:skip-home-intro');
+      } else if (
+        navEntry?.type === 'back_forward' &&
+        /\/(community|certificates)(\/|$)/.test(document.referrer)
       ) {
         skipIntro = true;
       }
-      window.sessionStorage.setItem('akobir:intro-seen', '1');
-      window.sessionStorage.removeItem('akobir:skip-home-intro');
     } catch {
       // ignore storage errors
     }

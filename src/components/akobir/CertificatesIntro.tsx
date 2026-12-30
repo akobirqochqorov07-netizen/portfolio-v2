@@ -56,9 +56,8 @@ export function CertificatesIntro({
   };
 
   useEffect(() => {
-    const isMobile = window.innerWidth < 768;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isMobile || reduceMotion) {
+    if (reduceMotion) {
       markIntroVideoReady();
       document.body.style.overflow = '';
       setVisible(false);

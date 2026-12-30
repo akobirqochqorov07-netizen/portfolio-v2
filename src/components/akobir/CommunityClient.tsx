@@ -431,7 +431,6 @@ function CommunityContent() {
     win.__akobirIntroRevealed = true;
     try {
       window.sessionStorage.setItem('akobir:skip-home-intro', '1');
-      window.sessionStorage.setItem('akobir:intro-seen', '1');
     } catch {
       // ignore
     }

@@ -115,7 +115,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-10 pt-4 sm:pt-6 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 md:px-10 pt-3 sm:pt-6 pointer-events-none">
         <motion.div
           initial={{ y: -18, opacity: 0 }}
           animate={revealed ? { y: 0, opacity: 1 } : { y: -18, opacity: 0 }}
@@ -129,8 +129,17 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
           >
             <Link
               href={isSubpage ? homeHref : '#home'}
+              onClick={() => {
+                if (isSubpage) {
+                  try {
+                    window.sessionStorage.setItem('akobir:skip-home-intro', '1');
+                  } catch {
+                    // ignore
+                  }
+                }
+              }}
               style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
-              className="inline-flex items-center gap-2 rounded-full px-3.5 sm:px-4 h-11 md:h-9 text-[11px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all"
+              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-3 sm:px-4 h-10 md:h-9 text-[10px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all"
             >
               <span className="lg:hidden">AKOBIR</span>
               <span className="hidden lg:inline">AKOBIR QO&apos;CHQOROV</span>
@@ -196,15 +205,15 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
           </LiquidMetalFrame>
 
           {/* Right Controls: Language Switcher + Theme Toggle + Spinning Vinyl Music + Mobile Menu */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <LanguageSwitcher onLightSurface={onLightHero} />
             <ThemeToggle onLightSurface={onLightHero} />
 
             <div className="pointer-events-auto shrink-0">
               <LiquidMetalButton
                 viewMode="icon"
-                width={44}
-                height={44}
+                width={40}
+                height={40}
                 onClick={() => window.dispatchEvent(new Event('akobir:open-vibe-deck'))}
                 ariaLabel="Open Vibe Playlist"
                 icon={
@@ -219,8 +228,8 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
             <div className="pointer-events-auto md:hidden shrink-0">
               <LiquidMetalButton
                 viewMode="icon"
-                width={44}
-                height={44}
+                width={40}
+                height={40}
                 onClick={() => setDrawerOpen(true)}
                 ariaLabel="Open menu"
                 icon={<Menu className="w-4 h-4 text-zinc-200" />}

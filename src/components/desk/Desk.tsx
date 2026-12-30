@@ -74,6 +74,17 @@ type StickerPersonality =
   | 'wrist-write'
   | 'books-stack';
 
+function useIsMobileViewport() {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+  return isMobile;
+}
+
 function CharacterSticker({
   name,
   personality,
@@ -86,6 +97,7 @@ function CharacterSticker({
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  const isMobile = useIsMobileViewport();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -93,20 +105,20 @@ function CharacterSticker({
   });
   const py = useTransform(scrollYProgress, [0, 1], [parallax, -parallax]);
 
-  const animClass = reduce ? '' : `desk-st-${personality}`;
+  const animClass = reduce || isMobile ? '' : `desk-st-${personality}`;
 
   return (
     <motion.div
       ref={ref}
-      style={reduce ? { zIndex: 15 } : { y: py, zIndex: 15 }}
-      className={`select-none ${className}`}
+      style={reduce || isMobile ? { zIndex: 15 } : { y: py, zIndex: 15 }}
+      className={`select-none pointer-events-none md:pointer-events-auto ${className}`}
     >
       <motion.div
-        drag
+        drag={!isMobile}
         dragMomentum={false}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        className="cursor-grab active:cursor-grabbing"
+        whileHover={isMobile ? undefined : { scale: 1.1 }}
+        whileTap={isMobile ? undefined : { scale: 0.95 }}
+        className={isMobile ? '' : 'cursor-grab active:cursor-grabbing'}
       >
         <div className={`relative ${animClass}`}>
           {personality === 'clock-alarm' && !reduce && (
@@ -183,6 +195,7 @@ function DeskObject({
   children: React.ReactNode;
 }) {
   const reduce = useReducedMotion();
+  const isMobile = useIsMobileViewport();
   const deskRef = useContext(DeskRefContext);
   const controls = useDragControls();
   const x = useMotionValue(0);
@@ -237,8 +250,8 @@ function DeskObject({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { y: -180, opacity: 0, rotate: rotate + 10 * spin }}
-      whileInView={{ y: 0, opacity: 1, rotate }}
+      initial={reduce || isMobile ? false : { y: -180, opacity: 0, rotate: rotate + 10 * spin }}
+      whileInView={isMobile ? undefined : { y: 0, opacity: 1, rotate }}
       viewport={{ once: true, amount: 0.15 }}
       transition={
         heavy
@@ -248,14 +261,14 @@ function DeskObject({
       style={{ perspective: 900 }}
     >
       <motion.div
-        drag
+        drag={!isMobile}
         dragListener={false}
         dragControls={controls}
         dragConstraints={deskRef ?? undefined}
         dragMomentum
         dragElastic={0.12}
         dragTransition={{ power: 0.18, timeConstant: 260 }}
-        style={{ x, y, rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }}
+        style={isMobile ? { transform: `rotate(${rotate}deg)` } : { x, y, rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }}
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
         onDragStart={() => {
@@ -1645,11 +1658,6 @@ export default function Desk() {
     const initial = readInitialLang();
     setLang(initial);
     document.documentElement.lang = initial;
-    try {
-      window.sessionStorage.setItem('akobir:intro-seen', '1');
-    } catch {
-      /* ignore */
-    }
   }, []);
 
   const switchLang = (next: DeskLang, e: React.MouseEvent<HTMLButtonElement>) => {
@@ -1833,7 +1841,14 @@ export default function Desk() {
         <div className="mx-auto flex max-w-[1280px] flex-col gap-1.5 md:flex-row md:items-end md:justify-between">
           <div className="flex items-center justify-between gap-3 pb-1 md:pb-2">
             <a
-              href="../"
+              href={assetPath('/')}
+              onClick={() => {
+                try {
+                  window.sessionStorage.setItem('akobir:skip-home-intro', '1');
+                } catch {
+                  /* ignore */
+                }
+              }}
               className="inline-flex min-h-[44px] items-center text-[20px] leading-none outline-none focus-visible:ring-2 focus-visible:ring-[#F2C230]"
               style={{ ...hand, color: 'rgba(237,230,214,.84)' }}
             >
@@ -1963,13 +1978,13 @@ export default function Desk() {
                 name="laptop"
                 personality="laptop-levitate"
                 parallax={35}
-                className="absolute -left-3 bottom-1 w-40 sm:w-52 lg:left-0 lg:bottom-2 lg:w-64 xl:left-3 xl:w-72 2xl:w-80"
+                className="hidden md:block absolute -left-3 bottom-1 w-52 lg:left-0 lg:bottom-2 lg:w-64 xl:left-3 xl:w-72 2xl:w-80"
               />
               <CharacterSticker
                 name="pencil"
                 personality="pencil-sketch"
                 parallax={-28}
-                className="absolute -right-1 bottom-2 w-28 sm:w-36 lg:right-2 lg:bottom-3 lg:w-48 xl:right-5 xl:w-56 2xl:w-64"
+                className="hidden md:block absolute -right-1 bottom-2 w-36 lg:right-2 lg:bottom-3 lg:w-48 xl:right-5 xl:w-56 2xl:w-64"
               />
               <PencilShaving className="pointer-events-none absolute bottom-5 right-40 z-0 hidden h-14 w-20 rotate-[14deg] lg:block xl:right-52" />
               <CoffeeRing className="pointer-events-none absolute left-4 top-4 z-0 hidden h-32 w-32 opacity-80 xl:block" />
@@ -2112,7 +2127,7 @@ export default function Desk() {
               name="book-open"
               personality="book-wings"
               parallax={38}
-              className="absolute bottom-2 left-1 w-28 sm:w-36 lg:bottom-4 lg:left-4 lg:w-48 xl:w-52"
+              className="hidden md:block absolute bottom-2 left-1 w-36 lg:bottom-4 lg:left-4 lg:w-48 xl:w-52"
             />
           }
         >
@@ -2133,13 +2148,13 @@ export default function Desk() {
                 name="magnifier"
                 personality="magnifier-hunt"
                 parallax={-34}
-                className="absolute bottom-2 left-1 w-28 sm:w-36 lg:bottom-4 lg:left-6 lg:w-48 xl:w-52"
+                className="hidden md:block absolute bottom-2 left-1 w-36 lg:bottom-4 lg:left-6 lg:w-48 xl:w-52"
               />
               <CharacterSticker
                 name="hand-pen"
                 personality="wrist-write"
                 parallax={-26}
-                className="absolute bottom-2 right-1 w-28 sm:w-40 lg:bottom-4 lg:right-6 lg:w-52 xl:w-56"
+                className="hidden md:block absolute bottom-2 right-1 w-40 lg:bottom-4 lg:right-6 lg:w-52 xl:w-56"
               />
             </>
           }
@@ -2239,11 +2254,11 @@ export default function Desk() {
               name="books"
               personality="books-stack"
               parallax={44}
-              className="absolute right-2 top-4 w-32 sm:w-44 lg:bottom-6 lg:left-6 lg:right-auto lg:top-auto lg:w-56 xl:w-64"
+              className="hidden md:block absolute right-2 top-4 w-44 lg:bottom-6 lg:left-6 lg:right-auto lg:top-auto lg:w-56 xl:w-64"
             />
           }
         >
-          <div className="mb-7 max-w-[520px] pr-28 sm:pr-0">
+          <div className="mb-7 max-w-[520px] md:pr-28">
             <h2 className="text-[32px] font-extrabold leading-[0.95] tracking-tight sm:text-[40px]" style={{ ...display, color: PAPER }}>
               {copy.about.heading}
             </h2>

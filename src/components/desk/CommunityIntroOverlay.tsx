@@ -28,7 +28,7 @@ export function CommunityIntroOverlay({
   };
 
   useEffect(() => {
-    if (reduce || window.innerWidth < 768) {
+    if (reduce) {
       finish();
       return;
     }
