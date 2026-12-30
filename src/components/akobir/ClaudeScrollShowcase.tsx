@@ -46,9 +46,9 @@ const CERT_THEMES = [
   },
 ];
 
-function claudeFrameSrc(index: number) {
+function claudeFrameSrc(index: number, mobile = false) {
   const num = String(Math.min(TOTAL_FRAMES, Math.max(1, index + 1))).padStart(3, '0');
-  return assetPath(`/videos/claude-frames/frame-${num}.jpg`);
+  return assetPath(`/videos/${mobile ? 'claude-frames-mobile' : 'claude-frames'}/frame-${num}.jpg`);
 }
 
 const SECTION_LABELS: Record<
@@ -165,21 +165,36 @@ export function ClaudeScrollShowcase({
       const ch = canvas.height;
       const iw = img.naturalWidth;
       const ih = img.naturalHeight;
-      const scale = Math.max(cw / iw, ch / ih);
-      const dw = iw * scale;
-      const dh = ih * scale;
-      // On portrait mobile screens, anchor X slightly right (0.68) so the retro computer stays centered
-      const anchorX = cw < ch ? 0.68 : 0.5;
       ctx2d.imageSmoothingEnabled = true;
       ctx2d.imageSmoothingQuality = 'high';
-      ctx2d.drawImage(img, (cw - dw) * anchorX, (ch - dh) / 2, dw, dh);
+      if (cw < ch && iw > ih) {
+        // Mobile portrait: fit full retro computer cleanly in upper half with zero edge cropping
+        ctx2d.fillStyle = '#070606';
+        ctx2d.fillRect(0, 0, cw, ch);
+        const bgScale = Math.max(cw / iw, ch / ih);
+        ctx2d.globalAlpha = 0.22;
+        ctx2d.drawImage(img, (cw - iw * bgScale) * 0.68, (ch - ih * bgScale) / 2, iw * bgScale, ih * bgScale);
+        ctx2d.globalAlpha = 1;
+        const fit = (cw * 0.96) / iw;
+        const fw = iw * fit;
+        const fh = ih * fit;
+        ctx2d.drawImage(img, (cw - fw) / 2, ch * 0.14, fw, fh);
+      } else {
+        const scale = Math.max(cw / iw, ch / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        ctx2d.drawImage(img, (cw - dw) * 0.5, (ch - dh) / 2, dw, dh);
+      }
       currentDrawn = clamped;
     };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
+      const w = Math.floor((canvas.clientWidth || window.innerWidth) * dpr);
+      const h = Math.floor((canvas.clientHeight || window.innerHeight) * dpr);
+      if (canvas.width === w && canvas.height === h) return;
+      canvas.width = w;
+      canvas.height = h;
       currentDrawn = -1;
       drawFrame(smoothFrame);
     };
@@ -197,11 +212,14 @@ export function ClaudeScrollShowcase({
       }
     };
 
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const getFrameSrc = (i: number) => claudeFrameSrc(i, isMobile);
+
     const loadFrame0 = () => {
       if (images[0]) return;
       const img = new Image();
       img.decoding = 'async';
-      img.src = claudeFrameSrc(0);
+      img.src = getFrameSrc(0);
       img.onload = img.onerror = () => {
         currentDrawn = -1;
         drawFrame(smoothFrame);
@@ -215,7 +233,7 @@ export function ClaudeScrollShowcase({
       readyFallbackTimer = window.setTimeout(markClaudeReady, 12000);
       cancelPreload = preloadFramesProgressively({
         totalFrames: TOTAL_FRAMES,
-        getSrc: claudeFrameSrc,
+        getSrc: getFrameSrc,
         images,
         concurrency: 6,
         startIndex: 1,
@@ -354,7 +372,7 @@ export function ClaudeScrollShowcase({
 
         {/* Top-Center Larger Claude Icon + Wordmark (No overlap with Home/Lang on mobile) */}
         <div
-          className={`absolute top-16 sm:top-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 sm:gap-3 transition-all duration-700 pointer-events-none ${
+          className={`absolute top-14 sm:top-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 sm:gap-3 transition-all duration-700 pointer-events-none ${
             revealed
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 -translate-y-3'
@@ -383,7 +401,7 @@ export function ClaudeScrollShowcase({
           >
             <div className="w-full max-w-[340px] sm:max-w-[460px] lg:max-w-[500px]">
               {/* Interactive 01 — 04 Step Rail */}
-              <div className="flex items-center gap-2.5 mb-4 text-[11px] font-mono tracking-[0.2em]">
+              <div className="flex items-center gap-1 md:gap-2.5 mb-4 text-xs md:text-[11px] font-mono tracking-[0.2em]">
                 {certs.map((c, idx) => {
                   const isActive = idx === activeIndex;
                   return (
@@ -391,7 +409,7 @@ export function ClaudeScrollShowcase({
                       key={c.id}
                       type="button"
                       onClick={() => jumpToCert(idx)}
-                      className="cursor-pointer transition-all duration-300 px-2 py-0.5 rounded-full"
+                      className="cursor-pointer transition-all duration-300 min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 inline-flex items-center justify-center px-2 py-0.5 rounded-full"
                       style={{
                         color: isActive ? '#FAF7F2' : 'rgba(255,255,255,0.35)',
                         backgroundColor: isActive ? theme.glow : 'transparent',
@@ -439,18 +457,18 @@ export function ClaudeScrollShowcase({
                     {theme.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wide border border-white/12 bg-white/5 text-[#FAF7F2]/75"
+                        className="px-2.5 py-0.5 rounded-full text-xs md:text-[10px] font-mono tracking-wide border border-white/12 bg-white/5 text-[#FAF7F2]/75"
                       >
                         {skill}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-3.5 flex items-center gap-5 text-[11px] font-mono uppercase tracking-[0.16em]">
+                  <div className="mt-3.5 flex items-center gap-5 text-xs md:text-[11px] font-mono uppercase tracking-[0.16em]">
                     <button
                       type="button"
                       onClick={() => onSelectCert(activeCert.id)}
-                      className="inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex min-h-[44px] md:min-h-0 items-center gap-1.5 text-white/85 hover:text-white transition-colors cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5" style={{ color: theme.accent }} />
                       <span>{l.inspect}</span>
@@ -461,7 +479,7 @@ export function ClaudeScrollShowcase({
                         href={activeCert.verifyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
+                        className="inline-flex min-h-[44px] md:min-h-0 items-center gap-1.5 transition-opacity hover:opacity-80"
                         style={{ color: theme.accent }}
                       >
                         <span>{l.verify}</span>

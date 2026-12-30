@@ -362,7 +362,7 @@ function CertificatesContent() {
                   <span className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center bg-white/10 border border-white/15 mb-4">
                     <Award className="w-7 h-7 text-emerald-300" />
                   </span>
-                  <p className="text-[11px] font-mono uppercase tracking-widest text-white/60">
+                  <p className="text-xs md:text-[11px] font-mono uppercase tracking-widest text-white/60">
                     {selected.issuer} · {selected.year}
                   </p>
                   <h3
@@ -380,7 +380,7 @@ function CertificatesContent() {
               <div className="mt-6 w-full max-w-3xl rounded-full border border-white/15 bg-black/65 backdrop-blur-xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
                 <div className="flex items-center gap-3 min-w-0">
                   <span
-                    className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-1 rounded-full font-bold shrink-0 text-white"
+                    className="inline-flex items-center gap-1.5 text-xs md:text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-1 rounded-full font-bold shrink-0 text-white"
                     style={{
                       backgroundColor: selected.group === 'coursera' ? '#0056D2' : '#D97757',
                     }}
@@ -402,7 +402,7 @@ function CertificatesContent() {
                       href={selected.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-bold uppercase tracking-wider text-[10px] transition-transform hover:scale-[1.04] text-white"
+                      className="inline-flex min-h-[44px] md:min-h-0 items-center gap-1.5 px-4 py-1.5 rounded-full font-bold uppercase tracking-wider text-xs md:text-[10px] transition-transform hover:scale-[1.04] text-white"
                       style={{
                         backgroundColor: selected.group === 'coursera' ? '#0056D2' : '#D97757',
                       }}
@@ -447,7 +447,7 @@ function MinimalCertificatesBar() {
             // ignore
           }
         }}
-        className="pointer-events-auto inline-flex items-center gap-2 h-10 px-4 rounded-full liquid-glass-dark text-white/85 hover:text-white text-[11px] font-mono uppercase tracking-[0.18em] transition-transform hover:scale-[1.03]"
+        className="pointer-events-auto inline-flex items-center gap-2 h-11 md:h-10 px-4 rounded-full liquid-glass-dark text-white/85 hover:text-white text-xs md:text-[11px] font-mono uppercase tracking-[0.18em] transition-transform hover:scale-[1.03]"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         <span>{homeLabel}</span>

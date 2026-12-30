@@ -101,7 +101,7 @@ export function UniversalFooter({ onOpenContact }: { onOpenContact: () => void }
         </div>
 
         <div
-          className="w-full mt-16 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em] text-white/55"
+          className="w-full mt-16 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs md:text-[11px] uppercase tracking-[0.18em] text-white/55"
           style={{ borderColor: 'rgba(255,255,255,0.12)' }}
         >
           <span>

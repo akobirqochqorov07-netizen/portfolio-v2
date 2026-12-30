@@ -6,6 +6,7 @@ import { FadeIn } from '@/components/jack/FadeIn';
 import { AnimatedText } from '@/components/jack/AnimatedText';
 import { ContactButton } from '@/components/jack/Buttons';
 import { OWNER } from '@/data/akobirPortfolio';
+import { assetPath } from '@/lib/assetPath';
 import { useAkobirLang } from '@/context/AkobirLangContext';
 
 export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void }) {
@@ -22,14 +23,14 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         x={-80}
         y={0}
         duration={0.9}
-        className="absolute top-[6%] sm:top-[7%] left-[2%] sm:left-[6%] md:left-[8%] lg:left-[10%] pointer-events-none z-10"
+        className="absolute top-4 sm:top-[7%] left-[2%] sm:left-[6%] md:left-[8%] lg:left-[10%] pointer-events-none z-10"
       >
         <img
-          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png"
+          src={assetPath('/images/about/moon-icon.webp')}
           alt="3D Moon Icon"
           loading="lazy"
           decoding="async"
-          className="w-[100px] sm:w-[150px] md:w-[200px] h-auto object-contain opacity-90"
+          className="w-[76px] sm:w-[150px] md:w-[200px] h-auto object-contain opacity-90"
         />
       </FadeIn>
 
@@ -41,7 +42,7 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         className="absolute bottom-[7%] sm:bottom-[8%] left-[3%] sm:left-[7%] md:left-[9%] lg:left-[11%] pointer-events-none z-10"
       >
         <img
-          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png"
+          src={assetPath('/images/about/smiley-icon.webp')}
           alt="3D Smiley Object"
           loading="lazy"
           decoding="async"
@@ -54,14 +55,14 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         x={80}
         y={0}
         duration={0.9}
-        className="absolute top-[6%] sm:top-[7%] right-[2%] sm:right-[6%] md:right-[8%] lg:right-[10%] pointer-events-none z-10"
+        className="absolute top-4 sm:top-[7%] right-[2%] sm:right-[6%] md:right-[8%] lg:right-[10%] pointer-events-none z-10"
       >
         <img
-          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png"
+          src={assetPath('/images/about/lego-icon.webp')}
           alt="3D Lego Icon"
           loading="lazy"
           decoding="async"
-          className="w-[100px] sm:w-[150px] md:w-[200px] h-auto object-contain opacity-90"
+          className="w-[76px] sm:w-[150px] md:w-[200px] h-auto object-contain opacity-90"
         />
       </FadeIn>
 
@@ -73,7 +74,7 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
         className="absolute bottom-[7%] sm:bottom-[8%] right-[3%] sm:right-[7%] md:right-[9%] lg:right-[11%] pointer-events-none z-10"
       >
         <img
-          src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png"
+          src={assetPath('/images/about/cursor-group.webp')}
           alt="3D Cursor Group"
           loading="lazy"
           decoding="async"
@@ -82,7 +83,7 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
       </FadeIn>
 
       {/* Center Content */}
-      <div className="relative z-20 flex flex-col items-center max-w-3xl mx-auto">
+      <div className="relative z-20 flex flex-col items-center max-w-3xl mx-auto pt-14 sm:pt-16 md:pt-0">
         <FadeIn delay={0.05} y={40}>
           <h2
             data-lw="char"
@@ -111,7 +112,7 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
             >
               <p
                 data-lw="word"
-                className="text-[11px] uppercase tracking-[0.2em] font-semibold mb-2"
+                className="text-xs md:text-[11px] uppercase tracking-[0.2em] font-semibold mb-2"
                 style={{ color: 'var(--accent-text)' }}
               >
                 {t.aboutDetails.pillar1Tag}
@@ -140,7 +141,7 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
             >
               <p
                 data-lw="word"
-                className="text-[11px] uppercase tracking-[0.2em] font-semibold mb-2"
+                className="text-xs md:text-[11px] uppercase tracking-[0.2em] font-semibold mb-2"
                 style={{ color: 'var(--accent-text)' }}
               >
                 {t.aboutDetails.pillar2Tag}

@@ -251,6 +251,7 @@ function DeskObject({
     <motion.div
       className={className}
       initial={reduce || isMobile ? false : { y: -180, opacity: 0, rotate: rotate + 10 * spin }}
+      animate={isMobile ? { y: 0, opacity: 1, rotate: 0 } : undefined}
       whileInView={isMobile ? undefined : { y: 0, opacity: 1, rotate }}
       viewport={{ once: true, amount: 0.15 }}
       transition={
@@ -882,6 +883,8 @@ function InfiniteFilmCell({
   const reduce = useReducedMotion();
   const cellRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const horizVisibleRef = useRef(false);
+  const vertVisibleRef = useRef(false);
   const [failed, setFailed] = useState(false);
   const code = `${String(i + 1).padStart(2, '0')}A`;
 
@@ -894,7 +897,8 @@ function InfiniteFilmCell({
       ([entry]) => {
         const vid = videoRef.current;
         if (!vid) return;
-        if (entry.isIntersecting) {
+        horizVisibleRef.current = entry.isIntersecting;
+        if (horizVisibleRef.current && vertVisibleRef.current) {
           const p = vid.play();
           if (p && typeof p.catch === 'function') p.catch(() => {});
         } else {
@@ -903,8 +907,26 @@ function InfiniteFilmCell({
       },
       { root, rootMargin: '0px 140px 0px 140px', threshold: 0.01 },
     );
+    const vertIo = new IntersectionObserver(
+      ([entry]) => {
+        const vid = videoRef.current;
+        if (!vid) return;
+        vertVisibleRef.current = entry.isIntersecting;
+        if (horizVisibleRef.current && vertVisibleRef.current) {
+          const p = vid.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } else {
+          vid.pause();
+        }
+      },
+      { root: null, rootMargin: '100px 0px', threshold: 0.01 },
+    );
     io.observe(el);
-    return () => io.disconnect();
+    vertIo.observe(el);
+    return () => {
+      io.disconnect();
+      vertIo.disconnect();
+    };
   }, [viewportRef, reduce]);
 
   return (
@@ -1568,7 +1590,7 @@ function QuizCard({
                     setPicked(i);
                     onAnswer(q.id);
                   }}
-                  className="relative flex min-h-[38px] items-center justify-between rounded-md border-2 px-2.5 py-1.5 text-left text-[12.5px] font-semibold outline-none transition-all hover:translate-x-1 focus-visible:ring-2 focus-visible:ring-[#F2C230]"
+                  className="relative flex min-h-[44px] md:min-h-[38px] items-center justify-between rounded-md border-2 px-2.5 py-1.5 text-left text-[12.5px] font-semibold outline-none transition-all hover:translate-x-1 focus-visible:ring-2 focus-visible:ring-[#F2C230]"
                   style={{
                     ...body,
                     borderColor: isRight ? MAT : isPick ? RED : 'rgba(18,17,16,.22)',
@@ -1871,7 +1893,7 @@ export default function Desk() {
                       type="button"
                       onClick={(e) => switchLang(code, e)}
                       aria-pressed={active}
-                      className="min-h-[38px] min-w-[38px] rounded-[2px] px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider transition-colors"
+                      className="min-h-[44px] min-w-[44px] md:min-h-[38px] md:min-w-[38px] rounded-[2px] px-2.5 py-1.5 text-xs md:text-[11px] font-extrabold uppercase tracking-wider transition-colors"
                       style={{
                         ...display,
                         background: active ? STICKY : 'transparent',
@@ -1887,7 +1909,7 @@ export default function Desk() {
               <button
                 type="button"
                 onClick={resetDesk}
-                className="inline-flex min-h-[40px] items-center text-[18px] leading-none outline-none focus-visible:ring-2 focus-visible:ring-[#F2C230]"
+                className="inline-flex min-h-[44px] md:min-h-[40px] items-center text-[18px] leading-none outline-none focus-visible:ring-2 focus-visible:ring-[#F2C230]"
                 style={{ ...hand, color: STICKY }}
               >
                 {copy.nav.reset}
@@ -1895,31 +1917,44 @@ export default function Desk() {
             </div>
           </div>
 
-          {/* Physical paper divider index tabs */}
-          <div className="flex items-end gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {copy.spreads.map((s, idx) => {
-              const active = activeSpread === s.id;
-              return (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  onClick={() => setActiveSpread(s.id)}
-                  className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-t-[8px] border border-b-0 px-3.5 py-1.5 text-[19px] font-bold leading-none outline-none transition-transform focus-visible:ring-2 focus-visible:ring-[#F2C230]"
-                  style={{
-                    ...hand,
-                    background: active ? STICKY : idx % 2 === 0 ? '#DDD4BF' : '#E7DEC9',
-                    color: INK,
-                    borderColor: 'rgba(18,17,16,0.28)',
-                    transform: active ? 'translateY(0)' : 'translateY(3px)',
-                    boxShadow: active
-                      ? '2px -2px 6px rgba(0,0,0,0.28)'
-                      : 'inset 0 -3px 5px rgba(18,17,16,0.12)',
-                  }}
-                >
-                  {s.num} {s.label}
-                </a>
-              );
-            })}
+          {/* Physical paper divider index tabs with clear mobile horizontal-scroll cue */}
+          <div className="relative min-w-0">
+            <div className="flex items-end gap-1 overflow-x-auto pr-8 md:pr-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {copy.spreads.map((s, idx) => {
+                const active = activeSpread === s.id;
+                return (
+                  <a
+                    key={s.id}
+                    href={`#${s.id}`}
+                    onClick={() => setActiveSpread(s.id)}
+                    className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-t-[8px] border border-b-0 px-3.5 py-1.5 text-[19px] font-bold leading-none outline-none transition-transform focus-visible:ring-2 focus-visible:ring-[#F2C230]"
+                    style={{
+                      ...hand,
+                      background: active ? STICKY : idx % 2 === 0 ? '#DDD4BF' : '#E7DEC9',
+                      color: INK,
+                      borderColor: 'rgba(18,17,16,0.28)',
+                      transform: active ? 'translateY(0)' : 'translateY(3px)',
+                      boxShadow: active
+                        ? '2px -2px 6px rgba(0,0,0,0.28)'
+                        : 'inset 0 -3px 5px rgba(18,17,16,0.12)',
+                    }}
+                  >
+                    {s.num} {s.label}
+                  </a>
+                );
+              })}
+            </div>
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 right-0 flex items-center pl-6 pr-1 md:hidden"
+              style={{
+                background: 'linear-gradient(90deg, rgba(23,21,18,0) 0%, rgba(23,21,18,0.92) 60%, #171512 100%)',
+              }}
+            >
+              <span className="text-[18px] font-bold leading-none" style={{ ...hand, color: STICKY }}>
+                →
+              </span>
+            </div>
           </div>
 
           {/* Desktop: UZ | RU | EN language switcher + Reset */}
@@ -2347,7 +2382,7 @@ export default function Desk() {
                     href={DESK.contactHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center rounded-[2px] px-5 py-2 text-[14px] font-extrabold outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-[#121110]"
+                    className="inline-flex min-h-[44px] md:min-h-[42px] items-center rounded-[2px] px-5 py-2 text-[14px] font-extrabold outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-[#121110]"
                     style={{ ...display, background: INK, color: PAPER }}
                   >
                     {DESK.contactHandle}

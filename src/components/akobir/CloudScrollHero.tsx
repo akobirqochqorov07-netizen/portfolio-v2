@@ -13,9 +13,9 @@ const HERO_TITLES: Record<AkobirLang, { title1: string; title2: string }> = {
   ru: { title1: 'МИР', title2: 'Сертификатов' },
 };
 
-function frameSrc(index: number) {
+function frameSrc(index: number, mobile = false) {
   const num = String(Math.min(TOTAL_FRAMES, Math.max(1, index + 1))).padStart(3, '0');
-  return assetPath(`/videos/cloud-frames/frame-${num}.jpg`);
+  return assetPath(`/videos/${mobile ? 'cloud-frames-mobile' : 'cloud-frames'}/frame-${num}.jpg`);
 }
 
 export function CloudScrollHero({ lang }: { lang: AkobirLang }) {
@@ -73,8 +73,11 @@ export function CloudScrollHero({ lang }: { lang: AkobirLang }) {
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
+      const w = Math.floor((canvas.clientWidth || window.innerWidth) * dpr);
+      const h = Math.floor((canvas.clientHeight || window.innerHeight) * dpr);
+      if (canvas.width === w && canvas.height === h) return;
+      canvas.width = w;
+      canvas.height = h;
       currentDrawn = -1;
       drawFrame(smoothFrame);
     };
@@ -90,10 +93,13 @@ export function CloudScrollHero({ lang }: { lang: AkobirLang }) {
     };
     const fallbackReadyTimer = window.setTimeout(markReady, 12000);
 
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const getFrameSrc = (i: number) => frameSrc(i, isMobile);
+
     // Load frame 0 immediately so the first screen is always ready
     const frame0 = new Image();
     frame0.decoding = 'async';
-    frame0.src = frameSrc(0);
+    frame0.src = getFrameSrc(0);
     frame0.onload = frame0.onerror = () => {
       currentDrawn = -1;
       drawFrame(smoothFrame);
@@ -107,7 +113,7 @@ export function CloudScrollHero({ lang }: { lang: AkobirLang }) {
       restStarted = true;
       cancelPreload = preloadFramesProgressively({
         totalFrames: TOTAL_FRAMES,
-        getSrc: frameSrc,
+        getSrc: getFrameSrc,
         images,
         concurrency: 6,
         startIndex: 1,

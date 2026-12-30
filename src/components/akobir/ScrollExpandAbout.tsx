@@ -44,7 +44,7 @@ export function ScrollExpandAbout({ onOpenContact }: { onOpenContact: () => void
           className="absolute inset-0 pointer-events-none"
         >
           <img
-            src="https://kshitijdinni.me/assets/about_starry_castle_hq.jpg"
+            src={assetPath('/images/about/starry-castle.webp')}
             alt="Starry night illustration"
             loading="lazy"
             decoding="async"

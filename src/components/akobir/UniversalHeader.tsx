@@ -139,7 +139,7 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
                 }
               }}
               style={{ color: onLightHero ? '#111111' : '#FFFFFF' }}
-              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-3 sm:px-4 h-10 md:h-9 text-[10px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all"
+              className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-3 sm:px-4 h-11 md:h-9 text-[11px] sm:text-xs font-semibold tracking-wider uppercase whitespace-nowrap shrink-0 transition-all"
             >
               <span className="lg:hidden">AKOBIR</span>
               <span className="hidden lg:inline">AKOBIR QO&apos;CHQOROV</span>
@@ -204,16 +204,16 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
             </nav>
           </LiquidMetalFrame>
 
-          {/* Right Controls: Language Switcher + Theme Toggle + Spinning Vinyl Music + Mobile Menu */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          {/* Right Controls: Language Switcher + Theme Toggle + Spinning Vinyl Music (desktop) + Mobile Menu */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageSwitcher onLightSurface={onLightHero} />
             <ThemeToggle onLightSurface={onLightHero} />
 
-            <div className="pointer-events-auto shrink-0">
+            <div className="pointer-events-auto hidden md:block shrink-0">
               <LiquidMetalButton
                 viewMode="icon"
-                width={40}
-                height={40}
+                width={44}
+                height={44}
                 onClick={() => window.dispatchEvent(new Event('akobir:open-vibe-deck'))}
                 ariaLabel="Open Vibe Playlist"
                 icon={
@@ -228,8 +228,8 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
             <div className="pointer-events-auto md:hidden shrink-0">
               <LiquidMetalButton
                 viewMode="icon"
-                width={40}
-                height={40}
+                width={44}
+                height={44}
                 onClick={() => setDrawerOpen(true)}
                 ariaLabel="Open menu"
                 icon={<Menu className="w-4 h-4 text-zinc-200" />}
@@ -285,7 +285,21 @@ export function UniversalHeader({ onOpenContact }: { onOpenContact: () => void }
                 ))}
               </div>
             </div>
-            <div className="flex justify-center">
+            <div className="flex flex-col items-center gap-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setDrawerOpen(false);
+                  window.dispatchEvent(new Event('akobir:open-vibe-deck'));
+                }}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2.5 px-5 py-2 rounded-full border border-white/15 bg-white/5 text-xs font-semibold uppercase tracking-widest text-white hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <Disc3
+                  className={`w-4 h-4 text-[#C8FF00] ${vibePlaying ? 'animate-spin' : ''}`}
+                  style={{ animationDuration: '4s' }}
+                />
+                <span>{lang === 'uz' ? 'Musiqa' : lang === 'ru' ? 'Музыка' : 'Music'}</span>
+              </button>
               <LiquidMetalButton
                 label={t.hero.contactMe}
                 width={220}

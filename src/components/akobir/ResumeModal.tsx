@@ -172,7 +172,7 @@ export function ResumeModal({
         >
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#C8FF00]" />
-            <span className="text-[11px] font-mono uppercase tracking-[0.26em]" style={{ color: 'var(--text-muted)' }}>
+            <span className="text-xs md:text-[11px] font-mono uppercase tracking-[0.26em]" style={{ color: 'var(--text-muted)' }}>
               {ui.title}
             </span>
           </div>
@@ -180,7 +180,7 @@ export function ResumeModal({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors hover:border-[#C8FF00]"
+              className="inline-flex min-h-[44px] md:min-h-0 items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors hover:border-[#C8FF00]"
               style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-card)' }}
             >
               <Printer className="w-3.5 h-3.5" />
@@ -190,7 +190,7 @@ export function ResumeModal({
               type="button"
               onClick={onClose}
               aria-label="Close resume"
-              className="w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer transition-colors hover:bg-[#C8FF00] hover:text-black hover:border-[#C8FF00]"
+              className="w-11 h-11 md:w-9 md:h-9 rounded-full border flex items-center justify-center cursor-pointer transition-colors hover:bg-[#C8FF00] hover:text-black hover:border-[#C8FF00]"
               style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-card)' }}
             >
               <X className="w-4 h-4" />
@@ -229,7 +229,7 @@ export function ResumeModal({
 
         {/* Professional Profile */}
         <div className="mt-6">
-          <h3 className="text-[11px] uppercase tracking-[0.24em] font-bold mb-2" style={{ color: 'var(--accent-text)' }}>
+          <h3 className="text-xs md:text-[11px] uppercase tracking-[0.24em] font-bold mb-2" style={{ color: 'var(--accent-text)' }}>
             {ui.profile}
           </h3>
           <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
@@ -239,7 +239,7 @@ export function ResumeModal({
 
         {/* Working Experience */}
         <div className="mt-6">
-          <h3 className="text-[11px] uppercase tracking-[0.24em] font-bold mb-3" style={{ color: 'var(--accent-text)' }}>
+          <h3 className="text-xs md:text-[11px] uppercase tracking-[0.24em] font-bold mb-3" style={{ color: 'var(--accent-text)' }}>
             {ui.experience}
           </h3>
           <div className="grid grid-cols-1 gap-2.5">

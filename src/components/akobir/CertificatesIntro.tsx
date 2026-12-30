@@ -19,9 +19,18 @@ export function CertificatesIntro({
   onComplete?: () => void;
 }) {
   const [visible, setVisible] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const closingRef = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const markIntroVideoReady = () => {
     const win = window as unknown as { __akobirIntroVideoReady?: boolean };
@@ -104,8 +113,8 @@ export function CertificatesIntro({
       {/* Pure Full-Bleed Intro Video — No Text Overlay */}
       <video
         ref={videoRef}
-        src={assetPath('/videos/cert-intro.mp4')}
-        poster={assetPath('/images/certificates/cert-intro-poster.jpg')}
+        src={assetPath(isMobile ? '/videos/cert-intro-mobile.mp4' : '/videos/cert-intro.mp4')}
+        poster={assetPath(isMobile ? '/images/certificates/cert-intro-mobile-poster.jpg' : '/images/certificates/cert-intro-poster.jpg')}
         preload="auto"
         autoPlay
         muted
@@ -119,7 +128,7 @@ export function CertificatesIntro({
       <button
         type="button"
         onClick={closeIntro}
-        className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-20 inline-flex min-h-[44px] items-center px-4 py-2 rounded-full text-[11px] font-mono uppercase tracking-wider text-white/75 hover:text-white border border-white/20 hover:border-white/50 bg-black/45 backdrop-blur-md transition-colors cursor-pointer"
+        className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-20 inline-flex min-h-[44px] items-center px-4 py-2 rounded-full text-xs md:text-[11px] font-mono uppercase tracking-wider text-white/75 hover:text-white border border-white/20 hover:border-white/50 bg-black/45 backdrop-blur-md transition-colors cursor-pointer"
       >
         {SKIP_LABELS[lang] ?? SKIP_LABELS.en} →
       </button>

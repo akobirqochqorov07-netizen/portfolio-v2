@@ -21,7 +21,7 @@ export function ContactButton({
     boxShadow: '0 10px 28px var(--accent-glow, rgba(200, 255, 0, 0.25))',
   };
 
-  const classes = `inline-flex items-center justify-center rounded-full font-bold uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base transition-transform duration-300 hover:scale-105 active:scale-95 cursor-pointer ${className}`;
+  const classes = `inline-flex min-h-[44px] items-center justify-center rounded-full font-bold uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base transition-transform duration-300 hover:scale-105 active:scale-95 cursor-pointer ${className}`;
 
   if (onClick) {
     return (

@@ -451,7 +451,7 @@ export function ProcessStepper({
                     type="button"
                     onClick={() => goTo(i)}
                     aria-label={`Step ${i + 1}: ${s.title}`}
-                    className="absolute top-[14px] -ml-3 grid size-6 cursor-pointer place-items-center rounded-full border-0 bg-white p-0 text-[12px] leading-[1.2] tracking-[.02em] text-[#0C0C0C]/55 ring-1 ring-inset ring-black/15 hover:text-[#0C0C0C] hover:ring-black/45 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#0C0C0C] [&.is-ahead]:opacity-0 [&.is-covered]:opacity-0 [&.is-here.is-here]:!text-transparent [&.is-past]:!bg-transparent [&.is-past]:!text-white [&.is-past]:!ring-0"
+                    className="absolute top-[14px] -ml-3 grid size-6 cursor-pointer place-items-center rounded-full border-0 bg-white p-0 text-[12px] leading-[1.2] tracking-[.02em] text-[#0C0C0C]/55 ring-1 ring-inset ring-black/15 before:content-[''] before:absolute before:-inset-2.5 md:before:hidden hover:text-[#0C0C0C] hover:ring-black/45 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#0C0C0C] [&.is-ahead]:opacity-0 [&.is-covered]:opacity-0 [&.is-here.is-here]:!text-transparent [&.is-past]:!bg-transparent [&.is-past]:!text-white [&.is-past]:!ring-0"
                     style={{
                       fontFamily: MONO,
                       transition: `background-color .28s ${HOVER},box-shadow .28s ${HOVER},color .28s ${HOVER},opacity .16s ${EASE}`,

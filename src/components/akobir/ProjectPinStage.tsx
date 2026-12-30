@@ -102,8 +102,8 @@ function phaseOf(p: number, n: number) {
 
 function SimpleSlide({ src, i, n, progress }: { src: string; i: number; n: number; progress: MotionValue<number> }) {
   const opacity = useTransform(progress, (v) => {
-    const { i: cur, reveal, fade } = phaseOf(v, n);
-    return cur === i ? reveal * fade : 0;
+    const { i: cur, fade } = phaseOf(v, n);
+    return cur === i ? fade : 0;
   });
   return (
     <motion.img
@@ -170,20 +170,46 @@ export function ProjectPinStage({ items, openLabel }: { items: AllProjectItem[];
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pRef = useRef(0);
   const visibleRef = useRef(true);
+  const isMobileRef = useRef(false);
+  const mobileIdxRef = useRef(0);
+  const mobileRevealStartRef = useRef(0);
   const [simple, setSimple] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [idx, setIdx] = useState(0);
   const [aspects, setAspects] = useState<number[]>(() => items.map(() => 16 / 10));
 
   const { scrollYProgress } = useScroll({ target: outerRef, offset: ['start start', 'end end'] });
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
     pRef.current = v;
+    if (isMobileRef.current) return;
     const { i } = phaseOf(v, n);
     setIdx((prev) => (prev === i ? prev : i));
   });
 
-  // Mobile / reduced motion -> simple crossfade (no WebGL)
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)');
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => {
+      isMobileRef.current = mq.matches;
+      setIsMobile(mq.matches);
+      if (mq.matches) {
+        mobileRevealStartRef.current = performance.now();
+      }
+    };
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  const selectMobileProject = (nextIdx: number) => {
+    const wrapped = (nextIdx + n) % n;
+    mobileIdxRef.current = wrapped;
+    mobileRevealStartRef.current = performance.now();
+    setIdx(wrapped);
+  };
+
+  // Reduced motion -> simple crossfade (no WebGL); mobile & desktop both get the wireframe-to-photo shader
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => setSimple(mq.matches);
     sync();
     mq.addEventListener('change', sync);
@@ -294,7 +320,11 @@ export function ProjectPinStage({ items, openLabel }: { items: AllProjectItem[];
         canvas.height = h;
       }
       gl.viewport(0, 0, w, h);
-      const { i, reveal, fade } = phaseOf(pRef.current, n);
+      const mobileElapsed = (now - mobileRevealStartRef.current) / 1000;
+      const mobileReveal = smooth(0.15, 1.35, mobileElapsed);
+      const { i, reveal, fade } = isMobileRef.current
+        ? { i: mobileIdxRef.current, reveal: mobileReveal, fade: 1 }
+        : phaseOf(pRef.current, n);
       const t = texs[i];
       if (!t) {
         gl.clearColor(0, 0, 0, 1);
@@ -330,24 +360,31 @@ export function ProjectPinStage({ items, openLabel }: { items: AllProjectItem[];
   const aspect = aspects[idx] ?? 16 / 10;
 
   return (
-    <div ref={outerRef} className="relative z-10 -mx-4 sm:-mx-8 md:-mx-10" style={{ height: `${(n + 1) * 100}svh` }}>
-      {/* fits exactly one small viewport: 5.5rem navbar clearance on top, rest is card + name + line */}
-      <div className="sticky top-0 h-[100svh] flex flex-col items-center justify-center gap-2.5 sm:gap-3 px-4 pt-[5.5rem] pb-5">
+    <div ref={outerRef} className="relative z-10 -mx-4 sm:-mx-8 md:-mx-10 h-auto md:h-[500svh]">
+      {/* Desktop: sticky 100svh pin; Mobile: compact flow so GlassFolders appear immediately below */}
+      <div className="relative md:sticky md:top-0 h-auto md:h-[100svh] flex flex-col items-center justify-center gap-2.5 sm:gap-3 px-4 pt-2 pb-4 md:pt-[5.5rem] md:pb-5">
         <div className="w-full flex items-center justify-between max-w-6xl">
           <span className="font-mono text-xs tracking-widest" style={{ color: 'var(--text-muted)' }}>
             <strong style={{ color: 'var(--accent-text)' }}>{String(idx + 1).padStart(2, '0')}</strong> /{' '}
             {String(n).padStart(2, '0')}
           </span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             {items.map((it, k) => (
-              <span
+              <button
                 key={it.name}
-                className="h-1 rounded-full transition-all duration-300"
-                style={{
-                  width: k === idx ? 28 : 10,
-                  backgroundColor: k === idx ? 'var(--accent)' : 'var(--border-subtle)',
-                }}
-              />
+                type="button"
+                aria-label={`Project ${k + 1}: ${it.name}`}
+                onClick={() => (isMobile ? selectMobileProject(k) : undefined)}
+                className="min-h-[44px] md:min-h-0 flex items-center justify-center px-1 md:px-0 cursor-pointer md:cursor-default"
+              >
+                <span
+                  className="h-1.5 md:h-1 rounded-full transition-all duration-300"
+                  style={{
+                    width: k === idx ? 28 : 10,
+                    backgroundColor: k === idx ? 'var(--accent)' : 'var(--border-subtle)',
+                  }}
+                />
+              </button>
             ))}
           </div>
         </div>

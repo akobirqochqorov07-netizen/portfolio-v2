@@ -36,7 +36,7 @@ export function ThemeToggle({ onLightSurface }: { onLightSurface: boolean }) {
         type="button"
         onClick={(e) => handleToggle(!isDark, e)}
         aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-        className="md:hidden w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-colors"
+        className="md:hidden w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition-colors"
         style={{ color: isDark ? '#C8FF00' : '#FFFFFF' }}
       >
         {isDark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}

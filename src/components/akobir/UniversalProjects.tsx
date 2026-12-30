@@ -150,7 +150,7 @@ export function UniversalProjects() {
       <ProjectPinStage items={PINNED} openLabel={t.projects.openProject} />
 
       {/* 3 Glassmorphism Folders containing the remaining 11 projects */}
-      <div className="mt-10 sm:mt-14 mx-auto max-w-[1180px]">
+      <div className="mt-4 sm:mt-8 md:mt-14 mx-auto max-w-[1180px]">
         <div className="grid grid-cols-1 items-end justify-items-center gap-x-10 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
           {folders.map((folder) => (
             <GlassFolder
@@ -180,7 +180,7 @@ export function UniversalProjects() {
       </div>
 
       {/* Minimal Orbit Showcase: person + orbiting 3D cards + 2 connected side cards */}
-      <div className="mt-10 sm:mt-14 -mx-4 sm:-mx-8 md:-mx-10 -mb-24">
+      <div className="mt-2 sm:mt-6 md:mt-14 -mx-4 sm:-mx-8 md:-mx-10 -mb-24">
         <OrbitHero
           personImage={assetPath('/images/akobir-orbit.webp')}
           personAlt="Akobir Qo'chqorov"

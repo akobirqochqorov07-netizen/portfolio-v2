@@ -13,7 +13,7 @@ export function LanguageSwitcher({ onLightSurface }: { onLightSurface: boolean }
   return (
     <LiquidMetalFrame onLightSurface={onLightSurface} className="pointer-events-auto shrink-0">
       <div
-        className="inline-flex items-center gap-0.5 rounded-full h-10 md:h-9 px-1 transition-all shrink-0"
+        className="inline-flex items-center gap-0.5 rounded-full h-11 md:h-9 px-1 transition-all shrink-0"
         role="group"
         aria-label="Language switcher"
       >
@@ -29,7 +29,7 @@ export function LanguageSwitcher({ onLightSurface }: { onLightSurface: boolean }
               switchLanguage(code, r.left + r.width / 2, r.top + r.height / 2);
             }}
             aria-pressed={isActive}
-            className={`relative px-2 md:px-2.5 h-8 md:h-7 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+            className={`relative px-2.5 h-11 md:h-7 min-w-[36px] md:min-w-0 rounded-full text-[11px] md:text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
               isActive
                 ? 'on text-white'
                 : onLightSurface

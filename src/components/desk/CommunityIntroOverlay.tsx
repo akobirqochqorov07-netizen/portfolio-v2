@@ -57,7 +57,7 @@ export function CommunityIntroOverlay({
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#121110]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#121110] portrait:bg-[#F4F1E8]"
           role="dialog"
           aria-label="WebCraftix kirish videosi"
         >
@@ -70,7 +70,7 @@ export function CommunityIntroOverlay({
             preload="auto"
             onEnded={finish}
             onError={finish}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover portrait:object-contain"
           />
 
           <button

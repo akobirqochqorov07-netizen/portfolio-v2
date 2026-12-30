@@ -239,7 +239,7 @@ function StepCardBody({ step }: { step: StepItem }) {
       <div className="flex flex-col justify-between h-full gap-4">
         <div>
           <p
-            className="text-[10px] uppercase tracking-[0.24em] font-semibold mb-2.5"
+            className="text-xs md:text-[10px] uppercase tracking-[0.24em] font-semibold mb-2.5"
             style={{ color: 'var(--text-muted)' }}
           >
             {t.experience.education}
@@ -255,7 +255,7 @@ function StepCardBody({ step }: { step: StepItem }) {
                 }}
               >
                 <span
-                  className="text-[10px] uppercase tracking-[0.18em] font-semibold"
+                  className="text-xs md:text-[10px] uppercase tracking-[0.18em] font-semibold"
                   style={{ color: 'var(--accent-text)' }}
                 >
                   {edu.period}
@@ -266,7 +266,7 @@ function StepCardBody({ step }: { step: StepItem }) {
                 >
                   {edu.name}
                 </p>
-                <p className="text-[11px] mt-0.5 leading-snug" style={{ color: 'var(--text-muted)' }}>
+                <p className="text-xs md:text-[11px] mt-0.5 leading-snug" style={{ color: 'var(--text-muted)' }}>
                   {edu.detail}
                 </p>
               </div>
@@ -276,7 +276,7 @@ function StepCardBody({ step }: { step: StepItem }) {
 
         <div>
           <p
-            className="text-[10px] uppercase tracking-[0.24em] font-semibold mb-2.5"
+            className="text-xs md:text-[10px] uppercase tracking-[0.24em] font-semibold mb-2.5"
             style={{ color: 'var(--text-muted)' }}
           >
             {skillsHeading}
@@ -305,13 +305,13 @@ function StepCardBody({ step }: { step: StepItem }) {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-1">
                     <span
-                      className="text-[11px] font-bold truncate"
+                      className="text-xs md:text-[11px] font-bold truncate"
                       style={{ color: 'var(--text-primary)' }}
                     >
                       {skill.name}
                     </span>
                     <span
-                      className="text-[9px] font-mono"
+                      className="text-xs md:text-[9px] font-mono"
                       style={{ color: 'var(--accent-text)' }}
                     >
                       {skill.level}%
@@ -598,7 +598,7 @@ export function ExperienceSection() {
               label={lang === 'uz' ? 'REZYUME' : lang === 'ru' ? 'РЕЗЮМЕ' : 'RESUME'}
               onClick={() => setResumeOpen(true)}
               icon={<FileText className="w-3.5 h-3.5" />}
-              height={42}
+              height={44}
             />
             <span
               className="text-xs font-mono tracking-widest mr-1"
@@ -608,16 +608,16 @@ export function ExperienceSection() {
             </span>
             <LiquidMetalButton
               viewMode="icon"
-              width={40}
-              height={40}
+              width={44}
+              height={44}
               onClick={prev}
               ariaLabel="Previous experience"
               icon={<ChevronLeft className="w-4 h-4 text-zinc-200" />}
             />
             <LiquidMetalButton
               viewMode="icon"
-              width={40}
-              height={40}
+              width={44}
+              height={44}
               onClick={next}
               ariaLabel="Next experience"
               icon={<ChevronRight className="w-4 h-4 text-zinc-200" />}
@@ -676,14 +676,14 @@ export function ExperienceSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => selectStep(i)}
-                    className="shrink-0 h-9 px-3 sm:px-2 rounded-full flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wide whitespace-nowrap transition-all duration-200 cursor-pointer"
+                    className="shrink-0 h-11 md:h-9 px-3 sm:px-2 rounded-full flex items-center justify-center gap-1 text-xs md:text-[10px] font-bold uppercase tracking-wide whitespace-nowrap transition-all duration-200 cursor-pointer"
                     style={{
                       backgroundColor: isActive ? 'var(--accent)' : 'transparent',
                       color: isActive ? 'var(--accent-ink)' : 'var(--text-muted)',
                       boxShadow: isActive ? '0 0 18px -4px var(--accent-glow)' : undefined,
                     }}
                   >
-                    <span className="font-mono text-[10px] opacity-80">{step.id}</span>
+                    <span className="font-mono text-xs md:text-[10px] opacity-80">{step.id}</span>
                     <span>{shortTitle}</span>
                   </button>
                 );

@@ -15,9 +15,9 @@ const REPLAY_LABELS: Record<AkobirLang, string> = {
   ru: 'Повтор',
 };
 
-function courseraFrameSrc(index: number) {
+function courseraFrameSrc(index: number, mobile = false) {
   const num = String(Math.min(TOTAL_FRAMES, Math.max(1, index + 1))).padStart(3, '0');
-  return assetPath(`/videos/coursera-frames/frame-${num}.jpg`);
+  return assetPath(`/videos/${mobile ? 'coursera-frames-mobile' : 'coursera-frames'}/frame-${num}.jpg`);
 }
 
 export function CourseraScrollShowcase({ lang }: { lang: AkobirLang }) {
@@ -77,19 +77,35 @@ export function CourseraScrollShowcase({ lang }: { lang: AkobirLang }) {
       const dh = ih * scale;
       ctx2d.imageSmoothingEnabled = true;
       ctx2d.imageSmoothingQuality = 'high';
-      ctx2d.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      if (cw < ch && iw > ih) {
+        ctx2d.clearRect(0, 0, cw, ch);
+        // Telefon: orqada xira fon, ustida to‘liq kadr
+        ctx2d.globalAlpha = 0.25;
+        ctx2d.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+        ctx2d.globalAlpha = 1;
+        const fit = cw / iw;
+        ctx2d.drawImage(img, 0, (ch - ih * fit) / 2, cw, ih * fit);
+      } else {
+        ctx2d.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      }
       currentDrawn = clamped;
     };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
+      const w = Math.floor((canvas.clientWidth || window.innerWidth) * dpr);
+      const h = Math.floor((canvas.clientHeight || window.innerHeight) * dpr);
+      if (canvas.width === w && canvas.height === h) return;
+      canvas.width = w;
+      canvas.height = h;
       currentDrawn = -1;
       drawFrame(smoothFrame);
     };
     resize();
     window.addEventListener('resize', resize);
+
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const getFrameSrc = (i: number) => courseraFrameSrc(i, isMobile);
 
     let restStarted = false;
     let cancelPreload: (() => void) | null = null;
@@ -97,7 +113,7 @@ export function CourseraScrollShowcase({ lang }: { lang: AkobirLang }) {
       if (images[0]) return;
       const img = new Image();
       img.decoding = 'async';
-      img.src = courseraFrameSrc(0);
+      img.src = getFrameSrc(0);
       img.onload = img.onerror = () => {
         currentDrawn = -1;
         drawFrame(smoothFrame);
@@ -110,7 +126,7 @@ export function CourseraScrollShowcase({ lang }: { lang: AkobirLang }) {
       restStarted = true;
       cancelPreload = preloadFramesProgressively({
         totalFrames: TOTAL_FRAMES,
-        getSrc: courseraFrameSrc,
+        getSrc: getFrameSrc,
         images,
         concurrency: 6,
         startIndex: 1,
@@ -241,7 +257,7 @@ export function CourseraScrollShowcase({ lang }: { lang: AkobirLang }) {
           <button
             type="button"
             onClick={handleReplay}
-            className="absolute bottom-6 right-6 z-30 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider bg-white/80 hover:bg-white text-[#0056D2] border border-[#0056D2]/20 shadow-sm backdrop-blur-md transition-all cursor-pointer"
+            className="absolute bottom-6 right-6 z-30 inline-flex min-h-[44px] md:min-h-0 items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs md:text-[11px] font-mono uppercase tracking-wider bg-white/80 hover:bg-white text-[#0056D2] border border-[#0056D2]/20 shadow-sm backdrop-blur-md transition-all cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
             <span>{REPLAY_LABELS[lang] ?? REPLAY_LABELS.en}</span>

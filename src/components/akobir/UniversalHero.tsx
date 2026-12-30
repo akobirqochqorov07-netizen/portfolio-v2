@@ -38,7 +38,7 @@ export function UniversalHero({ onOpenContact }: { onOpenContact: () => void }) 
   return (
     <section
       id="home"
-      className="h-screen min-h-[700px] flex flex-col justify-between relative pt-20 sm:pt-24"
+      className="h-[100svh] md:h-screen min-h-[640px] md:min-h-[700px] flex flex-col justify-between relative pt-28 sm:pt-28 md:pt-24"
       style={{
         overflowX: 'clip',
         background: 'var(--hero-bg)',
@@ -101,19 +101,26 @@ export function UniversalHero({ onOpenContact }: { onOpenContact: () => void }) 
         </motion.div>
       </div>
 
+      {/* Mobile readability gradient over lower portrait */}
+      <div
+        aria-hidden
+        className="md:hidden pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-[44%] bg-gradient-to-t from-black/95 via-black/70 to-transparent"
+      />
+
       {/* Bottom & Mid-Flanking Editorial Elements */}
-      <div className="relative z-20 mt-auto px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 flex justify-between items-end">
+      <div className="relative z-20 mt-auto px-5 md:px-10 pb-6 sm:pb-8 md:pb-10 flex flex-col gap-4 md:flex-row md:justify-between md:items-end">
         {/* Left Column */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 1.0, ease: ALCHE_EASE, delay: 0.16 }}
+          className="w-full md:w-auto"
         >
-          <div className="flex flex-col gap-10 sm:gap-14">
+          <div className="flex flex-col gap-3 md:gap-14">
             <div className="flex items-center gap-3">
               <div className="relative flex flex-col items-center">
                 <span
-                  className="w-[1px] h-12 sm:h-16 block"
+                  className="w-[1px] h-10 sm:h-16 block"
                   style={{ backgroundColor: 'var(--border-subtle)' }}
                 />
                 <span
@@ -122,8 +129,8 @@ export function UniversalHero({ onOpenContact }: { onOpenContact: () => void }) 
                 />
               </div>
               <p
-                className="text-[10px] sm:text-xs font-medium uppercase tracking-[0.2em] leading-relaxed"
-                style={{ color: 'var(--text-muted)' }}
+                className="text-xs font-medium uppercase tracking-[0.06em] md:tracking-[0.2em] leading-relaxed"
+                style={{ color: 'var(--text-primary)' }}
               >
                 <span data-lw="word">{t.hero.roleLine1}</span>
                 <br />
@@ -134,7 +141,7 @@ export function UniversalHero({ onOpenContact }: { onOpenContact: () => void }) 
             <a
               href="#about"
               aria-label={t.hero.scrollDown}
-              className="group inline-flex items-center gap-3.5"
+              className="hidden md:inline-flex group items-center gap-3.5"
               style={{ color: 'var(--text-primary)' }}
             >
               <span
@@ -166,21 +173,36 @@ export function UniversalHero({ onOpenContact }: { onOpenContact: () => void }) 
           initial={{ opacity: 0, y: 20 }}
           animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 1.0, ease: ALCHE_EASE, delay: 0.22 }}
+          className="w-full md:w-auto"
         >
-          <div className="flex flex-col items-end gap-8 sm:gap-12 text-right">
+          <div className="flex flex-col items-start md:items-end gap-4 md:gap-12 text-left md:text-right">
             <p
               data-lw="word"
-              className="text-[10px] sm:text-xs font-medium uppercase tracking-[0.18em] leading-relaxed max-w-[200px] sm:max-w-[270px]"
-              style={{ color: 'var(--text-muted)' }}
+              className="text-xs font-medium uppercase tracking-[0.05em] md:tracking-[0.18em] leading-relaxed max-w-none md:max-w-[270px]"
+              style={{ color: 'rgba(255,255,255,0.88)' }}
             >
               {t.hero.tagline}
             </p>
 
-            <LiquidMetalButton
-              label={t.hero.contactMe}
-              onClick={onOpenContact}
-              icon={<ArrowUpRight className="w-4 h-4 shrink-0" />}
-            />
+            <div className="flex w-full md:w-auto items-center justify-between md:justify-end gap-3">
+              <a
+                href="#about"
+                aria-label={t.hero.scrollDown}
+                className="md:hidden inline-flex min-h-[44px] items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.08em]"
+                style={{ color: '#FFFFFF' }}
+              >
+                <span className="w-11 h-11 rounded-full border border-white/25 bg-black/50 flex items-center justify-center">
+                  <ArrowDown className="w-4 h-4" />
+                </span>
+                <span>{t.hero.scrollDown}</span>
+              </a>
+
+              <LiquidMetalButton
+                label={t.hero.contactMe}
+                onClick={onOpenContact}
+                icon={<ArrowUpRight className="w-4 h-4 shrink-0" />}
+              />
+            </div>
           </div>
         </motion.div>
       </div>

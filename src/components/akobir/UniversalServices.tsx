@@ -112,7 +112,7 @@ export function UniversalServices({
   onInquire: (serviceName: string) => void;
 }) {
   const { t, lang } = useAkobirLang();
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
   const vibeProcess = VIBE_CODING_COPY[lang] ?? VIBE_CODING_COPY.en;
 
   return (
@@ -190,7 +190,7 @@ export function UniversalServices({
 
                     {/* Clean 2-column editorial list (no pill clutter) */}
                     <div className="mt-6 pt-5 border-t border-white/10">
-                      <p className="text-[10px] uppercase tracking-[0.24em] text-white/45 font-semibold mb-4">
+                      <p className="text-xs md:text-[10px] uppercase tracking-[0.24em] text-white/45 font-semibold mb-4">
                         {t.services.deliverables}
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
@@ -199,7 +199,7 @@ export function UniversalServices({
                             key={item}
                             className="flex items-center gap-3 py-1.5 border-b border-white/[0.08]"
                           >
-                            <span className="text-[10px] font-mono text-[#C8FF00] font-bold">
+                            <span className="text-xs md:text-[10px] font-mono text-[#C8FF00] font-bold">
                               {String(idx + 1).padStart(2, '0')}
                             </span>
                             <span className="text-xs sm:text-sm text-white/90 font-normal">
@@ -212,7 +212,7 @@ export function UniversalServices({
 
                     <div className="mt-6 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
-                        <span className="text-[10px] uppercase tracking-[0.22em] text-white/40 block">
+                        <span className="text-xs md:text-[10px] uppercase tracking-[0.22em] text-white/40 block">
                           {t.services.examplesLabel}
                         </span>
                         <span className="text-xs sm:text-sm text-white/75 font-light mt-0.5 block">

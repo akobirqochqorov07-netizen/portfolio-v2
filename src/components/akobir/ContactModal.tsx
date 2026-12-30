@@ -47,12 +47,12 @@ export function ContactModal({ open, onClose, defaultService = 'Frontend Enginee
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-5 right-5 p-2 rounded-full border border-white/15 hover:bg-white/10 transition-colors"
+          className="absolute top-4 right-4 w-11 h-11 md:w-8 md:h-8 flex items-center justify-center rounded-full border border-white/15 hover:bg-white/10 transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <p className="text-[11px] uppercase tracking-[0.22em] text-white/50">
+        <p className="text-xs md:text-[11px] uppercase tracking-[0.22em] text-white/50">
           {t.modal.eyebrow}
         </p>
         <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mt-1">
@@ -123,14 +123,14 @@ export function ContactModal({ open, onClose, defaultService = 'Frontend Enginee
             href={OWNER.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            className="inline-flex min-h-[44px] md:min-h-0 items-center gap-1.5 hover:text-white transition-colors"
           >
             <Send className="w-3.5 h-3.5" />
             {OWNER.telegramHandle}
           </a>
           <a
             href={`mailto:${OWNER.email}`}
-            className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            className="inline-flex min-h-[44px] md:min-h-0 items-center gap-1.5 hover:text-white transition-colors"
           >
             <Mail className="w-3.5 h-3.5" />
             {OWNER.email}

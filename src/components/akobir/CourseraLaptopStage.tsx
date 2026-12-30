@@ -203,26 +203,34 @@ export function CourseraLaptopStage({
 
   const stageRef = useRef<HTMLDivElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
+  const mobileStageRef = useRef<HTMLDivElement>(null);
+  const mobileScreenRef = useRef<HTMLDivElement>(null);
   const blackFadeRef = useRef<HTMLDivElement>(null);
 
   // Pin the certificate onto the MacBook display with an exact perspective (homography) transform.
   // Corners were measured pixel-by-pixel on the 1344x756 background (the display is a slight trapezoid).
   useEffect(() => {
-    const stage = stageRef.current;
-    const screen = screenRef.current;
-    if (!stage || !screen) return;
+    const pairs: [HTMLDivElement | null, HTMLDivElement | null][] = [
+      [stageRef.current, screenRef.current],
+      [mobileStageRef.current, mobileScreenRef.current],
+    ];
+    const cleanups: (() => void)[] = [];
 
-    const apply = () => {
-      const s = stage.clientWidth / BG_WIDTH;
-      if (!s) return;
-      const [p0, p1, p2, p3] = SCREEN_CORNERS.map(([x, y]) => [x * s, y * s]);
-      screen.style.transform = quadMatrix3d(SCREEN_SRC_W, SCREEN_SRC_H, p0, p1, p2, p3);
-    };
+    pairs.forEach(([stage, screen]) => {
+      if (!stage || !screen) return;
+      const apply = () => {
+        const s = stage.clientWidth / BG_WIDTH;
+        if (!s) return;
+        const [p0, p1, p2, p3] = SCREEN_CORNERS.map(([x, y]) => [x * s, y * s]);
+        screen.style.transform = quadMatrix3d(SCREEN_SRC_W, SCREEN_SRC_H, p0, p1, p2, p3);
+      };
+      apply();
+      const ro = new ResizeObserver(apply);
+      ro.observe(stage);
+      cleanups.push(() => ro.disconnect());
+    });
 
-    apply();
-    const ro = new ResizeObserver(apply);
-    ro.observe(stage);
-    return () => ro.disconnect();
+    return () => cleanups.forEach((fn) => fn());
   }, [activeCert?.id]);
 
   useEffect(() => {
@@ -407,7 +415,7 @@ export function CourseraLaptopStage({
               <button
                 type="button"
                 onClick={() => activeCert && onSelectCert(activeCert.id)}
-                className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#090d16]/75 hover:border-[#0056D2] hover:bg-[#0056D2] hover:text-white text-xs sm:text-sm font-medium text-[#090d16] transition-all cursor-pointer"
+                className="mt-4 inline-flex min-h-[44px] md:min-h-0 items-center gap-2 px-4 py-1.5 rounded-full border border-[#090d16]/75 hover:border-[#0056D2] hover:bg-[#0056D2] hover:text-white text-xs sm:text-sm font-medium text-[#090d16] transition-all cursor-pointer"
               >
                 <span>{activeCopy.pill}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -430,17 +438,39 @@ export function CourseraLaptopStage({
               </p>
             </div>
 
-            {/* Mobile-only Certificate Preview Card */}
+            {/* Mobile-only Certificate inside MacBook on Stone */}
             {activeCert?.previewImage && (
               <div
                 onClick={() => onSelectCert(activeCert.id)}
-                className="md:hidden mt-6 w-full max-w-[320px] rounded-xl overflow-hidden shadow-lg ring-1 ring-[#0056D2]/20 bg-white cursor-pointer"
+                className="md:hidden mt-4 relative w-full aspect-[10/9] rounded-2xl overflow-hidden shadow-lg ring-1 ring-[#0056D2]/20 bg-[#eaf2ff] cursor-pointer"
               >
-                <img
-                  src={activeCert.previewImage}
-                  alt={activeCert.title[lang] ?? activeCert.title.en}
-                  className="w-full aspect-[4/3] object-cover object-top"
-                />
+                <div
+                  ref={mobileStageRef}
+                  className="relative w-[195%] aspect-video -left-[88%] -top-[20%] shrink-0"
+                >
+                  <img
+                    src={assetPath('/images/certificates/coursera-laptop-bg.jpg')}
+                    alt="Coursera MacBook Showcase"
+                    className="w-full h-full object-cover select-none pointer-events-none"
+                  />
+                  <div
+                    ref={mobileScreenRef}
+                    className="absolute left-0 top-0 overflow-hidden bg-white"
+                    style={{
+                      width: `${SCREEN_SRC_W}px`,
+                      height: `${SCREEN_SRC_H}px`,
+                      transformOrigin: '0 0',
+                      willChange: 'transform',
+                    }}
+                  >
+                    <img
+                      key={activeCert.id}
+                      src={activeCert.laptopImage ?? activeCert.previewImage}
+                      alt={activeCert.title[lang] ?? activeCert.title.en}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                </div>
               </div>
             )}
 
@@ -457,7 +487,7 @@ export function CourseraLaptopStage({
                     key={c.id}
                     type="button"
                     onClick={() => jumpTo(idx)}
-                    className={`px-2 py-0.5 rounded-full cursor-pointer transition-all ${
+                    className={`min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 inline-flex items-center justify-center px-2 py-0.5 rounded-full cursor-pointer transition-all ${
                       idx === activeIndex
                         ? 'bg-[#0056D2] text-white font-bold'
                         : 'text-[#090d16]/45 hover:text-[#0056D2]'
