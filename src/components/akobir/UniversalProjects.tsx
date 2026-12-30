@@ -137,13 +137,6 @@ export function UniversalProjects() {
 
       {/* Section Header */}
       <FadeIn delay={0} y={40}>
-        <p
-          data-lw="word"
-          className="text-center text-[11px] uppercase tracking-[0.28em] mb-3"
-          style={{ color: 'var(--text-muted)' }}
-        >
-          {t.projects.eyebrow}
-        </p>
         <h2
           data-lw="char"
           className="hero-heading-adaptive font-black uppercase text-center leading-none tracking-tight mb-10 sm:mb-12"

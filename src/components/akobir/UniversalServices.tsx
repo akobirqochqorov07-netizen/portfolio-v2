@@ -121,12 +121,6 @@ export function UniversalServices({
       className="bg-[#FFFFFF] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32"
     >
       <FadeIn delay={0} y={40}>
-        <p
-          data-lw="word"
-          className="text-center text-[11px] uppercase tracking-[0.28em] text-[#0C0C0C]/50 mb-3"
-        >
-          {t.services.eyebrow}
-        </p>
         <h2
           data-lw="char"
           className="text-[#0C0C0C] font-black uppercase text-center leading-none tracking-tight mb-14 sm:mb-20"

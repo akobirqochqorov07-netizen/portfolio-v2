@@ -83,25 +83,6 @@ export function UniversalAbout({ onOpenContact }: { onOpenContact: () => void })
 
       {/* Center Content */}
       <div className="relative z-20 flex flex-col items-center max-w-3xl mx-auto">
-        <FadeIn delay={0} y={20}>
-          <a
-            href={OWNER.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] mb-6 hover:scale-105 transition-transform"
-            style={{
-              borderColor: 'var(--border-subtle)',
-              backgroundColor: 'var(--bg-card)',
-              color: 'var(--text-primary)',
-            }}
-          >
-            <MapPin className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
-            <span>
-              {OWNER.location} · {OWNER.coordinates}
-            </span>
-          </a>
-        </FadeIn>
-
         <FadeIn delay={0.05} y={40}>
           <h2
             data-lw="char"

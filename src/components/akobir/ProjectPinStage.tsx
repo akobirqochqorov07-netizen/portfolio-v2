@@ -382,13 +382,6 @@ export function ProjectPinStage({ items, openLabel }: { items: AllProjectItem[];
             icon={<ArrowUpRight className="w-3.5 h-3.5" />}
           />
         </div>
-
-        <p
-          className="w-full max-w-6xl text-xs sm:text-sm font-light truncate"
-          style={{ color: 'var(--text-muted)' }}
-        >
-          {cur.description}
-        </p>
       </div>
     </div>
   );

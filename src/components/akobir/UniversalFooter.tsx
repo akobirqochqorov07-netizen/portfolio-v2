@@ -34,27 +34,17 @@ export function UniversalFooter({ onOpenContact }: { onOpenContact: () => void }
   return (
     <footer
       id="contact"
-      className="border-t px-5 sm:px-8 md:px-10 pt-20 pb-12"
+      className="border-t px-5 sm:px-8 md:px-10 pt-20 pb-12 bg-[#050506] text-white"
       style={{
-        backgroundColor: 'var(--bg-surface)',
-        borderColor: 'var(--border-subtle)',
-        color: 'var(--text-primary)',
+        borderColor: 'rgba(255,255,255,0.12)',
       }}
     >
       <div className="max-w-6xl mx-auto flex flex-col items-center text-center">
-        <p
-          data-lw="word"
-          className="text-[11px] uppercase tracking-[0.28em] mb-4"
-          style={{ color: 'var(--text-muted)' }}
-        >
-          {t.footer.eyebrow}
-        </p>
-
         <button
           type="button"
           data-lw="char"
           onClick={onOpenContact}
-          className="hero-heading-adaptive font-black uppercase tracking-tight leading-none cursor-pointer hover:opacity-85 transition-opacity"
+          className="font-black uppercase tracking-tight leading-none cursor-pointer text-white hover:opacity-85 transition-opacity"
           style={{ fontSize: 'clamp(3.2rem, 13vw, 175px)' }}
         >
           {t.footer.letsTalk}
@@ -84,10 +74,9 @@ export function UniversalFooter({ onOpenContact }: { onOpenContact: () => void }
 
           <aside
             aria-label="Social links"
-            className="w-full lg:w-[96px] shrink-0 p-3 rounded-[30px] border flex flex-row lg:flex-col items-center justify-around lg:justify-between gap-3 shadow-2xl"
+            className="w-full lg:w-[96px] shrink-0 p-3 rounded-[30px] border bg-[#111113] flex flex-row lg:flex-col items-center justify-around lg:justify-between gap-3 shadow-2xl"
             style={{
-              backgroundColor: 'var(--bg-card)',
-              borderColor: 'var(--border-subtle)',
+              borderColor: 'rgba(255,255,255,0.12)',
             }}
           >
             {SOCIALS.map((s) => (
@@ -112,8 +101,8 @@ export function UniversalFooter({ onOpenContact }: { onOpenContact: () => void }
         </div>
 
         <div
-          className="w-full mt-16 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em]"
-          style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+          className="w-full mt-16 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em] text-white/55"
+          style={{ borderColor: 'rgba(255,255,255,0.12)' }}
         >
           <span>
             {OWNER.name} · {OWNER.landmark}

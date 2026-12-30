@@ -573,19 +573,6 @@ export function ExperienceSection() {
           {/* Section Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4 lg:mb-6">
           <div>
-            <div className="flex items-center gap-2.5 mb-3">
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{ backgroundColor: 'var(--accent)' }}
-              />
-              <span
-                data-lw="word"
-                className="text-[11px] uppercase tracking-[0.26em] font-semibold"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                {t.experience.eyebrow}
-              </span>
-            </div>
             <h2
               className="font-black uppercase tracking-tight leading-none"
               style={{ fontSize: 'clamp(2.5rem, 6.2vw, 5rem)' }}

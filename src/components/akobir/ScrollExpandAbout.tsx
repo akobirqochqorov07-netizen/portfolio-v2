@@ -100,49 +100,14 @@ export function ScrollExpandAbout({ onOpenContact }: { onOpenContact: () => void
             />
           </div>
 
-          {/* Initial Scroll Prompt */}
-          <motion.div
-            style={{ opacity: splitOpacity }}
-            className="absolute inset-x-0 bottom-5 text-center z-20 pointer-events-none"
-          >
-            <span
-              data-lw="word"
-              className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-white/75"
-            >
-              {t.expandAbout.scrollPrompt}
-            </span>
-          </motion.div>
-
           {/* Expanded Overlay Content */}
           <motion.div
             style={{ opacity: innerOpacity, y: innerY }}
-            className="relative z-20 h-full flex flex-col justify-between p-6 sm:p-10 md:p-12"
+            className="relative z-20 h-full flex flex-col justify-end p-6 sm:p-10 md:p-12"
           >
-            {/* Top Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4">
-              <h3
-                data-lw="word"
-                className="text-sm sm:text-lg md:text-xl font-bold uppercase tracking-wide text-white max-w-2xl"
-              >
-                {t.expandAbout.topLeft}
-              </h3>
-              <span
-                data-lw="word"
-                className="text-[11px] uppercase tracking-[0.22em] text-white/65"
-              >
-                {t.expandAbout.topRight}
-              </span>
-            </div>
-
             {/* Bottom Bar */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-t border-white/15 pt-5">
               <div className="max-w-2xl">
-                <p
-                  data-lw="word"
-                  className="text-[11px] uppercase tracking-[0.22em] text-white/60 mb-2"
-                >
-                  {t.expandAbout.discipline}
-                </p>
                 <p
                   data-lw="word"
                   className="text-xs sm:text-sm md:text-base uppercase tracking-wide text-white/90 leading-relaxed font-light"
